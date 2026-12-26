@@ -717,9 +717,16 @@ function d20(label,n,bonus){const r=rollD20(n,bonus);say(`<b>${r.tot}</b> ${esc(
 function expr(t,label){const r=rollExpr(t);if(!r)return msg("Expressão inválida. Exemplo: 2d6+3");msg("");say(`<b>${r.tot}</b> ${esc(label||t)} <span class="dim">${r.det}</span>`);showRoll(label||t,[[r.tot,"TOTAL"]],r.det)}
 function rollAtk(w,c,R){const p=PER.find(x=>x[0]===w.per),nm=w.nome||"Ataque",cr=parseCrit(w.crit),at=rollD20(c.attr[p[1]],R.bon(w.per)),isC=at.nat>=cr.m,d=rollExpr(w.dano||"1d6",isC?cr.x:1,(S.cfg&&S.cfg.crit)||"res"),mg=cr.m<20?cr.m+"–20":"20";
  if(!d){msg("Dano inválido nesta arma. Use algo como 2d6+3.");say(`<b>${at.tot}</b> ataque — ${esc(nm)} <span class="dim">${at.det}</span>`);return showRoll(nm,[[at.tot,"ATAQUE"]],at.det)}
+ const extras=(Array.isArray(w.danosExtras)?w.danosExtras:[]).filter(x=>String(x.dano||"").trim()).map(x=>({tipo:String(x.tipo||"Dano extra"),roll:rollExpr(x.dano,1,"dados")}));
+ const invalid=extras.find(x=>!x.roll);
+ if(invalid){msg("Há uma expressão de dano extra inválida. Confira os danos extras no editor da arma.");say(`<b>${at.tot}</b> ataque — ${esc(nm)} <span class="dim">${at.det}</span>`);return showRoll(nm,[[at.tot,"ATAQUE"]],at.det)}
+ const extraTotal=extras.reduce((sum,x)=>sum+x.roll.tot,0),total=d.tot+extraTotal;
+ const extraDet=extras.map(x=>`${x.tipo}: ${x.roll.det} = ${x.roll.tot}`).join(" | ");
+ const detail=[at.det,d.det,...extras.map(x=>`${x.tipo}: ${x.roll.det}`)].join(" | ");
  msg("");const info=`crítico: margem ${mg}, x${cr.x}`;
- say(`<b>${at.tot}</b> ataque · <b>${d.tot}</b> ${isC?"dano crítico":"dano"} — ${esc(nm)} <span class="dim">${at.det} | ${d.det}${isC?" (CRÍTICO)":""}</span>`);
- showRoll(nm,[[at.tot,"ATAQUE"],[d.tot,isC?"DANO CRÍTICO":"DANO"]],at.det+" | "+d.det+" | "+info,isC?`CRÍTICO! Margem ${mg} · x${cr.x} (vale se o ataque acertar)`:"")}
+ say(`<b>${at.tot}</b> ataque · <b>${total}</b> ${isC?"dano crítico":"dano total"} — ${esc(nm)} <span class="dim">${esc(detail)}${isC?" (CRÍTICO)":""}${extraDet?" | "+esc(extraDet):""}</span>`);
+ showRoll(nm,[[at.tot,"ATAQUE"],[total,isC?"DANO CRÍTICO + EXTRA":"DANO TOTAL"]],detail+` | dano base: ${d.tot}`+(extraDet?` | ${extraDet}`:"")+" | "+info,isC?`CRÍTICO! Margem ${mg} · x${cr.x} (vale se o ataque acertar)":"")}}
+
 const opt=(arr,v)=>arr.map(([k,t])=>`<option value="${k}" ${k==v?"selected":""}>${t}</option>`).join("");
 const fld=(l,i,f,t,v,ty,rr,o)=>`<label><small>${t}</small>${ty==="sel"?`<select data-l="${l}" data-i="${i}" data-c="${f}" ${rr?'data-r="1"':""}>${opt(o,v)}</select>`:ty==="ta"?`<textarea data-l="${l}" data-i="${i}" data-c="${f}" style="min-height:70px">${esc(v)}</textarea>`:`<input ${ty==="num"?'type="number"':""} data-l="${l}" data-i="${i}" data-c="${f}" ${rr?'data-r="1"':""} value="${esc(v)}">`}</label>`;
 const CATS=[[0,"0"],[1,"I"],[2,"II"],[3,"III"],[4,"IV"]],ROM=["0","I","II","III","IV"];
@@ -1063,7 +1070,7 @@ $("#fimgs").onchange=e=>{const fs=[...e.target.files],k=KIND[catK];e.target.valu
   if(!es.length){if(--left===0)fin();return}
   readImg(f,d=>{if(d){es.forEach(x=>{IMG()[keyOf(k,x)]=d});ok++}if(--left===0)fin()})})};
 document.addEventListener("paste",e=>{if(!catK||!fotoKey)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();readImg(f,d=>{if(d){IMG()[fotoKey]=d;save()}drawModal()})});
-load();renderLogin();show(readLogin()?"agentes":"login");
+load();renderLogin();show("agentes");
 $("#cloud").onclick=()=>{if(!DB)initCloud();else reconcile()};
 $("#cloudsave").onclick=async()=>{if(!DB){await initCloud();return}await reconcile();save();await push()};
 initCloud();
