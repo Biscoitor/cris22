@@ -1,7 +1,5 @@
 FICHAS PARANORMAIS - PUBLICAÇÃO NO GITHUB PAGES
 
-Envie os arquivos index.html, styles.css e app.js para a raiz do mesmo repositório.
-Não renomeie os arquivos nem os coloque em pastas diferentes.
-Depois, em Settings > Pages, escolha Deploy from a branch, branch main e pasta /(root).
-
-As telas continuam sendo navegadas dentro do aplicativo (SPA); CSS e JavaScript agora ficam separados para facilitar manutenção sem quebrar o salvamento e a navegação.
+Envie index.html, styles.css e app.js para a raiz do repositório.
+Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root).
+A página inicial abre na área Agentes. Os dados locais ficam no navegador de cada pessoa; Exportar/Importar permite backup manual.

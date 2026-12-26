@@ -2,33 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Fichas Paranormais</title>
-<meta name="claude:search" content="Ficha de personagem escura para RPG de investigação paranormal, no estilo do C.R.I.S. Pentágono de atributos, barras de vida, sanidade e esforço, tabela de perícias com treino, defesa, inventário por categoria com carga, combate, habilidades e rituais. Dados salvos no navegador, com exportação em JSON.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap">
-
-
- <link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0c0c0e">
+<title>Fichas Paranormais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="weaponEditor"></div>
-<div id="weaponUpgradeModal"></div>
-
-<div id="wizard" hidden></div>
-
+<div id="weaponEditor"></div><div id="weaponUpgradeModal"></div><div id="wizard" hidden></div>
 <div class="top"><div class="bar"><button data-g="agentes">← Agentes</button><b id="who"></b><select id="sel" hidden aria-label="Personagem"></select></div>
-<div class="bar"><span class="dim" id="ok" style="align-self:center">✓ salvo</span><span class="dim cloudst" id="cloud" role="button" tabindex="0" style="align-self:center;cursor:pointer" title="Sincronizar com a nuvem">☁ …</span><button id="cloudsave" title="Salva tudo na sua conta (só você vê) e deixa disponível em outros aparelhos seus">Salvar na nuvem</button><button data-a="exp">Exportar</button><button data-a="imp">Importar</button><input type="file" id="file" accept=".json" hidden><input type="file" id="pic" accept="image/*" hidden><input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fimgs" accept="image/*" multiple hidden></div></div>
-<nav id="nav" hidden aria-label="Navegação principal"></nav>
-<div id="login" hidden></div>
-<div id="agentes" hidden></div>
-<div class="stage" id="app" hidden></div>
+<div class="bar"><span class="dim" id="ok" style="align-self:center">✓ salvo</span><span class="dim cloudst" id="cloud" role="button" tabindex="0" style="align-self:center;cursor:pointer" title="Sincronizar com a nuvem">☁ …</span><button id="cloudsave" title="Salva tudo na sua conta">Salvar na nuvem</button><button data-a="exp">Exportar</button><button data-a="imp">Importar</button><input type="file" id="file" accept=".json" hidden><input type="file" id="pic" accept="image/*" hidden><input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fimgs" accept="image/*" multiple hidden></div></div>
+<nav id="nav" hidden aria-label="Navegação principal"></nav><div id="login" hidden></div><div id="agentes" hidden></div><div class="stage" id="app" hidden></div>
 <p id="msg" role="status" class="warn" style="max-width:1000px;margin:0 auto;padding:0 10px"></p>
-<p class="dim" style="max-width:1000px;margin:6px auto;padding:0 10px;font-size:12px">Projeto pessoal de fã, sem ligação oficial. Confira as fórmulas no seu livro e ajuste em “Outros” quando divergir. Dados ficam só neste navegador: use Exportar para backup.</p>
-<div id="mdl"></div>
-<div id="rollcard" hidden role="status" aria-live="polite"></div>
+<p class="dim" style="max-width:1000px;margin:6px auto;padding:0 10px;font-size:12px">Projeto pessoal de fã, sem ligação oficial. Confira as fórmulas no seu livro e ajuste em “Outros” quando divergir. Dados ficam neste navegador; use Exportar para backup.</p>
+<div id="mdl"></div><div id="rollcard" hidden role="status" aria-live="polite"></div>
 <div id="tray"><div class="in"><div class="d"><button data-d="4">d4</button><button data-d="6">d6</button><button data-d="8">d8</button><button data-d="10">d10</button><button data-d="12">d12</button><button data-d="20">d20</button><button data-d="100">d100</button><input id="expr" placeholder="2d6+3" aria-label="Expressão de dados"><button data-a="rx" style="border-color:var(--acc)">Rolar</button></div><div id="res" aria-live="polite"></div></div></div>
 <script src="app.js" defer></script>
-</body>
-</html>
-
-
+</body></html>
