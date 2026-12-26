@@ -359,6 +359,14 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 @media(max-width:760px){.mobile-nav-trigger{display:flex}.top{padding-bottom:10px}.stage{padding-bottom:96px}.tabs{position:sticky;top:0;background:var(--bg);z-index:10;padding-top:4px}}
 
 .screen-tabs{position:sticky;top:0;z-index:8;background:#101014;padding:8px 0;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.screen-tabs button{flex:0 0 auto}.view-screen{width:100%;min-width:0;max-width:1100px;margin:0 auto;padding-bottom:90px}.view-combate{min-height:calc(100dvh - 180px)}.view-skills .pt{width:100%}@media(max-width:650px){.screen-tabs{display:none}.view-screen{padding:8px 0 100px}.view-combate{min-height:calc(100dvh - 150px)}}
+
+/* PC preserva o layout original em três colunas; celular usa as telas independentes. */
+#app.stage{display:block;max-width:none;width:100%;}
+.desktop-original{display:grid;width:min(1100px,100%);box-sizing:border-box;max-width:1100px;margin:0 auto;padding:8px 10px;gap:18px;grid-template-columns:310px 360px minmax(0,1fr)}
+.desktop-original>div{min-width:0}
+.desktop-tabs{display:flex}
+.mobile-current{display:none}
+@media(max-width:760px){.desktop-original{display:none}.mobile-current{display:block}.desktop-tabs{display:none}}
 </style>
 <style id="catalog-layout-fix">
 /* Universal catalog modal layout */
@@ -441,15 +449,18 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <button id="mobileNavTrigger" class="mobile-nav-trigger" type="button" aria-label="Abrir navegação das telas" aria-expanded="false" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 <div id="mobileNav" class="mobile-nav-backdrop" hidden>
  <section class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-label="Navegação das telas">
-  <div class="mobile-nav-head"><span>Navegar pelas telas</span></div>
+  <div class="mobile-nav-head"><span>Navegar pelas telas</span><button type="button" data-mobile-nav="close" aria-label="Fechar menu">✕</button></div>
   <div class="mobile-nav-grid">
    <button type="button" data-mobile-nav="tab" data-tab="attr"><span class="mi">◉</span><span>Atributos</span></button>
    <button type="button" data-mobile-nav="tab" data-tab="per"><span class="mi">⬡</span><span>Perícias</span></button>
    <button type="button" data-mobile-nav="tab" data-tab="combate"><span class="mi">⚔</span><span>Combate</span></button>
    <button type="button" data-mobile-nav="tab" data-tab="hab"><span class="mi">✦</span><span>Habilidades</span></button>
    <button type="button" data-mobile-nav="tab" data-tab="rit"><span class="mi">◈</span><span>Rituais</span></button>
-   <button type="button" data-mobile-nav="tab" data-tab="inv"><span class="mi">▣</span><span>Inventário</span></button>
    <button type="button" data-mobile-nav="tab" data-tab="desc"><span class="mi">☷</span><span>Descrição</span></button>
+   <button type="button" data-mobile-nav="agents"><span class="mi">♙</span><span>Agentes</span></button>
+   <button type="button" data-mobile-nav="cloud"><span class="mi">☁</span><span>Salvar na nuvem</span></button>
+   <button type="button" data-mobile-nav="export"><span class="mi">⇧</span><span>Exportar</span></button>
+   <button type="button" data-mobile-nav="close"><span class="mi">×</span><span>Fechar menu</span></button>
   </div>
  </section>
 </div>
@@ -1038,15 +1049,21 @@ function render(){if(view!=="ficha"){if(HUB.includes(view))renderHub(view);retur
  const mid=`<div><table class="pt"><tr><th></th><th style="text-align:left">Perícia</th><th>Dados</th><th>Bônus</th><th>Treino</th><th>Outros</th></tr>${PER.map(([n,at,fl])=>{const p=P(c,n),b=R.bon(n);return`<tr><td><button class="d" data-a="rp" data-k="${n}" aria-label="Rolar ${n}">⬢</button></td><td class="n t${+p.t||0}"><b>${n}${fl.replace("+","")}${fl.includes("+")?"+":""}</b></td><td class="dim">( ${at} )</td><td class="t${+p.t||0}">( ${b} )</td><td><input type="number" step="5" min="0" max="${R.maxT}" data-p="${n}" data-w="t" value="${p.t||0}" aria-label="Treino ${n}"></td><td><input type="number" data-p="${n}" data-w="o" value="${p.o||0}" aria-label="Outros ${n}"></td></tr>`}).join("")}</table><p class="dim" style="font-size:10px"><i>+ Penalidade de carga. * Somente treinada.</i></p></div>`;
  const lim=(k,v)=>`<input type="number" data-lim="${k}" value="${c.lim[k]??v}" aria-label="Limite ${k}">`;
  let tabbar=`<div class="tabs screen-tabs">${TABS.map(([k,t])=>`<button class="${tab===k?"on":""}" data-a="tab" data-k="${k}">${t}</button>`).join("")}</div>`;let r="";
- if(KIND[tab])r+=catUI(tab);
- if(tab==="inv")r+=`<div class="camp"><span class="lb">Campanha:</span><input data-f="camp" value="${esc(c.camp)}"></div><div class="lim"><span class="lb">Limite de itens</span>${pt[3].map((v,j)=>lim("l"+j,v)).join("")}</div><div class="lim"><span class="lb">No inventário</span>${R.cnt.map((n,j)=>`<input readonly class="${n>(c.lim["l"+j]??pt[3][j])?"warn":""}" value="${n}">`).join("")}</div><div class="lim"><span class="lb">Limite de crédito</span><input class="w" data-f="cred" value="${esc(c.cred||pt[2])}"> <span class="lb">Carga máx.</span><input readonly class="${R.carga>R.cmax?"warn":""}" value="${R.carga}"><input readonly value="${R.cmax}"></div>
- <div class="novo"><span class="lb">Novo</span>${TIPOS.map(([k,t])=>`<button data-a="add" data-l="items" data-t="${k}">${t}</button>`).join("")}</div>${c.items.map((i,j)=>item(c,i,j)).join("")||'<p class="dim">Nenhum item. Use os botões acima.</p>'}`;
+ if(KIND[tab] && tab!=="inv")r+=catUI(tab);
+ const inventoryPanel=`<div class="camp"><span class="lb">Campanha:</span><input data-f="camp" value="${esc(c.camp)}"></div><div class="lim"><span class="lb">Limite de itens</span>${pt[3].map((v,j)=>lim("l"+j,v)).join("")}</div><div class="lim"><span class="lb">No inventário</span>${R.cnt.map((n,j)=>`<input readonly class="${n>(c.lim["l"+j]??pt[3][j])?"warn":""}" value="${n}">`).join("")}</div><div class="lim"><span class="lb">Limite de crédito</span><input class="w" data-f="cred" value="${esc(c.cred||pt[2])}"> <span class="lb">Carga máx.</span><input readonly class="${R.carga>R.cmax?"warn":""}" value="${R.carga}"><input readonly value="${R.cmax}"></div><div class="novo"><span class="lb">Novo</span>${TIPOS.map(([k,t])=>`<button data-a="add" data-l="items" data-t="${k}">${t}</button>`).join("")}</div>${c.items.map((i,j)=>item(c,i,j)).join("")||'<p class="dim">Nenhum item. Use os botões acima.</p>'}`;
+ if(tab==="attr")r+=`<div class="camp"><span class="lb">Campanha:</span><input data-f="camp" value="${esc(c.camp)}"></div><div class="lim"><span class="lb">Limite de itens</span>${pt[3].map((v,j)=>lim("l"+j,v)).join("")}</div><div class="lim"><span class="lb">No inventário</span>${R.cnt.map((n,j)=>`<input readonly class="${n>(c.lim["l"+j]??pt[3][j])?"warn":""}" value="${n}">`).join("")}</div><div class="lim"><span class="lb">Limite de crédito</span><input class="w" data-f="cred" value="${esc(c.cred||pt[2])}"> <span class="lb">Carga máx.</span><input readonly class="${R.carga>R.cmax?"warn":""}" value="${R.carga}"><input readonly value="${R.cmax}"></div>`;
+ if(tab==="inv")r+=inventoryPanel;
  if(tab==="combate"){r+=critSel();const w=c.items.map((i,j)=>[i,j]).filter(([i])=>i.tipo==="arma"&&i.eq);r+=w.map(([i,j])=>`<div class="card"><div class="h"><div class="tx"><b>${esc(i.nome)||"Arma"}</b><span class="sm"><span class="k">Dano:</span> ${esc(i.dano)} <span class="k">Crítico:</span> ${esc(i.crit)} <span class="k">Alcance:</span> ${esc(i.alc)}</span></div><button class="dice" data-a="atk" data-i="${j}" title="Rolar ataque e dano (${i.per})" aria-label="Rolar ataque e dano de ${esc(i.nome)||"arma"}">${DICE}</button></div></div>`).join("")||'<p class="dim">Marque uma arma como equipada no Inventário para ela aparecer aqui.</p>'}
  if(tab==="hab")r+=renderHabTab(c);
  if(tab==="rit")r+=renderRitTab(c);
  if(tab==="desc"){const bio=c.bio||(c.bio={aparencia:"",personalidade:"",historico:"",objetivo:""});r+=`<div class="wz-desc ficha-desc"><label>Anotações<textarea data-f="desc" placeholder="Anotações pessoais do agente...">${esc(c.desc||"")}</textarea></label><label>Aparência<textarea data-bio="aparencia" placeholder="Aparência do personagem...">${esc(bio.aparencia||"")}</textarea></label><label>Personalidade<textarea data-bio="personalidade" placeholder="Traços marcantes, opiniões, ideais...">${esc(bio.personalidade||"")}</textarea></label><label>Histórico<textarea data-bio="historico" placeholder="Infância, relação com a família, contato com o Paranormal...">${esc(bio.historico||"")}</textarea></label><label>Objetivo<textarea data-bio="objetivo" placeholder="Por que faz parte da Ordem?">${esc(bio.objetivo||"")}</textarea></label></div>`;}
- $("#app").innerHTML=tabbar+(tab==="attr"?`<div class="view-screen view-attributes">${left}</div>`:tab==="inv"?`<div class="view-screen view-inventory">${r}</div>`:tab==="per"?`<div class="view-screen view-skills">${mid}</div>`:`<div class="view-screen view-${tab}">${r}</div>`);
- const pb=$("#pbox");pb.onclick=()=>$("#pic").click();pb.onkeydown=e=>{if(e.key==="Enter")$("#pic").click()}}
+ const mobileContent=tab==="attr"?`<div class="view-screen view-attributes">${left}${r}</div>`:tab==="per"?`<div class="view-screen view-skills">${mid}</div>`:`<div class="view-screen view-${tab}">${r}</div>`;
+ const desktopTabs=[ ["combate","Combate"],["hab","Habilidades"],["rit","Rituais"],["inv","Inventário"],["desc","Descrição"] ];
+ const desktopTabbar=`<div class="tabs desktop-tabs">${desktopTabs.map(([k,t])=>`<button class="${(tab===k||(tab==="attr"||tab==="per")&&k==="inv")?"on":""}" data-a="tab" data-k="${k}">${t}</button>`).join("")}</div>`;
+ const desktopRightContent=(tab==="attr"||tab==="per")?inventoryPanel:r;
+ const desktop=`<div class="desktop-original"><div>${left}</div><div>${mid}</div><div>${desktopTabbar}${desktopRightContent}</div></div>`;
+ $("#app").innerHTML=desktop+`<div class="mobile-current">${tabbar}${mobileContent}</div>`;
+ document.querySelectorAll("#pbox").forEach(pb=>{pb.onclick=()=>$("#pic").click();pb.onkeydown=e=>{if(e.key==="Enter")$("#pic").click()}})}
 document.addEventListener("input",e=>{const t=e.target,c=C();if(t.dataset.nota){(S.nota||(S.nota={}))[t.dataset.nota]=t.value;save();return}
  if(t.id==="catq"){const q=t.value.toLowerCase();document.querySelectorAll("#catl [data-q]").forEach(r=>r.style.display=r.dataset.q.includes(q)?"":"none");return}
  if(t.id==="habFilter"){const q=t.value.toLocaleLowerCase("pt-BR");document.querySelectorAll("[data-hab-card]").forEach(card=>card.hidden=!card.dataset.habName.includes(q));return}
