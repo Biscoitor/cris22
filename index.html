@@ -343,6 +343,21 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 .wu-save-all-row span{font-size:11px;color:var(--mute)}
 .wu-card-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin:4px 0 8px}.wu-card-actions .pbtn{display:inline-block!important;margin:0!important;min-height:32px;position:relative;z-index:2}.wu-card-actions .wu-remove{background:#713b48!important;border-color:#9b5364!important;color:#fff!important}
 
+
+/* Navegação móvel em grade, inspirada no menu de nove quadrados do C.R.I.S. */
+.mobile-nav-trigger{display:none;position:fixed;right:16px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:80;width:64px;height:64px;border:0;border-radius:50%;background:#202026;box-shadow:0 5px 22px #000b;color:#fff;align-items:center;justify-content:center}
+.mobile-nav-trigger .dots{display:grid;grid-template-columns:repeat(3,9px);gap:5px}
+.mobile-nav-trigger .dots i{width:9px;height:9px;background:#fff;border-radius:1px;display:block}
+.mobile-nav-backdrop{position:fixed;inset:0;background:#0009;z-index:89;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.mobile-nav-sheet{width:min(520px,100%);background:#17171b;border:1px solid #494052;border-radius:18px 18px 12px 12px;box-shadow:0 12px 40px #000b;padding:16px;max-height:78dvh;overflow:auto}
+.mobile-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font:700 18px "Roboto Condensed",sans-serif}
+.mobile-nav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mobile-nav-grid button{min-height:86px;border:1px solid #38343f;background:#202026;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 4px;font-size:12px;font-weight:600}
+.mobile-nav-grid button:active,.mobile-nav-grid button:focus-visible{border-color:var(--acc);background:#30233f}
+.mobile-nav-grid .mi{font-size:24px;line-height:1}
+.mobile-nav-grid button.current{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+@media(max-width:760px){.mobile-nav-trigger{display:flex}.top{padding-bottom:10px}.stage{padding-bottom:96px}.tabs{position:sticky;top:0;background:var(--bg);z-index:10;padding-top:4px}}
+
 </style>
 <style id="catalog-layout-fix">
 /* Universal catalog modal layout */
@@ -421,6 +436,23 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <div id="mdl"></div>
 <div id="rollcard" hidden role="status" aria-live="polite"></div>
 <div id="tray" hidden><div class="in"><div class="d"><button data-d="4">d4</button><button data-d="6">d6</button><button data-d="8">d8</button><button data-d="10">d10</button><button data-d="12">d12</button><button data-d="20">d20</button><button data-d="100">d100</button><input id="expr" placeholder="2d6+3" aria-label="Expressão de dados"><button data-a="rx" style="border-color:var(--acc)">Rolar</button></div><div id="res" aria-live="polite"></div></div></div>
+<button id="mobileNavTrigger" class="mobile-nav-trigger" type="button" aria-label="Abrir navegação das telas" aria-expanded="false" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+<div id="mobileNav" class="mobile-nav-backdrop" hidden>
+ <section class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-label="Navegação das telas">
+  <div class="mobile-nav-head"><span>Navegar pelas telas</span><button type="button" data-mobile-nav="close" aria-label="Fechar menu">✕</button></div>
+  <div class="mobile-nav-grid">
+   <button type="button" data-mobile-nav="tab" data-tab="inv"><span class="mi">▤</span><span>Ficha / Inventário</span></button>
+   <button type="button" data-mobile-nav="tab" data-tab="combate"><span class="mi">⚔</span><span>Combate</span></button>
+   <button type="button" data-mobile-nav="tab" data-tab="hab"><span class="mi">✦</span><span>Habilidades</span></button>
+   <button type="button" data-mobile-nav="tab" data-tab="rit"><span class="mi">◈</span><span>Rituais</span></button>
+   <button type="button" data-mobile-nav="tab" data-tab="desc"><span class="mi">☷</span><span>Descrição</span></button>
+   <button type="button" data-mobile-nav="agents"><span class="mi">♙</span><span>Agentes</span></button>
+   <button type="button" data-mobile-nav="cloud"><span class="mi">☁</span><span>Salvar na nuvem</span></button>
+   <button type="button" data-mobile-nav="export"><span class="mi">⇧</span><span>Exportar</span></button>
+   <button type="button" data-mobile-nav="close"><span class="mi">×</span><span>Fechar menu</span></button>
+  </div>
+ </section>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -446,7 +478,7 @@ const SOON={campanhas:"Aqui você vai organizar as suas campanhas: mesas, jogado
 function renderNav(v){$("#nav").innerHTML=`<div class="nv"><div class="nl"><i class="mk"></i><b>Fichas Paranormais</b></div><div class="nt">${HUB.map(k=>`<button class="${k===v?"on":""}" data-g="ir" data-id="${k}">${HUBN[k]}</button>`).join("")}</div><div class="nr"><span class="dim cloudst">${esc(cloudTxt)}</span><button data-g="menu" aria-label="Menu da conta">☰</button><div class="gm" id="accm" hidden><button data-g="cloudsave">Salvar na nuvem</button><button data-a="exp">Exportar</button><button data-a="imp">Importar</button><button data-g="sair">Sair</button></div></div></div>`}
 function renderHub(v){renderNav(v);if(v==="agentes")return renderAgentes();$("#agentes").innerHTML=`<div class="agw"><h2 class="agh2">${HUBN[v]}</h2><p class="dim">${SOON[v]}</p></div>`}
 const readLogin=()=>{try{return localStorage.getItem(LOGKEY)}catch(e){return null}};
-function show(v){view=v;$("#login").hidden=v!=="login";$("#agentes").hidden=!HUB.includes(v);$("#nav").hidden=!HUB.includes(v);$("#app").hidden=v!=="ficha";document.querySelector(".top").hidden=v!=="ficha";$("#tray").hidden=v!=="ficha";const rc=$("#rollcard");if(rc&&v!=="ficha")rc.hidden=true;if(v!=="ficha"&&typeof catK!=="undefined"&&catK){catK=null;drawModal()}
+function show(v){view=v;$("#login").hidden=v!=="login";$("#agentes").hidden=!HUB.includes(v);$("#nav").hidden=!HUB.includes(v);$("#app").hidden=v!=="ficha";document.querySelector(".top").hidden=v!=="ficha";$("#tray").hidden=v!=="ficha";const mnt=$("#mobileNavTrigger");if(mnt)mnt.hidden=v!=="ficha";if(v!=="ficha")closeMobileNav();const rc=$("#rollcard");if(rc&&v!=="ficha")rc.hidden=true;if(v!=="ficha"&&typeof catK!=="undefined"&&catK){catK=null;drawModal()}
  if(HUB.includes(v))renderHub(v);if(v==="ficha")render();window.scrollTo(0,0)}
 function renderLogin(){$("#login").innerHTML=`<div class="lg"><div class="lgc"><div class="mark" aria-hidden="true"></div><h1>Fichas Paranormais</h1><p class="dim">Crie e guarde as fichas dos seus agentes. Elas ficam salvas na sua conta e aparecem em todos os seus aparelhos.</p><button class="gbtn" data-g="entrar">Entrar com a sua conta</button><button class="lnk" data-g="local">Continuar sem conta (só neste aparelho)</button><p class="warn" id="lgmsg" role="status"></p></div></div>`}
 async function entrar(local){
@@ -1134,6 +1166,11 @@ $("#fimgs").onchange=e=>{const fs=[...e.target.files],k=KIND[catK];e.target.valu
   if(!es.length){if(--left===0)fin();return}
   readImg(f,d=>{if(d){es.forEach(x=>{IMG()[keyOf(k,x)]=d});ok++}if(--left===0)fin()})})};
 document.addEventListener("paste",e=>{if(!catK||!fotoKey)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();readImg(f,d=>{if(d){IMG()[fotoKey]=d;save()}drawModal()})});
+function closeMobileNav(){const panel=document.getElementById("mobileNav"),trigger=document.getElementById("mobileNavTrigger");if(panel)panel.hidden=true;if(trigger)trigger.setAttribute("aria-expanded","false")}
+const mobileTrigger=document.getElementById("mobileNavTrigger");
+if(mobileTrigger)mobileTrigger.addEventListener("click",()=>{const panel=document.getElementById("mobileNav");panel.hidden=!panel.hidden;mobileTrigger.setAttribute("aria-expanded",String(!panel.hidden))});
+document.getElementById("mobileNav")?.addEventListener("click",e=>{if(e.target.id==="mobileNav"){closeMobileNav();return}const b=e.target.closest("[data-mobile-nav]");if(!b)return;const action=b.dataset.mobileNav;closeMobileNav();if(action==="close")return;if(action==="tab"){tab=b.dataset.tab;render();window.scrollTo({top:0,behavior:"smooth"});return}if(action==="agents"){show("agentes");return}if(action==="cloud"){cloudSave();return}if(action==="export"){exportJson();return}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMobileNav()});
 load();renderLogin();show("login");
 $("#cloud").onclick=()=>{if(!DB||!UID)cs("☁ entre com Google para sincronizar");else reconcile()};
 $("#cloudsave").onclick=()=>cloudSave();
