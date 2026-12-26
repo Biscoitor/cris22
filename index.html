@@ -2,22 +2,1079 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0c0e">
 <title>Fichas Paranormais</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta name="claude:search" content="Ficha de personagem escura para RPG de investigação paranormal, no estilo do C.R.I.S. Pentágono de atributos, barras de vida, sanidade e esforço, tabela de perícias com treino, defesa, inventário por categoria com carga, combate, habilidades e rituais. Dados salvos no navegador, com exportação em JSON.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0c0c0e;--panel:#17171b;--ink:#e9e9ee;--mute:#8d8d99;--line:#34343c;--acc:#8b5cf6;--red:#b4201e;--pur:#8a2be2;--ora:#f58a07;--g:#4fb36a;--b:#4aa3ff;--v:#b57bff;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Roboto,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input,textarea{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:3px 2px;width:100%;min-width:0}
+input[type=number]{-moz-appearance:textfield}
+textarea{border:1px solid var(--line);border-radius:3px;padding:8px;min-height:140px;resize:vertical}
+select{width:100%}
+small,.lb{font:700 10px "Roboto Condensed",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.top{max-width:1000px;margin:0 auto;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.top .bar{display:flex;gap:6px;flex-wrap:wrap}.top select{width:auto}
+.stage{max-width:1000px;margin:0 auto;padding:8px 10px;display:grid;gap:18px;grid-template-columns:310px 270px minmax(0,1fr)}
+@media(max-width:960px){.stage{grid-template-columns:1fr}}
+.hd{display:grid;grid-template-columns:50px 1fr 1fr;gap:6px 14px;align-items:end}
+.pic{width:50px;height:60px;border:1px solid var(--line);background:var(--panel) center/cover;cursor:pointer;grid-row:span 2;font-size:10px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center}
+.pent{position:relative;width:270px;height:260px;margin:6px auto}
+.pent svg{position:absolute;inset:0}
+.at{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border:2px solid var(--ink);border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.at input{width:36px;text-align:center;border:0;font:700 26px "Roboto Condensed",sans-serif;padding:0}
+.at button{border:0;background:none;padding:0;font:700 11px "Roboto Condensed",sans-serif}
+.at small{font-size:8px}
+.ctr{position:absolute;left:135px;top:130px;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:radial-gradient(#fff,#bbb);color:#000;display:flex;align-items:center;justify-content:center;font:700 13px "Roboto Condensed",sans-serif;z-index:0}
+.at{z-index:1}
+.mini{display:flex;gap:10px;align-items:flex-end;margin:8px 0}
+.mini label{flex:1}.mini input{text-align:center;border:1px solid var(--ink);padding:6px}
+.vit{margin:8px 0}.vit .lb{text-align:center;display:block;font-size:12px;color:var(--ink)}
+.vb{display:flex;align-items:stretch;border:1px solid var(--ink);height:32px;position:relative;overflow:hidden}
+.vb button{border:0;border-radius:0;background:rgba(0,0,0,.35);width:30px;padding:0;position:relative;z-index:1}
+.vb .fill{position:absolute;left:0;top:0;bottom:0;transition:width .2s}
+.vb .mid{flex:1;display:flex;justify-content:center;align-items:center;gap:3px;position:relative;z-index:1;font-weight:500}
+.vb .mid input{width:44px;text-align:right;border:0;text-shadow:0 0 3px #000;font-weight:500}
+.pv .fill{background:var(--red)}.san .fill{background:var(--pur)}.pe .fill{background:var(--ora)}
+.def{display:flex;gap:10px;align-items:center;margin-top:14px}
+.shield{width:50px;height:56px;display:flex;align-items:center;justify-content:center;font:700 20px "Roboto Condensed",sans-serif;background:none;position:relative}
+.shield svg{position:absolute;inset:0}.shield span{position:relative}
+.def .f{flex:1}.def input.s{width:34px;text-align:center;display:inline-block}
+.def .x{text-align:center;width:62px}.def .x b{display:block;font:700 18px Roboto;border-bottom:1px solid var(--ink)}.def .x input{text-align:center;font:700 18px Roboto}
+.ln{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.ln .lb{white-space:nowrap}
+.pt{width:100%;border-collapse:collapse}
+.pt th{font:700 9px "Roboto Condensed",sans-serif;color:var(--mute);text-transform:uppercase;text-align:center;padding:2px}
+.pt td{padding:3px 2px;text-align:center;white-space:nowrap}
+.pt td.n{text-align:left}.pt td.n b{font-weight:500}
+.pt input{width:34px;text-align:center;border-bottom-color:var(--acc);padding:1px}
+.pt .d{border:0;background:none;color:var(--ink);padding:0 4px;font-size:15px}
+.t0{color:var(--ink)}.t5{color:var(--g)}.t10{color:var(--b)}.t15{color:var(--v)}
+.pt .dim,.dim{color:var(--mute)}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;border-radius:0;font:700 12px "Roboto Condensed",sans-serif;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.tabs .on{color:var(--ink);border-bottom-color:var(--ink)}
+.camp{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.lim{display:flex;align-items:center;gap:6px;margin:8px 0;flex-wrap:wrap}
+.lim .lb{min-width:92px;font-size:11px;color:var(--ink)}
+.lim input{width:42px;height:34px;text-align:center;border:1px solid var(--ink);padding:0;font-weight:700}
+.lim input.w{width:76px}
+.novo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.novo button{border-color:var(--acc);font-weight:500}
+.card{background:var(--panel);margin-bottom:8px;border-radius:3px}
+.card .h{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.card .h .tx{flex:1;cursor:pointer}.card .h .tx b{display:block;font-size:13px}
+.card .h .sm{font-size:12px}.card .k{color:var(--acc)}
+.card .ch{border:0;background:none;color:var(--acc);padding:2px 6px;font-size:16px}
+.card .bd{padding:4px 12px 12px;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.card input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:50}
+.md{background:var(--bg);border:1px solid var(--line);width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;padding:14px;gap:10px}
+.mh{display:flex;justify-content:space-between;align-items:center;font:700 20px "Roboto Condensed",sans-serif}.mh button{border:0;background:none;font-size:26px}
+.mt{display:flex;border:1px solid var(--acc)}.mt button{flex:1;border:0;border-radius:0;background:none}.mt .on{background:var(--acc);color:#fff}
+.ms{display:flex;gap:4px;flex-wrap:wrap}.ms button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mute)}.ms .on{color:var(--ink);border-bottom-color:var(--acc)}
+[hidden]{display:none!important}
+#nav{background:#0d0d10;border-bottom:2px solid var(--acc);position:sticky;top:0;z-index:20}
+.nv{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;flex-wrap:wrap}
+.nl{display:flex;align-items:center;gap:8px;font:700 17px "Roboto Condensed",sans-serif;letter-spacing:.04em;white-space:nowrap}
+.mk{width:22px;height:22px;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-block}
+.nt{display:flex;gap:2px;overflow-x:auto}
+.nt button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-size:15px;color:var(--mute);padding:8px 10px}
+.nt .on{color:var(--ink);border-bottom-color:var(--acc)}
+.nr{position:relative;display:flex;align-items:center;gap:8px}.nr .gm{top:34px;right:0;min-width:150px}
+@media(max-width:760px){.nt{order:3;width:100%}}
+.agbtn{display:flex;justify-content:flex-end;margin-bottom:8px}
+.agh2{font:700 18px "Roboto Condensed",sans-serif;margin:0 0 18px;color:var(--ink)}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lgc{width:min(380px,100%);text-align:center;border:1px solid var(--line);background:var(--panel);padding:32px 24px}
+.lgc h1{font:700 28px "Roboto Condensed",sans-serif;margin:16px 0 6px}
+.mark{width:56px;height:56px;margin:0 auto;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.gbtn{width:100%;padding:12px;background:var(--acc);border:0;color:#fff;font-weight:700;border-radius:3px;margin-top:20px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;margin-top:14px}
+.pbtn{background:var(--acc);border:0;color:#fff;border-radius:3px;font-weight:700;padding:7px 14px}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+.agw{max-width:900px;margin:0 auto;padding:14px 12px}
+.agt{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px}
+.agt>b{font:700 20px "Roboto Condensed",sans-serif;letter-spacing:.04em}
+.agh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.agh h2{font:700 18px "Roboto Condensed",sans-serif;margin:0;color:var(--ink)}
+.agl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,290px));gap:34px 44px}
+.acard{position:relative;display:flex;background:var(--panel);min-height:92px}
+.aph{width:92px;flex:none;background:#000 center/cover;display:flex;align-items:center;justify-content:center;color:var(--mute);font:700 30px "Roboto Condensed",sans-serif}
+.ain{flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ain b{font-size:17px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:22px}
+.ain span{font-size:12px}.ain .reg{font-size:10px;color:var(--mute)}
+.ain .pbtn{align-self:flex-end;margin-top:auto;font-size:11px;padding:4px 10px}
+.gear{position:absolute;top:2px;right:2px;border:0;background:none;color:var(--ink);padding:2px 7px;font-size:15px}
+.gm{position:absolute;top:26px;right:4px;background:var(--bg);border:1px solid var(--line);z-index:5;display:flex;flex-direction:column}
+.gm button{border:0;text-align:left;border-radius:0;font-size:12px}
+.pl{display:flex;gap:6px;flex-wrap:wrap}.pl button{background:#000;border:0;border-radius:14px;font-size:11px;padding:4px 10px;color:var(--ink)}.pl .on{color:var(--acc)}
+.bdg{display:inline-block;padding:2px 8px;font:700 11px "Roboto Condensed",sans-serif;text-transform:uppercase;color:#fff;border-radius:2px;border:1px solid var(--line);margin:8px 0 4px}
+.pr2 div{margin:2px 0}.dtx p{margin:8px 0;text-align:justify}.ent details{margin-top:6px}.ent summary{font-size:12px}
+.fto{float:right;width:104px;min-height:104px;margin:0 0 6px 12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;background:#000}.fto img{width:100%;display:block}.fs{position:relative;width:100%;min-height:104px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;background:#000}.fto.f4{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:148px;min-height:0;border:0}.fto.f4 .fs{min-height:70px}.fto .rm{position:absolute;top:0;right:0;padding:0 6px;background:rgba(0,0,0,.6)}.fto button{font-size:11px}.ed::after{content:"";display:block;clear:both}
+.dice{width:46px;height:46px;border:1px solid var(--ink);border-radius:3px;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;flex:none}.dice:hover{border-color:var(--acc);color:var(--acc)}
+#rollcard{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100% - 24px));background:#14111c;border:2px solid var(--acc);padding:12px 16px 10px;z-index:60;text-align:center}
+#rollcard[hidden]{display:none}
+#rollcard .x{position:absolute;top:0;right:4px;border:0;background:none;font-size:22px;padding:0 6px}
+#rollcard .rt{font-weight:700;font-size:16px;margin:0 22px 8px}
+#rollcard .rv{display:flex;align-items:center;justify-content:center;gap:16px}
+#rollcard .rv>div+div{border-left:1px solid var(--line);padding-left:16px}
+#rollcard b{display:block;font:700 36px "Roboto Condensed",sans-serif;line-height:1}
+#rollcard span{font-size:10px;color:var(--mute);letter-spacing:.08em}
+#rollcard.crit{border-color:#e0a800}
+#rollcard .cb{color:#ffd24a;font:700 12px "Roboto Condensed",sans-serif;letter-spacing:.06em;margin:-2px 0 8px}
+#rollcard .rd{font-size:11px;color:var(--mute);margin-top:6px}
+.hx{width:30px;height:30px;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none}
+#catq{border:0;background:var(--panel);padding:12px;border-radius:3px}
+#catl{overflow:auto;flex:1;min-height:140px}
+.ent{background:var(--panel);margin-bottom:8px;border-radius:3px}
+.eh{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.eb{flex:1;min-width:0}.eb .sub{font-size:11px}.eb .st{font-size:12px;margin-top:2px}.ent .k{color:var(--acc)}
+.ev{border:0;background:none;color:var(--acc);font-size:16px}
+.plus{background:var(--acc);border:0;color:#fff;width:44px;height:40px;font-size:22px;padding:0}
+.ed{padding:4px 14px 12px;border-top:1px solid var(--line);font-size:13px}
+.rm{color:#e66;border-color:transparent}
+.row2{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px dotted var(--line)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
+.warn{color:#ff6b6b;font-weight:700}
+#tray{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--acc);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+#tray .in{max-width:1000px;margin:0 auto}
+#tray .d{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#tray .d button{padding:3px 8px}#tray .d input{width:90px;border:1px solid var(--line);padding:4px 6px}
+#res{margin-top:3px;min-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#res b{color:var(--acc);font-size:18px}
+
+/* Assistente de criação de personagem */
+#wizard{position:fixed;inset:0;z-index:80;background:#101012;overflow:auto;color:var(--ink)}
+.wz-wrap{max-width:760px;margin:0 auto;padding:38px 22px 48px;min-height:100vh}
+.wz-steps{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 30px;max-width:560px;flex-wrap:wrap}
+.wz-step{font-weight:700;color:#ddd;white-space:nowrap}.wz-step.on{color:var(--acc)}
+.wz-line{height:1px;background:#aaa;width:clamp(18px,7vw,68px)}
+.wz-content{max-width:560px;margin:0 auto}
+.wz-intro{font-size:13px;line-height:1.55;margin:0 0 14px;color:#ddd}
+.wz-attr-layout{display:grid;grid-template-columns:1fr 270px;gap:28px;align-items:center;margin-top:58px}
+.wz-pent{position:relative;width:270px;height:260px}
+.wz-pent .at{width:84px;height:84px}
+.wz-pent .at input{font-size:25px}
+.wz-counter{text-align:center;margin-top:12px;color:var(--mute);font-size:12px}
+.wz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.wz-origin-list{display:grid;gap:8px;margin-top:16px}
+.wz-origin{background:#202023;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.wz-origin{display:grid;grid-template-columns:minmax(0,1fr) auto auto}.wz-origin .wz-ot{min-width:0}.wz-origin-detail{grid-column:1/-1;border-top:1px solid var(--line);padding:8px 2px 2px;font-size:12px;line-height:1.5;color:#ddd}.wz-origin-detail p{margin:6px 0}.wz-origin b{display:block}.wz-origin small{display:block;text-transform:none;letter-spacing:0;font:12px/1.45 Roboto,sans-serif;margin-top:3px;color:#aaa}
+.wz-origin .pbtn{flex:none}
+.wz-search{background:#222;border:1px solid var(--line);padding:10px;width:100%;margin:10px 0}
+.wz-classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.wz-class{background:#202023;padding:14px;display:flex;flex-direction:column;min-height:300px}
+.wz-class h3{font:700 20px "Roboto Condensed",sans-serif;border-bottom:1px solid var(--acc);margin:0 0 12px;padding-bottom:8px}
+.wz-class p{font-size:12px;line-height:1.55;text-align:justify;flex:1}
+.wz-class .pbtn{align-self:center;min-width:110px}
+.wz-desc label{display:block;margin:14px 0 6px;font-weight:700}
+.wz-desc input,.wz-desc textarea{display:block;background:#202023;border:1px solid var(--line);padding:10px;margin-top:4px}
+.wz-desc textarea{min-height:80px}
+@media(max-width:650px){.wz-attr-layout{grid-template-columns:1fr;margin-top:25px}.wz-pent{margin:auto}.wz-classes{grid-template-columns:1fr}.wz-class{min-height:0}.wz-steps{gap:5px}.wz-step{font-size:12px}.wz-line{width:12px}}
+
+.ficha-desc{display:flex;flex-direction:column;gap:10px}.ficha-desc label{display:block;margin:0 0 12px;font-weight:700}.ficha-desc textarea{display:block;width:100%;min-height:108px;margin-top:4px;background:#202023;border:1px solid var(--line);border-radius:4px;padding:9px;color:var(--ink);font:14px/1.4 Roboto,system-ui,sans-serif;resize:vertical}.ficha-desc label:first-child textarea{min-height:108px}
+.ritual-elements{display:flex;gap:16px;overflow-x:auto;margin:8px 0 12px;padding-bottom:2px}.ritual-elements button{font-size:12px;padding:6px 2px}.ritual-elements button.on{color:var(--ink);border-bottom-color:var(--acc)}.ritual-circles{margin:8px 0 12px}.ritual-circles button{background:#111;border-radius:5px;padding:5px 9px;font-size:11px}.ritual-circles button.on{color:var(--acc);background:#24212b}
+
+/* Layout consistente para todos os catálogos: cabeçalho fixo e lista rolável */
+.ov{align-items:center;overflow:hidden}
+.md{
+  width:min(820px,100%);
+  height:min(900px,calc(100dvh - 20px));
+  max-height:calc(100dvh - 20px);
+  min-height:0;
+  overflow:hidden;
+  flex:0 1 820px;
+  gap:10px;
+}
+.md>.mh,.md>.mt,.md>.ms,.md>.pl,.md>#mmsg,.md>#catq,.md>details{flex:0 0 auto;min-width:0}
+.md>.mh{min-height:30px}
+.md>.mt{min-height:36px}
+.md>.ms,.md>.pl{max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin}
+.md>#catq{width:100%;height:40px;flex-shrink:0}
+.md>#catl{
+  display:block;
+  flex:1 1 auto;
+  min-height:0;
+  max-height:none;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding-right:3px;
+}
+.md>#catl>.ent{width:100%;min-width:0}
+.md .eh{min-width:0;gap:10px}
+.md .eb{min-width:0;overflow-wrap:anywhere}
+.md .eb .sub{white-space:normal;overflow-wrap:anywhere}
+.md .ed{min-width:0;overflow-wrap:anywhere}
+.md .ed .dtx{overflow-wrap:anywhere}
+.md .ed .fto{max-width:104px}
+.md>details{max-height:24vh;overflow:auto;border-top:1px solid var(--line);padding-top:5px}
+.md>details[open]{max-height:30vh}
+.md>details textarea{width:100%;max-width:100%}
+.md .plus{flex:0 0 44px}
+.md .ev{flex:0 0 24px}
+@media(max-width:600px){
+ .ov{padding:6px}
+ .md{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);padding:10px;gap:8px}
+ .md>.mh{font-size:18px}
+ .md>.ms{gap:8px}
+ .md .eh{padding:9px 8px;gap:7px}
+ .md .plus{width:38px;height:38px;flex-basis:38px}
+ .md>details{max-height:20vh}
+}
+
+
+/* Visual da aba Habilidades inspirado no layout de cartões expansíveis */
+.hab-panel{width:100%;max-width:100%;padding:2px 0 20px}
+.hab-toolbar{display:flex;align-items:center;gap:12px;margin:8px 0 24px}
+.hab-toolbar input{flex:1;min-width:0;height:34px;background:transparent;border:0;border-bottom:1px solid #bdbdbd;border-radius:0;padding:5px 2px;color:var(--ink);font:14px Roboto,system-ui,sans-serif}
+.hab-toolbar input:focus{outline:0;border-bottom:2px solid var(--acc)}
+.hab-toolbar .pbtn{min-width:58px;height:30px;padding:5px 12px}
+.hab-newrow{display:flex;justify-content:flex-end;margin:0 0 12px}
+.hab-newbtn{border:1px solid var(--acc)!important;background:transparent!important;color:var(--ink)!important;border-radius:0!important;padding:7px 12px!important;font-size:12px!important;font-weight:700!important}
+.hab-list{display:flex;flex-direction:column;gap:7px}
+.hab-card{background:var(--panel);border-radius:2px;overflow:hidden}
+.hab-head{display:flex;align-items:center;min-height:43px;padding:0 10px;gap:8px}
+.hab-chevron{flex:0 0 28px;width:28px;height:36px;border:0!important;background:none!important;color:var(--acc)!important;font-size:23px!important;line-height:1;padding:0!important}
+.hab-title{flex:1;min-width:0;text-align:left;border:0!important;background:none!important;color:var(--ink)!important;padding:10px 2px!important;font:700 12px "Roboto Condensed",sans-serif!important}
+.hab-body{margin:0 7px 7px;padding:12px 8px 4px;border-top:1px solid var(--acc)}
+.hab-description{font:14px/1.5 Roboto,system-ui,sans-serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.hab-actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.hab-actions button{border:0!important;background:none!important;padding:3px 5px!important;font-size:10px!important}
+.hab-actions .rm{color:#e16b6b!important}
+.hab-edit{color:#78b879!important}
+.hab-empty{padding:14px 2px}
+
+
+/* Rituais: mesmo padrão visual expansível da aba Habilidades */
+.rit-meta{font:italic 11px Roboto,system-ui,sans-serif;color:var(--mute);font-weight:400;margin-left:4px}
+.rit-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-bottom:10px;font:12px/1.4 Roboto,system-ui,sans-serif;color:var(--ink)}
+.rit-detail-grid b{color:var(--acc)}
+.rit-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.rit-actions .pbtn{font-size:11px;padding:6px 10px}
+@media(max-width:600px){.rit-meta{display:block;margin:3px 0 0}.rit-detail-grid{grid-template-columns:1fr}.rit-actions .pbtn{flex:1 1 auto}}
+
+
+/* Editor de arma do inventário */
+.weapon-overlay{position:fixed;inset:0;z-index:130;background:#0009;display:flex;align-items:center;justify-content:center;padding:0}
+.weapon-modal{width:min(860px,100vw);height:min(620px,100dvh);background:#202020;color:#f3f3f3;display:flex;flex-direction:column;box-shadow:0 12px 45px #0009;overflow:hidden}
+.weapon-modal-head{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:20px}
+.weapon-modal-head button{font-size:25px;border:0;background:none;color:#fff}
+.weapon-modal-scroll{overflow-y:auto;flex:1;min-height:0;padding:8px 12px 16px}
+.weapon-field{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}
+.weapon-field input,.weapon-field select,.weapon-field textarea{background:#111;border:1px solid #333;color:#f5f5f5;padding:7px 8px;min-width:0;width:100%;height:30px;font:14px Roboto,system-ui,sans-serif}
+.weapon-field textarea{height:72px;resize:vertical}
+.weapon-name{max-width:290px;margin-bottom:10px}
+.weapon-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;align-items:end}
+.weapon-section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 7px}
+.weapon-section-head .pbtn{padding:7px 12px}
+.weapon-improvements{background:#111;min-height:36px;padding:3px}
+.weapon-improvements input{width:100%;background:transparent;border:0;color:#fff;padding:7px}
+.weapon-description{margin-top:14px}
+.weapon-image-pick{width:86px;height:54px;background:#fff;color:#888;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:6px}
+.weapon-image-pick img{width:100%;height:100%;object-fit:contain}
+.weapon-image-pick span{font-size:30px}
+.weapon-modal-foot{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;gap:24px;padding:10px 14px}
+.weapon-modal-foot button{padding:8px 16px}
+@media(max-width:650px){.weapon-modal{height:100dvh}.weapon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.weapon-name{max-width:none}.weapon-modal-foot{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+
+
+.weapon-summary .fg>div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:4px 0}
+.weapon-summary .fg>div b{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.weapon-read-desc{font-size:13px;line-height:1.45;margin:10px 0;padding:9px;background:#151518;border:1px solid var(--line);border-radius:3px}
+.weapon-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.weapon-card-actions button{font-size:12px}
+
+
+/* Catálogo completo de modificações e maldições */
+.wu-overlay{position:fixed;inset:0;z-index:150;background:#000a;display:flex;align-items:center;justify-content:center;padding:10px}
+.wu-modal{width:min(520px,100%);max-height:min(720px,calc(100dvh - 20px));background:#202020;color:#f5f5f5;display:flex;flex-direction:column;overflow:hidden;border-radius:4px;box-shadow:0 12px 48px #000b}
+.wu-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-size:18px;flex:0 0 auto}
+.wu-head button{background:none;border:0;color:#eee;font-size:24px}
+.wu-tabs{display:flex;margin:0 12px 10px;border:1px solid var(--acc);flex:0 0 auto}
+.wu-tabs button{flex:1;padding:8px 10px;background:transparent;border:0;color:#ddd}
+.wu-tabs button.on{background:var(--acc);color:white}
+.wu-list{overflow:auto;min-height:0;padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.wu-card{display:flex;flex:0 0 auto;align-items:stretch;background:#171717;min-height:0;height:auto;overflow:visible}
+.wu-card-content{padding:12px;flex:1 1 auto;min-width:0;overflow:visible}
+.wu-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;align-items:stretch}
+.wu-desc-input{min-height:88px;height:88px;max-height:220px;resize:vertical;overflow:auto}
+.wu-card-actions{margin:8px 0 10px}
+.wu-card .pbtn{margin:0 auto 0 0}
+.wu-accent{width:4px;flex:0 0 4px;background:var(--acc);margin:10px 0}
+.wu-card-content{padding:10px;flex:1;min-width:0}
+.wu-name{font-size:16px;margin-bottom:7px}
+.wu-name span{font-size:11px;color:var(--mute);font-style:italic}
+.wu-card p{font-size:12px;line-height:1.5;color:#aaa;margin:0 0 10px}
+.wu-card .pbtn{display:block;margin-left:auto;padding:7px 10px}
+.wu-card .pbtn:disabled{opacity:.5;cursor:default}
+.weapon-selected-list{font-size:12px;line-height:1.7;color:#bbb;white-space:normal;overflow-wrap:anywhere}
+.weapon-selected-list b{color:#eee}
+
+.wu-kind-tabs{margin-top:8px}.wu-kind-tabs button{min-width:92px}
+
+.we-effects-group{display:flex;flex-direction:column;gap:7px;margin:8px 0 12px}
+.we-effects-group> b{font-size:12px;color:var(--acc);letter-spacing:.03em}
+.we-effect{background:#151518;border-left:3px solid var(--acc);padding:8px 10px;border-radius:3px}
+.we-effect b{display:block;font-size:13px;color:var(--ink)}
+.we-effect small{display:block;color:var(--mute);font-size:10px;margin-top:2px}
+.we-effect p{margin:5px 0 0;color:#bdbdc5;font-size:12px;line-height:1.45;white-space:normal}
+.we-no-effect{margin:0;color:var(--mute);font-size:12px}
+
+
+.wu-desc-label{display:block;margin:9px 0 8px;color:var(--mute);font-size:11px;font-weight:700}
+.wu-desc-input{display:block;box-sizing:border-box;width:100%;min-height:66px;margin-top:5px;padding:8px;background:#111113;border:1px solid #3a3940;border-radius:3px;color:var(--ink);font:12px/1.4 Roboto,system-ui,sans-serif;resize:vertical}
+.wu-desc-input:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+.wu-card-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.wu-save-desc{background:transparent!important;border:1px solid var(--acc)!important;color:var(--ink)!important;padding:7px 10px!important;font-size:11px!important}
+.we-effect p{white-space:pre-wrap}
+
+
+.wu-save-all-row{display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.wu-save-all{background:var(--acc)!important;color:#fff!important;border:0!important;border-radius:3px!important;padding:9px 14px!important;font-weight:700!important;font-size:12px!important}
+.wu-save-all-row span{font-size:11px;color:var(--mute)}
+.wu-card-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin:4px 0 8px}.wu-card-actions .pbtn{display:inline-block!important;margin:0!important;min-height:32px;position:relative;z-index:2}.wu-card-actions .wu-remove{background:#713b48!important;border-color:#9b5364!important;color:#fff!important}
+
+</style>
+<style id="catalog-layout-fix">
+/* Universal catalog modal layout */
+#mdl .ov{
+ position:fixed!important;inset:0!important;z-index:100!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:8px!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#mdl .md{
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;
+ width:min(820px,calc(100vw - 16px))!important;
+ height:min(900px,calc(100vh - 16px))!important;
+ height:min(900px,calc(100dvh - 16px))!important;
+ max-height:calc(100vh - 16px)!important;
+ max-height:calc(100dvh - 16px)!important;
+ min-height:0!important;overflow:hidden!important;
+ padding:12px!important;gap:9px!important;flex:0 1 820px!important;
+}
+#mdl .md>.mh,#mdl .md>.mt,#mdl .md>.ms,#mdl .md>.pl,
+#mdl .md>.ritual-filter-block,#mdl .md>#mmsg,#mdl .md>#catq,#mdl .md>details{
+ flex:0 0 auto!important;min-width:0!important;
+}
+#mdl .md>.mh{min-height:30px!important}
+#mdl .md>.mt{min-height:34px!important;display:flex!important}
+#mdl .md>.ms{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+#mdl .md>.pl{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+#mdl .md>.ritual-filter-block{display:block!important;width:100%!important;overflow:visible!important}
+#mdl .ritual-filter-label{font-size:10px!important;letter-spacing:.08em!important;color:var(--mute)!important;margin:0 0 3px!important}
+#mdl .ritual-elements{display:flex!important;flex-wrap:wrap!important;gap:4px!important;overflow:visible!important;white-space:normal!important;margin:0!important;padding:0!important}
+#mdl .ritual-elements button{flex:0 0 auto!important;padding:5px 9px!important;min-height:28px!important}
+#mdl .ritual-circles{display:flex!important;flex-wrap:wrap!important;gap:5px!important;overflow:visible!important;white-space:normal!important;margin:0!important;padding:0!important}
+#mdl .ritual-circles button{flex:0 0 auto!important;min-height:28px!important;padding:5px 9px!important}
+#mdl .md>#catq{display:block!important;width:100%!important;min-height:40px!important;box-sizing:border-box!important}
+#mdl .md>#catl{
+ display:block!important;position:relative!important;
+ flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+ padding:1px 4px 2px 0!important;
+}
+#mdl .md>#catl>.ent{display:block!important;width:100%!important;box-sizing:border-box!important}
+#mdl .md .eh{display:flex!important;align-items:center!important;min-width:0!important;gap:9px!important}
+#mdl .md .eb{flex:1 1 auto!important;min-width:0!important;overflow-wrap:anywhere!important}
+#mdl .md .eb .sub{white-space:normal!important;overflow-wrap:anywhere!important}
+#mdl .md .plus{flex:0 0 42px!important;width:42px!important}
+#mdl .md .ev{flex:0 0 24px!important}
+#mdl .md .ed{overflow-wrap:anywhere!important;min-width:0!important}
+#mdl .md>details{max-height:22vh!important;overflow:auto!important}
+#mdl .md>details textarea{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:600px){
+ #mdl .md{width:calc(100vw - 12px)!important;height:calc(100dvh - 12px)!important;padding:9px!important;gap:7px!important}
+ #mdl .md>.ritual-elements{gap:3px!important}
+ #mdl .ritual-elements button{font-size:10px!important;padding:5px 7px!important}
+ #mdl .md .eh{padding:9px 7px!important;gap:6px!important}
+ #mdl .md .plus{flex-basis:36px!important;width:36px!important;height:36px!important}
+}
+
+.weapon-extra-damage{display:grid;gap:10px;margin:8px 0 16px}.weapon-extra-card{background:#191919;border-left:4px solid var(--accent,#8b50ed);border-radius:4px;padding:10px;display:grid;gap:8px}.weapon-extra-card .weapon-field{display:grid;gap:4px}.weapon-extra-card input{max-width:220px}
+</style>
 </head>
 <body>
-<div id="weaponEditor"></div><div id="weaponUpgradeModal"></div><div id="wizard" hidden></div>
-<div class="top"><div class="bar"><button data-g="agentes">← Agentes</button><b id="who"></b><select id="sel" hidden aria-label="Personagem"></select></div>
-<div class="bar"><span class="dim" id="ok" style="align-self:center">✓ salvo</span><span class="dim cloudst" id="cloud" role="button" tabindex="0" style="align-self:center;cursor:pointer" title="Sincronizar com a nuvem">☁ …</span><button id="cloudsave" title="Salva tudo na sua conta">Salvar na nuvem</button><button data-a="exp">Exportar</button><button data-a="imp">Importar</button><input type="file" id="file" accept=".json" hidden><input type="file" id="pic" accept="image/*" hidden><input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fimgs" accept="image/*" multiple hidden></div></div>
-<nav id="nav" hidden aria-label="Navegação principal"></nav><div id="login" hidden></div><div id="agentes" hidden></div><div class="stage" id="app" hidden></div>
+<div id="weaponEditor"></div>
+<div id="weaponUpgradeModal"></div>
+
+<div id="wizard" hidden></div>
+
+<div class="top" hidden><div class="bar"><button data-g="agentes">← Agentes</button><b id="who"></b><select id="sel" hidden aria-label="Personagem"></select></div>
+<div class="bar"><span class="dim" id="ok" style="align-self:center">✓ salvo</span><span class="dim cloudst" id="cloud" role="button" tabindex="0" style="align-self:center;cursor:pointer" title="Sincronizar com a nuvem">☁ …</span><button id="cloudsave" title="Salva tudo na sua conta (só você vê) e deixa disponível em outros aparelhos seus">Salvar na nuvem</button><button data-a="exp">Exportar</button><button data-a="imp">Importar</button><input type="file" id="file" accept=".json" hidden><input type="file" id="pic" accept="image/*" hidden><input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fimgs" accept="image/*" multiple hidden></div></div>
+<nav id="nav" hidden aria-label="Navegação principal"></nav>
+<div id="login" hidden></div>
+<div id="agentes" hidden></div>
+<div class="stage" id="app" hidden></div>
 <p id="msg" role="status" class="warn" style="max-width:1000px;margin:0 auto;padding:0 10px"></p>
-<p class="dim" style="max-width:1000px;margin:6px auto;padding:0 10px;font-size:12px">Projeto pessoal de fã, sem ligação oficial. Confira as fórmulas no seu livro e ajuste em “Outros” quando divergir. Dados ficam neste navegador; use Exportar para backup.</p>
-<div id="mdl"></div><div id="rollcard" hidden role="status" aria-live="polite"></div>
-<div id="tray"><div class="in"><div class="d"><button data-d="4">d4</button><button data-d="6">d6</button><button data-d="8">d8</button><button data-d="10">d10</button><button data-d="12">d12</button><button data-d="20">d20</button><button data-d="100">d100</button><input id="expr" placeholder="2d6+3" aria-label="Expressão de dados"><button data-a="rx" style="border-color:var(--acc)">Rolar</button></div><div id="res" aria-live="polite"></div></div></div>
-<script src="app.js" defer></script>
-</body></html>
+<p class="dim" style="max-width:1000px;margin:6px auto;padding:0 10px;font-size:12px">Projeto pessoal de fã, sem ligação oficial. Confira as fórmulas no seu livro e ajuste em “Outros” quando divergir. Dados ficam só neste navegador: use Exportar para backup.</p>
+<div id="mdl"></div>
+<div id="rollcard" hidden role="status" aria-live="polite"></div>
+<div id="tray" hidden><div class="in"><div class="d"><button data-d="4">d4</button><button data-d="6">d6</button><button data-d="8">d8</button><button data-d="10">d10</button><button data-d="12">d12</button><button data-d="20">d20</button><button data-d="100">d100</button><input id="expr" placeholder="2d6+3" aria-label="Expressão de dados"><button data-a="rx" style="border-color:var(--acc)">Rolar</button></div><div id="res" aria-live="polite"></div></div></div>
+<script>
+const ATT=[["AGI","Agilidade",-90],["INT","Intelecto",-18],["VIG","Vigor",54],["PRE","Presença",126],["FOR","Força",198]];
+const PER=[["Acrobacia","AGI","+"],["Adestramento","PRE","*"],["Artes","PRE","*"],["Atletismo","FOR",""],["Atualidades","INT",""],["Ciências","INT","*"],["Crime","AGI","*+"],["Diplomacia","PRE",""],["Enganação","PRE",""],["Fortitude","VIG",""],["Furtividade","AGI","+"],["Iniciativa","AGI",""],["Intimidação","PRE",""],["Intuição","PRE",""],["Investigação","INT",""],["Luta","FOR",""],["Medicina","INT",""],["Ocultismo","INT","*"],["Percepção","PRE",""],["Pilotagem","AGI","*"],["Pontaria","AGI",""],["Profissão","INT","*"],["Reflexos","AGI",""],["Religião","PRE","*"],["Sobrevivência","INT",""],["Tática","INT","*"],["Tecnologia","INT","*"],["Vontade","PRE",""]];
+const CL={combatente:{n:"Combatente",pv:[20,4],pe:[2,2],san:[12,3]},especialista:{n:"Especialista",pv:[16,3],pe:[3,3],san:[16,4]},ocultista:{n:"Ocultista",pv:[12,2],pe:[4,4],san:[20,5]}};
+const PAT=[[0,"Recruta","Baixo",[2,0,0,0]],[20,"Operador","Médio",[3,1,0,0]],[50,"Agente especial","Médio",[3,2,1,0]],[100,"Oficial de operações","Alto",[3,3,2,1]],[200,"Agente de elite","Ilimitado",[3,3,3,2]]];
+const TIPOS=[["arma","Arma"],["municao","Munição"],["protecao","Proteção"],["geral","Geral"],["amald","Item Amald."]];
+const ELEM=["Sangue","Morte","Conhecimento","Energia","Medo"];
+const TABS=[["combate","Combate"],["hab","Habilidades"],["rit","Rituais"],["inv","Inventário"],["desc","Descrição"]];
+const KEY="fichas-paranormais-v3";
+let S={chars:[],cur:null},tab="inv",logs=[],open=new Set();
+const $=s=>document.querySelector(s),msg=t=>{$("#msg").textContent=t};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function blank(){return{id:uid(),criado:Date.now(),nome:"Novo agente",jogador:"",origem:"",classe:"combatente",nex:5,pp:0,foto:"",camp:"",attr:{AGI:1,INT:1,VIG:1,PRE:1,FOR:1},cur:null,per:{},ex:{def:0,pv:0,pe:0,san:0,carga:0,bloq:0},desl:9,res:"",prof:"",lim:{},cred:"",items:[],hab:[],rit:[],desc:""}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+if(!S.chars)S={chars:[],cur:null};if(S.chars.length&&!S.chars.find(c=>c.id===S.cur))S.cur=S.chars[0].id;S.chars.forEach(c=>{if(!c.criado)c.criado=Date.now()})}
+//VIEWS-START
+const MAXAG=15,LOGKEY=KEY+"-in",HUB=["agentes","campanhas","ameacas","homebrew","patente"],HUBN={agentes:"Agentes",campanhas:"Campanhas",ameacas:"Ameaças",homebrew:"Homebrew",patente:"Patente"};let view="login";
+const SOON={campanhas:"Aqui você vai organizar as suas campanhas: mesas, jogadores e os agentes de cada uma. Esta área está em construção.",ameacas:"Aqui ficarão as ameaças e criaturas das suas campanhas. Esta área está em construção.",homebrew:"Aqui ficarão os itens, rituais e habilidades criados por você. Esta área está em construção.",patente:"Aqui ficará o controle de prestígio e patente dos agentes. Esta área está em construção."};
+function renderNav(v){$("#nav").innerHTML=`<div class="nv"><div class="nl"><i class="mk"></i><b>Fichas Paranormais</b></div><div class="nt">${HUB.map(k=>`<button class="${k===v?"on":""}" data-g="ir" data-id="${k}">${HUBN[k]}</button>`).join("")}</div><div class="nr"><span class="dim cloudst">${esc(cloudTxt)}</span><button data-g="menu" aria-label="Menu da conta">☰</button><div class="gm" id="accm" hidden><button data-g="cloudsave">Salvar na nuvem</button><button data-a="exp">Exportar</button><button data-a="imp">Importar</button><button data-g="sair">Sair</button></div></div></div>`}
+function renderHub(v){renderNav(v);if(v==="agentes")return renderAgentes();$("#agentes").innerHTML=`<div class="agw"><h2 class="agh2">${HUBN[v]}</h2><p class="dim">${SOON[v]}</p></div>`}
+const readLogin=()=>{try{return localStorage.getItem(LOGKEY)}catch(e){return null}};
+function show(v){view=v;$("#login").hidden=v!=="login";$("#agentes").hidden=!HUB.includes(v);$("#nav").hidden=!HUB.includes(v);$("#app").hidden=v!=="ficha";document.querySelector(".top").hidden=v!=="ficha";$("#tray").hidden=v!=="ficha";const rc=$("#rollcard");if(rc&&v!=="ficha")rc.hidden=true;if(v!=="ficha"&&typeof catK!=="undefined"&&catK){catK=null;drawModal()}
+ if(HUB.includes(v))renderHub(v);if(v==="ficha")render();window.scrollTo(0,0)}
+function renderLogin(){$("#login").innerHTML=`<div class="lg"><div class="lgc"><div class="mark" aria-hidden="true"></div><h1>Fichas Paranormais</h1><p class="dim">Crie e guarde as fichas dos seus agentes. Elas ficam salvas na sua conta e aparecem em todos os seus aparelhos.</p><button class="gbtn" data-g="entrar">Entrar com a sua conta</button><button class="lnk" data-g="local">Continuar sem conta (só neste aparelho)</button><p class="warn" id="lgmsg" role="status"></p></div></div>`}
+async function entrar(local){const m=$("#lgmsg");if(!local){m.textContent="Entrando…";let ok=false;try{if(typeof claude!=="undefined"&&claude.use){const u=await claude.use("user");if(u){await u.id();ok=true}}}catch(e){}
+  if(!ok){m.textContent="Não consegui acessar a sua conta aqui. Abra o link já logado no Claude, ou continue sem conta (as fichas ficam só neste aparelho).";return}}
+ try{localStorage.setItem(LOGKEY,local?"local":"conta")}catch(e){}show("agentes")}
+const fdate=t=>new Date(t||Date.now()).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"});
+const cardHtml=c=>`<div class="acard"><div class="aph" style="${c.foto?`background-image:url(${c.foto})`:""}">${c.foto?"":esc((c.nome||"?").trim().charAt(0).toUpperCase())}</div><div class="ain"><b>${esc(c.nome||"Sem nome")}</b><span>${esc((CL[c.classe]||CL.combatente).n)}${c.nex?" · NEX "+c.nex+"%":""}</span><span class="reg">Registrado em ${fdate(c.criado)}</span><button class="pbtn" data-g="abrir" data-id="${esc(c.id)}">Acessar Ficha</button></div><button class="gear" data-g="gear" aria-label="Opções de ${esc(c.nome||"agente")}">⚙</button><div class="gm" hidden><button data-g="dupc" data-id="${esc(c.id)}">Duplicar</button><button data-g="delc" data-id="${esc(c.id)}">Excluir</button></div></div>`;
+function renderAgentes(){const n=S.chars.length;$("#agentes").innerHTML=`<div class="agw"><div class="agbtn"><button class="pbtn" data-g="novo" ${n>=MAXAG?"disabled":""}>Novo Agente</button></div><h2 class="agh2">Agentes: ${n}/${MAXAG}</h2>${n?`<div class="agl">${S.chars.map(cardHtml).join("")}</div>`:'<p class="dim">Você ainda não tem agentes. Clique em “Novo Agente” para criar o primeiro.</p>'}</div>`}
+let wzChar=null,wzStep=0,wzFilter="",wzExpanded=null;
+const ORIGIN_DATA=[
+{n:"Acadêmico",skills:["Ciências","Investigação"],power:"Saber é Poder",story:"Você foi pesquisador ou professor universitário. Seus estudos acabaram alcançando assuntos misteriosos e chamaram a atenção da Ordem.",effect:"Ao fazer um teste de Intelecto, pode gastar 2 PE para receber +5 no teste."},
+{n:"Agente de Saúde",skills:["Intuição","Medicina"],power:"Técnica Medicinal",story:"Você trabalhava na área da saúde, cuidando de pessoas. Um acontecimento paranormal durante o trabalho ou um atendimento a um agente da Ordem pode ter levado ao recrutamento.",effect:"Sempre que cura alguém, adiciona seu Intelecto ao total de PV recuperados."},
+{n:"Amnésico",skills:[],skillChoice:true,power:"Vislumbres do Passado",story:"Você perdeu grande parte das lembranças e talvez saiba apenas seu próprio nome. A causa pode estar ligada a um trauma paranormal ou ritual; a Ordem tornou-se sua família enquanto você tenta descobrir o passado.",effect:"Uma vez por sessão, pode testar Intelecto (DT 10) para reconhecer pessoas ou lugares familiares de antes da perda de memória. Se passar, recebe 1d4 PE temporários e pode obter uma informação útil, a critério do mestre."},
+{n:"Artista",skills:["Artes","Enganação"],power:"Magnum Opus",story:"Você é ator, músico, escritor, dançarino ou influenciador. Seu trabalho pode ter sido inspirado por uma experiência paranormal que o público interpreta como criatividade.",effect:"Uma vez por missão, pode fazer uma pessoa envolvida numa cena de interação reconhecer uma de suas obras. Recebe +5 em testes de Presença e perícias baseadas em Presença contra ela; o mestre pode aplicar o bônus em outras situações."},
+{n:"Atleta",skills:["Acrobacia","Atletismo"],power:"110%",story:"Você competia em esporte individual ou coletivo. Seu desempenho pode ter relação com uma influência paranormal desconhecida ou com um evento ligado ao Outro Lado.",effect:"Ao fazer teste de perícia usando Força ou Agilidade, exceto Luta e Pontaria, pode gastar 2 PE para receber +5."},
+{n:"Chef",skills:["Fortitude","Profissão"],power:"Ingrediente Secreto",story:"Você é cozinheiro amador ou profissional, talvez trabalhando em restaurante ou cozinhando para amigos e familiares. Sua comida pode ter sido o caminho até o paranormal.",effect:"Em cenas de interlúdio, pode usar a ação alimentar-se para preparar um prato especial. Você e os membros do grupo que também escolherem alimentar-se recebem os benefícios de dois pratos; benefícios iguais se acumulam."},
+{n:"Criminoso",skills:["Crime","Furtividade"],power:"O Crime Compensa",story:"Você viveu fora da lei, como batedor de carteiras ou integrante de uma facção. Depois de se envolver com um assunto da Ordem, a organização preferiu aproveitar seus talentos.",effect:"Ao fim de uma missão, escolha um item encontrado nela. Na missão seguinte, pode incluí-lo no inventário sem contar no limite de itens por patente."},
+{n:"Cultista Arrependido",skills:["Ocultismo","Religião"],power:"Traços do Outro Lado",story:"Você fez parte de um culto paranormal. Algo mudou sua visão e agora você luta ao lado da Ordem, embora ainda precise conquistar a confiança de outros agentes.",effect:"Escolha um poder paranormal. Você começa o jogo com metade da Sanidade normal para sua classe."},
+{n:"Desgarrado",skills:["Fortitude","Sobrevivência"],power:"Calejado",story:"Você vivia afastado das normas e dos confortos da sociedade: talvez como eremita, pessoa em situação de rua ou alguém que abandonou a rotina após descobrir o paranormal. Essa vida tornou você mais resistente.",effect:"Recebe +1 PV para cada 5% de NEX."},
+{n:"Engenheiro",skills:["Profissão","Tecnologia"],power:"Ferramenta Favorita",story:"Enquanto alguns preferem a teoria, você gosta de construir e colocar a mão na massa. Pode ter criado um dispositivo paranormal que chamou a atenção da Ordem.",effect:"Um item à sua escolha, exceto armas, conta como uma categoria abaixo para você (por exemplo, categoria II conta como categoria I)."},
+{n:"Executivo",skills:["Diplomacia","Profissão"],power:"Processo Otimizado",story:"Você tinha um cargo de escritório em uma grande empresa, banco ou corporação. Sua vida mudou quando descobriu algo paranormal por trás da organização.",effect:"Ao fazer um teste de perícia durante um teste estendido ou uma ação para revisar documentos físicos ou digitais, pode pagar 2 PE para receber +5."},
+{n:"Investigador",skills:["Investigação","Percepção"],power:"Faro para Pistas",story:"Você atuou como investigador do governo, perito, policial ou detetive particular. Suas habilidades para solucionar mistérios chamaram a atenção da Ordem.",effect:"Uma vez por cena, ao fazer um teste para procurar pistas, pode gastar 1 PE para receber +5."},
+{n:"Lutador",skills:["Luta","Reflexos"],power:"Mão Pesada",story:"Você pratica arte marcial ou esporte de luta, ou aprendeu a brigar nas ruas. Pode ter conhecido a Ordem em um torneio secreto ligado ao Outro Lado.",effect:"Recebe +2 em rolagens de dano com ataques corpo a corpo."},
+{n:"Magnata",skills:["Diplomacia","Pilotagem"],power:"Patrocinador da Ordem",story:"Você possui grande patrimônio. Pode ser herdeiro de uma família ligada ao oculto, empreendedor ou alguém que decidiu usar sua riqueza por uma causa maior.",effect:"Seu limite de crédito é sempre considerado um acima do atual."},
+{n:"Mercenário",skills:["Iniciativa","Intimidação"],power:"Posição de Combate",story:"Você trabalhou como soldado de aluguel, sozinho ou para uma organização militar. Escoltas e assassinatos fizeram parte de sua rotina antes do contato com o paranormal.",effect:"No primeiro turno de cada cena de ação, pode gastar 2 PE para receber uma ação de movimento adicional."},
+{n:"Militar",skills:["Pontaria","Tática"],power:"Para Bellum",story:"Você serviu nas forças armadas e passou muito tempo treinando com armas de fogo. Está acostumado a cumprir ordens e participar de missões.",effect:"Recebe +2 em rolagens de dano com armas de fogo."},
+{n:"Operário",skills:["Fortitude","Profissão"],power:"Ferramenta de Trabalho",story:"Você trabalhou em atividades braçais, como pedreiro, industriário ou operador de máquinas. O contato com o paranormal tornou impossível esquecer os mistérios que conheceu.",effect:"Escolha uma arma simples ou tática que poderia ser usada como ferramenta de sua profissão. Você recebe +1 em testes de ataque, rolagens de dano e margem de ameaça com ela."},
+{n:"Policial",skills:["Percepção","Pontaria"],power:"Patrulha",story:"Você fez parte de uma força de segurança pública, civil ou militar, e sobreviveu a um caso paranormal durante uma patrulha.",effect:"Recebe +2 em Defesa."},
+{n:"Religioso",skills:["Religião","Vontade"],power:"Acalentar",story:"Você é devoto ou sacerdote e costuma auxiliar pessoas com problemas espirituais. Seu contato com o paranormal levou à convocação pela Ordem.",effect:"Recebe +5 em testes de Religião para acalmar. Ao acalmar alguém, essa pessoa recupera Sanidade igual a 1d6 + sua Presença."},
+{n:"Servidor Público",skills:["Intuição","Vontade"],power:"Espírito Cívico",story:"Você trabalhava em um órgão do governo, lidando com burocracia e atendimento. Sua rotina mudou quando percebeu a presença paranormal entre representantes públicos.",effect:"Sempre que faz um teste para ajudar, pode gastar 1 PE para aumentar em +2 o bônus concedido."},
+{n:"Teórico da Conspiração",skills:["Investigação","Ocultismo"],power:"Eu Já Sabia",story:"Você pesquisava conspirações e assuntos que muitos consideravam absurdos. Sua investigação acabou encontrando o paranormal, e a Ordem decidiu aproveitar sua determinação.",effect:"Você recebe resistência a dano mental igual ao seu Intelecto."},
+{n:"T.I.",skills:["Investigação","Tecnologia"],power:"Motor de Busca",story:"Você é programador, engenheiro de software ou alguém experiente com sistemas informatizados. Seu talento ou curiosidade chamou a atenção da Ordem.",effect:"Quando tiver acesso à internet, a critério do mestre, pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Tecnologia."},
+{n:"Trabalhador Rural",skills:["Adestramento","Sobrevivência"],power:"Desbravador",story:"Você trabalhava no campo ou em áreas isoladas, convivendo com a natureza e os animais. Histórias locais sobre fantasmas acabaram revelando-se verdadeiras.",effect:"Ao testar Adestramento ou Sobrevivência, pode gastar 2 PE para receber +5. Além disso, não sofre penalidade de deslocamento por terreno difícil."},
+{n:"Trambiqueiro",skills:["Crime","Enganação"],power:"Impostor",story:"Você sobrevivia com pequenos golpes, jogatina ilegal e falcatruas. Depois de enganar a pessoa errada, passou a trabalhar para a Ordem e ganhou a chance de usar sua lábia para o bem.",effect:"Uma vez por cena, pode gastar 2 PE para substituir um teste de qualquer perícia por um teste de Enganação."},
+{n:"Universitário",skills:["Atualidades","Investigação"],power:"Dedicação",story:"Você era aluno de faculdade e descobriu algo amaldiçoado durante sua rotina de estudos. Foi convocado pela Ordem e agora leva o novo curso muito a sério.",effect:"Recebe +1 PE e mais 1 PE adicional a cada NEX ímpar (15%, 25%...). Seu limite de PE por turno aumenta em 1; em NEX 10% é 2, em NEX 20% é 3 e assim por diante, sem alterar a DT dos efeitos."},
+{n:"Vítima",skills:["Reflexos","Vontade"],power:"Cicatrizes Psicológicas",story:"Você encontrou o paranormal no passado e passou por uma experiência traumática. Em vez de desistir, decidiu impedir que outras pessoas passem pelo mesmo e aprendeu a evitar perigos.",effect:"Recebe +1 de Sanidade para cada 5% de NEX."}
+];
+const WZ_CLASSES={
+combatente:["Combatente","Treinado para lutar com todo tipo de armas, e com a força e a coragem para encarar os perigos de frente. É o tipo de agente que prefere abordagens mais diretas e costuma atirar primeiro e perguntar depois.","Do mercenário especialista em armas de fogo até o perito em espadas, combatentes apresentam uma gama enorme de habilidades e técnicas especiais que aprimoram sua eficiência no campo de batalha.","Além de treinar seu corpo, o combatente também é perito em liderar seus aliados em batalha e cuidar de seu equipamento de combate."],
+especialista:["Especialista","Um agente que confia mais em esperteza do que em força bruta. Um especialista se vale de conhecimento técnico, raciocínio rápido ou mesmo lábia para resolver mistérios e enfrentar o paranormal.","Cientistas, inventores, pesquisadores e técnicos de vários tipos são exemplos de especialistas, que são tão variados quanto as áreas do conhecimento e da tecnologia.","O que une todos os especialistas é sua incrível capacidade de aprender e improvisar."],
+ocultista:["Ocultista","O Outro Lado é misterioso, perigoso e, de certa forma, tentador. Muitos estudiosos das entidades se perdem em seus reinos obscuros em busca de poder.","Esse tipo de agente não é apenas um conhecedor do oculto, como também possui talento para se conectar com elementos paranormais.","Ao contrário da crendice popular, ocultistas não são necessariamente malignos."]
+};
+function newChar(){if(S.chars.length>=MAXAG)return;wzChar=blank();wzStep=0;wzFilter="";wzExpanded=null;renderWizard();$("#wizard").hidden=false;document.body.style.overflow="hidden"}
+function wzPoints(){return Object.values(wzChar.attr).reduce((a,b)=>a+(+b||0),0)}
+function renderWizard(){
+ const root=$("#wizard"),steps=["Atributos","Origem","Classe","Toques Finais"];
+ let body="";
+ if(wzStep===0){
+  const pts=ATT.map(([k,n,ang])=>[135+98*Math.cos(ang*Math.PI/180),130+98*Math.sin(ang*Math.PI/180)]);
+  body=`<p class="wz-intro">Quando você cria um personagem, todos os seus atributos começam em 1 e você recebe 4 pontos para distribuir entre eles como quiser. Você também pode reduzir um atributo para 0 para receber 1 ponto adicional. O valor máximo inicial que você pode ter em cada atributo é 3.</p>
+  <div class="wz-attr-layout"><div><p class="wz-intro">Ajuste os valores usando os botões ao redor do pentágono. Distribua os pontos como preferir.</p><div class="wz-counter">Total dos atributos: <b>${wzPoints()}</b> / 9</div></div>
+  <div class="wz-pent"><svg viewBox="0 0 270 260" style="position:absolute;inset:0"><polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#eee" stroke-width="2"/></svg><div class="ctr">ATRIBUTOS</div>
+  ${ATT.map(([k,n],i)=>`<div class="at" style="left:${pts[i][0]}px;top:${pts[i][1]}px"><input value="${wzChar.attr[k]}" readonly aria-label="${n}"><small>${n.toUpperCase()}</small><div style="display:flex;gap:9px"><button data-wz="attr" data-key="${k}" data-d="-1">−</button><button data-wz="attr" data-key="${k}" data-d="1">+</button></div></div>`).join("")}</div></div>`;
+ }else if(wzStep===1){
+  body=`<p class="wz-intro">O que seu personagem fazia antes de se envolver com o paranormal e ingressar na Ordem da Realidade? A origem representa como a vida pregressa influencia sua carreira de investigador.</p><p class="wz-intro"><b>Ao escolher uma origem, você recebe as perícias treinadas e o poder indicado.</b> Clique na seta para baixo para ler a história e o funcionamento do poder antes de escolher.</p><input class="wz-search" id="wzsearch" placeholder="⌕  Buscar origem" value="${esc(wzFilter)}"><div class="wz-origin-list">${ORIGIN_DATA.filter(o=>o.n.toLowerCase().includes(wzFilter.toLowerCase())).map(o=>`<div class="wz-origin" data-origin="${esc(o.n)}"><div class="wz-ot"><b>${o.n}</b><small>Perícias: ${o.skillChoice?"Duas à escolha do mestre":o.skills.join(" e ")} · Poder: ${o.power}</small></div><button class="ch" data-wz="expand" data-name="${esc(o.n)}" aria-label="Mostrar descrição de ${esc(o.n)}">${wzExpanded===o.n?"⌃":"⌄"}</button><button class="pbtn" data-wz="origin" data-name="${esc(o.n)}">${wzChar.origem===o.n?"Selecionada":"Escolher"}</button><div class="wz-origin-detail" ${wzExpanded===o.n?"":"hidden"}><p>${o.story}</p><p><b>PERÍCIAS TREINADAS.</b> ${o.skillChoice?"Duas perícias à escolha do mestre.":o.skills.join(" e ")}.</p><p><b>${o.power.toUpperCase()}.</b> ${o.effect}</p></div></div>`).join("")}</div>`;
+ }else if(wzStep===2){
+  body=`<p class="wz-intro">Sua classe indica o treinamento que você recebeu na Ordem para enfrentar os perigos do Outro Lado. Em termos de jogo, é a sua característica mais importante, pois define o que você faz e qual é o seu papel no grupo de investigadores.</p><p class="wz-intro">Perícias concedidas serão adicionadas automaticamente. Perícias opcionais podem ser adicionadas ao agente após sua criação.</p><p class="wz-intro">Como uma alternativa, você pode não escolher uma classe e começar como uma pessoa comum.</p><div class="wz-classes">${Object.entries(WZ_CLASSES).map(([k,v])=>`<div class="wz-class"><h3>${v[0]}</h3><p>${v[1]}</p><p>${v[2]}</p><p>${v[3]}</p><button class="pbtn" data-wz="class" data-name="${k}">${wzChar.classe===k?"Selecionada":"Escolher"}</button></div>`).join("")}</div><p style="text-align:center;margin-top:12px">Começar como pessoa comum <button class="pbtn" data-wz="class" data-name="mundano">Mundano</button></p>`;
+ }else{
+  body=`<p class="wz-intro">Até aqui, você definiu as características mecânicas da sua ficha — mas um bom personagem é mais do que apenas números. Agora vamos trabalhar na descrição do seu agente, definindo aspectos como nome, jogador, aparência, personalidade e histórico. Esses aspectos não possuem efeito em regras, mas deixam o jogo mais envolvente e divertido.</p><div class="wz-desc"><label>Personagem<input id="wznome" placeholder="Nome do personagem" value="${esc(wzChar.nome==="Novo agente"?"":wzChar.nome)}"></label><label>Jogador<input id="wzjogador" placeholder="Nome do jogador" value="${esc(wzChar.jogador)}"></label><label>Aparência<textarea id="wzapar" placeholder="Nome, gênero, idade, descrição física...">${esc(wzChar.bio?.aparencia||"")}</textarea></label><label>Personalidade<textarea id="wzpers" placeholder="Traços marcantes, opiniões, ideais...">${esc(wzChar.bio?.personalidade||"")}</textarea></label><label>Histórico<textarea id="wzhist" placeholder="Infância, relação com a família, contato com o Paranormal, eventos bons e ruins...">${esc(wzChar.bio?.historico||"")}</textarea></label><label>Objetivo<textarea id="wzobj" placeholder="Por que ele faz parte da Ordem? Por que luta contra o Outro Lado?">${esc(wzChar.bio?.objetivo||"")}</textarea></label></div>`;
+ }
+ root.innerHTML=`<div class="wz-wrap"><div class="wz-steps">${steps.map((x,i)=>`${i?'<span class="wz-line"></span>':""}<span class="wz-step ${i===wzStep?"on":""}">${x}</span>`).join("")}</div><div class="wz-content">${body}<div class="wz-nav">${wzStep?'<button data-wz="back">Voltar</button>':"<span></span>"}${wzStep<3?'<button class="pbtn" data-wz="next">Continuar</button>':'<button class="pbtn" data-wz="finish">Finalizar</button>'}</div></div></div>`;
+}
+function applyOrigin(name){
+ const o=ORIGIN_DATA.find(x=>x.n===name);if(!o)return;wzChar.origem=name;
+ wzChar.per={};
+ o.skills.forEach(n=>{P(wzChar,n).t=5});
+ wzChar.hab=wzChar.hab.filter(h=>!h.origemAuto);
+ wzChar.hab.push({nome:o.power,desc:"Poder de origem — "+o.effect,origemAuto:true});
+ wzChar.originSkillChoice=!!o.skillChoice;
+ wzChar.originEffect=o.effect;
+}
+function finishWizard(){
+ wzChar.nome=$("#wznome").value.trim()||"Novo agente";wzChar.jogador=$("#wzjogador").value.trim();
+ wzChar.bio={aparencia:$("#wzapar").value,personalidade:$("#wzpers").value,historico:$("#wzhist").value,objetivo:$("#wzobj").value};wzChar.desc="";
+ S.chars.push(wzChar);S.cur=wzChar.id;save();$("#wizard").hidden=true;document.body.style.overflow="";wzChar=null;show("ficha");
+}
+function dupChar(id){const c=S.chars.find(x=>x.id===id);if(!c||S.chars.length>=MAXAG)return;const n=JSON.parse(JSON.stringify(c));n.id=uid();n.nome+=" (cópia)";n.criado=Date.now();S.chars.push(n);save();renderAgentes()}
+function delChar(id){S.chars=S.chars.filter(x=>x.id!==id);if(S.cur===id)S.cur=S.chars[0]?S.chars[0].id:null;save();renderAgentes()}
+async function cloudSave(){if(!DB){await initCloud();return}await reconcile();save();await push()}
+document.addEventListener("click",e=>{
+ const wb=e.target.closest("[data-wz]");
+ if(wb){const a=wb.dataset.wz;
+  if(a==="attr"){const k=wb.dataset.key,d=+wb.dataset.d,v=+wzChar.attr[k];if(v+d>=0&&v+d<=3)wzChar.attr[k]=v+d;renderWizard()}
+  else if(a==="back"){wzStep=Math.max(0,wzStep-1);renderWizard()}
+  else if(a==="next"){if(wzStep===0&&wzPoints()!==9){alert("Distribua os atributos até alcançar o total 9.");return}if(wzStep===1&&!wzChar.origem){alert("Escolha uma origem para continuar.");return}wzStep=Math.min(3,wzStep+1);renderWizard()}
+  else if(a==="expand"){wzExpanded=wzExpanded===wb.dataset.name?null:wb.dataset.name;renderWizard()}
+  else if(a==="origin"){applyOrigin(wb.dataset.name);renderWizard()}
+  else if(a==="class"){wzChar.classe=wb.dataset.name==="mundano"?"combatente":wb.dataset.name;wzChar.mundano=wb.dataset.name==="mundano";renderWizard()}
+  else if(a==="finish")finishWizard();
+  return;
+ }
+ const b=e.target.closest("[data-g]");const open=document.querySelectorAll(".gm"),am=$("#accm"),amWas=!!am&&!am.hidden;if(!b){open.forEach(x=>{x.hidden=true});return}
+ const g=b.dataset.g,id=b.dataset.id;
+ if(g!=="gear")open.forEach(x=>{x.hidden=true});
+ if(g==="entrar")entrar(false);else if(g==="local")entrar(true);else if(g==="agentes")show("agentes");else if(g==="ir")show(id);else if(g==="menu"){am.hidden=amWas}else if(g==="novo")newChar();
+ else if(g==="abrir"){S.cur=id;save();show("ficha")}
+ else if(g==="gear"){const m=b.parentElement.querySelector(".gm"),was=!m.hidden;open.forEach(x=>{x.hidden=true});m.hidden=was}
+ else if(g==="dupc")dupChar(id);
+ else if(g==="delc"){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar exclusão";setTimeout(()=>{b.textContent="Excluir";delete b.dataset.ok},3000);return}delChar(id)}
+ else if(g==="sair"){try{localStorage.removeItem(LOGKEY)}catch(x){}show("login")}
+ else if(g==="cloudsave")cloudSave()});
+//VIEWS-END
+//CLOUD-START
+let DB=null,UID=null,synced=false,pushT=0,last={},lastImgs=[],busy=false;
+let cloudTxt="";const cs=t=>{cloudTxt=t;document.querySelectorAll(".cloudst").forEach(el=>{el.textContent=t})};
+const hsh=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))>>>0;return h.toString(36)+x.length.toString(36)};
+const dref=id=>DB.doc("data/users/"+UID+"/"+id);
+function splitState(){const core={};for(const k in S)if(k!=="img")core[k]=S[k];const js=JSON.stringify(core),parts=[];for(let i=0;i<js.length;i+=100000)parts.push(js.slice(i,i+100000));return{parts,img:S.img||{}}}
+function save(){try{S._ts=Date.now();localStorage.setItem(KEY,JSON.stringify(S));$("#ok").textContent="✓ salvo"}catch(e){$("#ok").textContent="não salvou"}clearTimeout(pushT);if(DB&&synced)pushT=setTimeout(()=>push(),2000)}
+async function push(){if(!DB||!synced||busy)return;busy=true;cs("☁ enviando…");
+ try{const sp=splitState(),ops=[],ids=[];
+  sp.parts.forEach((p,i)=>{const h=hsh(p);if(last["s"+i]!==h)ops.push(["s"+i,{t:p},h])});
+  for(const k of Object.keys(sp.img)){const id=hsh(k),d=sp.img[k];ids.push(id);const h=hsh(d);if(last["i_"+id]!==h)ops.push(["i_"+id,{k,d},h])}
+  for(const [id,data,h] of ops){await dref(id).set(data);last[id]=h}
+  for(const x of lastImgs.filter(x=>!ids.includes(x))){await dref("i_"+x).delete();delete last["i_"+x]}
+  await dref("meta").set({ts:S._ts||Date.now(),n:sp.parts.length,imgs:ids});lastImgs=ids;cs("☁ sincronizado")}
+ catch(e){cs("☁ erro ao enviar (toque para tentar de novo)")}busy=false}
+async function pull(meta){cs("☁ baixando…");let js="";
+ for(let i=0;i<meta.n;i++){const d=await dref("s"+i).get();if(!d.exists)throw new Error("parte "+i);js+=d.data().t}
+ const core=JSON.parse(js),img={};
+ for(const id of(meta.imgs||[])){const d=await dref("i_"+id).get();if(d.exists){const v=d.data();img[v.k]=v.d}}
+ try{localStorage.setItem(KEY+"-bak",localStorage.getItem(KEY)||"")}catch(e){}
+ S=Object.assign(core,{img});S._ts=meta.ts;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ last={};lastImgs=meta.imgs||[];const sp=splitState();sp.parts.forEach((p,i)=>{last["s"+i]=hsh(p)});for(const k of Object.keys(sp.img))last["i_"+hsh(k)]=hsh(sp.img[k]);
+ if(!S.chars)S.chars=[];S.chars.forEach(c=>{if(!c.criado)c.criado=Date.now()});if(S.cur&&!S.chars.find(c=>c.id===S.cur))S.cur=S.chars[0]?S.chars[0].id:null;
+ render();if(typeof drawModal==="function")drawModal()}
+async function reconcile(){cs("☁ conectando…");
+ try{let snap=null;for(let t=0;t<3;t++){snap=await Promise.race([dref("meta").get(),new Promise((_,r)=>setTimeout(()=>r(new Error("tempo esgotado")),10000))]);if(!(snap.metadata&&snap.metadata.fromCache))break;await new Promise(r=>setTimeout(r,1500))}
+  const meta=snap.exists?snap.data():null,cached=snap.metadata&&snap.metadata.fromCache;
+  if(meta&&meta.ts>(S._ts||0))await pull(meta);
+  else if(!meta&&cached){cs("☁ aguardando o servidor (toque para tentar de novo)");return}
+  else if(!meta||meta.ts<(S._ts||0)){if(!S._ts){S._ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}synced=true;await push();return}
+  synced=true;cs("☁ sincronizado")}
+ catch(e){cs("☁ erro ao sincronizar (toque para tentar de novo)")}}
+async function initCloud(){if(typeof claude==="undefined"||!claude.use){cs("☁ só neste aparelho");return}
+ try{const u=await claude.use("user"),db=await claude.use("db");if(!u||!db){cs("☁ só neste aparelho");return}DB=db;UID=await u.id()}catch(e){cs("☁ só neste aparelho");return}
+ await reconcile()}
+async function exportJson(){const txt=JSON.stringify(S,null,1);let dl=null;try{if(typeof claude!=="undefined"&&claude.use)dl=await claude.use("downloads")}catch(e){}
+ if(dl){try{await dl.save({filename:"fichas-paranormais.json",data:txt});msg("");return}catch(e){const c=e&&e.code;msg(c==="declined"?"Download cancelado.":c==="host_unavailable"?"Este aplicativo não salva arquivos. Abra o site no navegador ou use “Salvar na nuvem”.":"Não consegui baixar o arquivo. Use “Salvar na nuvem” ou tente de novo.");return}}
+ try{const u=URL.createObjectURL(new Blob([txt],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="fichas-paranormais.json";document.body.appendChild(l);l.click();l.remove();msg("Se o arquivo não baixou, use “Salvar na nuvem” para guardar seus dados.")}catch(e){msg("Não consegui baixar o arquivo. Use “Salvar na nuvem”.")}}
+//CLOUD-END
+const C=()=>S.chars.find(c=>c.id===S.cur);
+const BOOK={"items":[{"tipo":"arma","nome":"Coronhada","cat":0,"esp":0,"dano":"1d4","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma simples, corpo a corpo, leve. Livro, p. 56-57. Dano no livro: 1d4/1d6.","grp":"Armas Simples","sub":"Corpo a Corpo - Leve","muni":"","tr":"Arma de fogo usada em corpo a corpo (1d4 leve/uma mão, 1d6 duas mãos)","dano2":"1d6"},{"tipo":"arma","nome":"Faca","cat":0,"esp":1,"dano":"1d4","crit":"19","per":"Luta","alc":"Curto","td":"Corte","def":0,"desc":"Arma simples, corpo a corpo, leve. Livro, p. 56-57.","grp":"Armas Simples","sub":"Corpo a Corpo - Leve","muni":"","tr":"Ágil (Agi no lugar de For); arremessável"},{"tipo":"arma","nome":"Martelo","cat":0,"esp":1,"dano":"1d6","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma simples, corpo a corpo, leve. Livro, p. 56-57.","grp":"Armas Simples","sub":"Corpo a Corpo - Leve","muni":""},{"tipo":"arma","nome":"Punhal","cat":0,"esp":1,"dano":"1d4","crit":"x3","per":"Luta","alc":"—","td":"Perfuração","def":0,"desc":"Arma simples, corpo a corpo, leve. Livro, p. 56-57.","grp":"Armas Simples","sub":"Corpo a Corpo - Leve","muni":"","tr":"Ágil (Agi no lugar de For)"},{"tipo":"arma","nome":"Bastão","cat":0,"esp":1,"dano":"1d6","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma simples, corpo a corpo, uma mão. Livro, p. 56-57. Dano no livro: 1d6/1d8.","grp":"Armas Simples","sub":"Corpo a Corpo - Uma Mão","muni":"","dano2":"1d8"},{"tipo":"arma","nome":"Machete","cat":0,"esp":1,"dano":"1d6","crit":"19","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma simples, corpo a corpo, uma mão. Livro, p. 56-57.","grp":"Armas Simples","sub":"Corpo a Corpo - Uma Mão","muni":""},{"tipo":"arma","nome":"Lança","cat":0,"esp":1,"dano":"1d6","crit":"x2","per":"Luta","alc":"Curto","td":"Perfuração","def":0,"desc":"Arma simples, corpo a corpo, uma mão. Livro, p. 56-57.","grp":"Armas Simples","sub":"Corpo a Corpo - Uma Mão","muni":"","tr":"Arremessável"},{"tipo":"arma","nome":"Cajado","cat":0,"esp":2,"dano":"1d6","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma simples, corpo a corpo, duas mãos. Livro, p. 56-57.","grp":"Armas Simples","sub":"Corpo a Corpo - Duas Mãos","muni":"","tr":"Ágil (Agi no lugar de For); conta como arma de uma mão e uma leve em Combater com Duas Armas"},{"tipo":"arma","nome":"Arco","cat":0,"esp":2,"dano":"1d6","crit":"x3","per":"Pontaria","alc":"Médio","td":"Perfuração","def":0,"desc":"Arma simples, disparo, duas mãos. Livro, p. 56-57.","grp":"Armas Simples","sub":"Arma de Disparo - Duas Mãos","muni":"Flechas"},{"tipo":"arma","nome":"Besta","cat":0,"esp":2,"dano":"1d8","crit":"19","per":"Pontaria","alc":"Médio","td":"Perfuração","def":0,"desc":"Arma simples, disparo, duas mãos. Livro, p. 56-57.","grp":"Armas Simples","sub":"Arma de Disparo - Duas Mãos","muni":"Flechas","tr":"Recarga: ação de movimento"},{"tipo":"arma","nome":"Pistola","cat":1,"esp":1,"dano":"1d12","crit":"18","per":"Pontaria","alc":"Curto","td":"Balístico","def":0,"desc":"Arma simples, fogo, leve. Livro, p. 56-57.","grp":"Armas Simples","sub":"Arma de Fogo - Leve","muni":"Balas curtas"},{"tipo":"arma","nome":"Revólver","cat":1,"esp":1,"dano":"2d6","crit":"19/x3","per":"Pontaria","alc":"Curto","td":"Balístico","def":0,"desc":"Arma simples, fogo, leve. Livro, p. 56-57.","grp":"Armas Simples","sub":"Arma de Fogo - Leve","muni":"Balas curtas"},{"tipo":"arma","nome":"Fuzil de caça","cat":1,"esp":2,"dano":"2d8","crit":"19/x3","per":"Pontaria","alc":"Médio","td":"Balístico","def":0,"desc":"Arma simples, fogo, duas mãos. Livro, p. 56-57.","grp":"Armas Simples","sub":"Arma de Fogo - Duas Mãos","muni":"Balas longas"},{"tipo":"arma","nome":"Machadinha","cat":0,"esp":1,"dano":"1d6","crit":"x3","per":"Luta","alc":"Curto","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, leve. Livro, p. 56-57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Leve","muni":"","tr":"Arremessável"},{"tipo":"arma","nome":"Nunchaku","cat":0,"esp":1,"dano":"1d8","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma tática, corpo a corpo, leve. Livro, p. 56-57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Leve","muni":"","tr":"Ágil (Agi no lugar de For)"},{"tipo":"arma","nome":"Corrente","cat":0,"esp":1,"dano":"1d8","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma tática, corpo a corpo, uma mão. Livro, p. 56-57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Uma Mão","muni":"","tr":"+2 em testes para desarmar e derrubar"},{"tipo":"arma","nome":"Espada","cat":1,"esp":1,"dano":"1d8","crit":"19","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, uma mão. Livro, p. 56-57. Dano no livro: 1d8/1d10.","grp":"Armas Táticas","sub":"Corpo a Corpo - Uma Mão","muni":"","dano2":"1d10"},{"tipo":"arma","nome":"Florete","cat":1,"esp":1,"dano":"1d6","crit":"18","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, uma mão. Livro, p. 56-57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Uma Mão","muni":"","tr":"Ágil (Agi no lugar de For)"},{"tipo":"arma","nome":"Machado","cat":1,"esp":1,"dano":"1d8","crit":"x3","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, uma mão. Livro, p. 56-57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Uma Mão","muni":""},{"tipo":"arma","nome":"Maça","cat":1,"esp":1,"dano":"2d4","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma tática, corpo a corpo, uma mão. Livro, p. 56-57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Uma Mão","muni":""},{"tipo":"arma","nome":"Acha","cat":1,"esp":2,"dano":"1d12","crit":"x3","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Duas Mãos","muni":""},{"tipo":"arma","nome":"Gadanho","cat":1,"esp":2,"dano":"2d4","crit":"x4","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Duas Mãos","muni":""},{"tipo":"arma","nome":"Katana","cat":1,"esp":2,"dano":"1d10","crit":"19","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Duas Mãos","muni":"","tr":"Ágil (Agi no lugar de For); uma mão se veterano em Luta"},{"tipo":"arma","nome":"Marreta","cat":1,"esp":2,"dano":"3d4","crit":"x2","per":"Luta","alc":"—","td":"Impacto","def":0,"desc":"Arma tática, corpo a corpo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Duas Mãos","muni":"","tr":"Serve para ferramentas de construção, como picaretas"},{"tipo":"arma","nome":"Montante","cat":1,"esp":2,"dano":"2d6","crit":"19","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Duas Mãos","muni":""},{"tipo":"arma","nome":"Motosserra","cat":1,"esp":2,"dano":"3d6","crit":"x2","per":"Luta","alc":"—","td":"Corte","def":0,"desc":"Arma tática, corpo a corpo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Corpo a Corpo - Duas Mãos","muni":"","tr":"Rolou 6 no dano: dado extra; −1 dado no ataque; ligar gasta ação de movimento"},{"tipo":"arma","nome":"Arco composto","cat":1,"esp":2,"dano":"1d10","crit":"x3","per":"Pontaria","alc":"Médio","td":"Perfuração","def":0,"desc":"Arma tática, disparo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Arma de Disparo - Duas Mãos","muni":"Flechas","tr":"Soma Força ao dano"},{"tipo":"arma","nome":"Balestra","cat":1,"esp":2,"dano":"1d12","crit":"19","per":"Pontaria","alc":"Médio","td":"Perfuração","def":0,"desc":"Arma tática, disparo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Arma de Disparo - Duas Mãos","muni":"Flechas","tr":"Recarga: ação de movimento"},{"tipo":"arma","nome":"Submetralhadora","cat":1,"esp":1,"dano":"2d6","crit":"19/x3","per":"Pontaria","alc":"Curto","td":"Balístico","def":0,"desc":"Arma tática, fogo, uma mão. Livro, p. 57.","grp":"Armas Táticas","sub":"Arma de Fogo - Uma Mão","muni":"Balas curtas","tr":"Automática (rajada: −1 dado no ataque, +1 dado de dano); uma mão"},{"tipo":"arma","nome":"Espingarda","cat":1,"esp":2,"dano":"4d6","crit":"x3","per":"Pontaria","alc":"Curto","td":"Balístico","def":0,"desc":"Arma tática, fogo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Arma de Fogo - Duas Mãos","muni":"Cartuchos","tr":"Metade do dano em alcance médio ou maior"},{"tipo":"arma","nome":"Fuzil de assalto","cat":2,"esp":2,"dano":"2d10","crit":"19/x3","per":"Pontaria","alc":"Médio","td":"Balístico","def":0,"desc":"Arma tática, fogo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Arma de Fogo - Duas Mãos","muni":"Balas longas","tr":"Automática (rajada: −1 dado no ataque, +1 dado de dano)"},{"tipo":"arma","nome":"Fuzil de precisão","cat":3,"esp":2,"dano":"2d10","crit":"19/x3","per":"Pontaria","alc":"Longo","td":"Balístico","def":0,"desc":"Arma tática, fogo, duas mãos. Livro, p. 57.","grp":"Armas Táticas","sub":"Arma de Fogo - Duas Mãos","muni":"Balas longas","tr":"Veterano em Pontaria e mirando: +5 na margem de ameaça"},{"tipo":"arma","nome":"Bazuca","cat":3,"esp":2,"dano":"10d8","crit":"x2","per":"Pontaria","alc":"Médio","td":"Impacto","def":0,"desc":"Arma pesada, fogo, duas mãos. Livro, p. 57.","grp":"Armas Pesadas","sub":"Arma de Fogo - Duas Mãos","muni":"Foguete","tr":"Recarga: ação de movimento; dano em área (raio 3m, Reflexos reduz à metade); pode mirar num ponto"},{"tipo":"arma","nome":"Lança-chamas","cat":3,"esp":2,"dano":"6d6","crit":"x2","per":"Pontaria","alc":"Curto","td":"Fogo","def":0,"desc":"Arma pesada, fogo, duas mãos. Livro, p. 57.","grp":"Armas Pesadas","sub":"Arma de Fogo - Duas Mãos","muni":"Combustível","tr":"Linha de 1,5m, alcance curto; deixa em chamas"},{"tipo":"arma","nome":"Metralhadora","cat":2,"esp":2,"dano":"2d12","crit":"19/x3","per":"Pontaria","alc":"Médio","td":"Balístico","def":0,"desc":"Arma pesada, fogo, duas mãos. Livro, p. 57.","grp":"Armas Pesadas","sub":"Arma de Fogo - Duas Mãos","muni":"Balas longas","tr":"Automática (rajada: −1 dado no ataque, +1 dado de dano); −5 no ataque sem Força 4 ou apoio"},{"tipo":"municao","nome":"Flechas","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Livro, p. 56-57.","tr":"Pacote dura uma missão inteira"},{"tipo":"municao","nome":"Balas curtas","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Livro, p. 56-57.","tr":"Pacote dura 2 cenas"},{"tipo":"municao","nome":"Balas longas","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Livro, p. 56-57.","tr":"Pacote dura 1 cena"},{"tipo":"municao","nome":"Cartuchos","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Livro, p. 56-57.","tr":"Pacote dura 1 cena"},{"tipo":"municao","nome":"Foguete","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Livro, p. 56-57.","tr":"Dura 1 único disparo"},{"tipo":"municao","nome":"Combustível","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Livro, p. 56-57.","tr":"Pacote dura 1 cena"},{"tipo":"protecao","nome":"Proteção leve","cat":1,"esp":2,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":5,"desc":"Livro, p. 62."},{"tipo":"protecao","nome":"Proteção pesada","cat":2,"esp":5,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":10,"desc":"Livro, p. 62.","tr":"Resistência 2 a balístico, corte, impacto e perfuração; −5 em perícias com penalidade de carga"},{"tipo":"protecao","nome":"Escudo","cat":1,"esp":2,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":2,"desc":"Livro, p. 62.","tr":"Uma mão; Defesa +2, acumula com proteção; conta como proteção pesada para proficiência"},{"tipo":"geral","nome":"Kit de perícia","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Sem o kit, −5 no teste; um kit por perícia que o exige"},{"tipo":"geral","nome":"Utensílio","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+2 em uma perícia (exceto Luta e Pontaria); 1 espaço; precisa ser empunhado; bônus de itens não acumulam"},{"tipo":"geral","nome":"Vestimenta","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+2 em uma perícia (exceto Luta e Pontaria); no máximo 2 vestimentas; vestir ou despir: ação completa; bônus de itens não acumulam"},{"tipo":"geral","nome":"Granada de atordoamento","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66."},{"tipo":"geral","nome":"Granada de fragmentação","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66."},{"tipo":"geral","nome":"Granada de fumaça","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66."},{"tipo":"geral","nome":"Granada incendiária","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66."},{"tipo":"geral","nome":"Mina antipessoal","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66."},{"tipo":"geral","nome":"Algemas","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Prender exige agarrar e vencer novo teste de agarrar; −5 em testes com as mãos; escapar: Acrobacia DT 30"},{"tipo":"geral","nome":"Arpéu","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Prender: Pontaria DT 15; com corda, +5 em Atletismo para subir"},{"tipo":"geral","nome":"Bandoleira","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"1x por rodada, sacar ou guardar item como ação livre"},{"tipo":"geral","nome":"Binóculos","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+5 em Percepção para coisas distantes"},{"tipo":"geral","nome":"Bloqueador de sinal","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Impede celulares de se conectarem em alcance médio"},{"tipo":"geral","nome":"Cicatrizante","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Ação padrão: cura 2d8+2 PV em você ou ser adjacente (gasta o item)"},{"tipo":"geral","nome":"Corda","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"10 m; +5 em Atletismo para descer; amarra inconscientes"},{"tipo":"geral","nome":"Equipamento de sobrevivência","cat":0,"esp":2,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+5 em Sobrevivência para acampar e orientar-se, mesmo sem treino"},{"tipo":"geral","nome":"Lanterna tática","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Cone de 9 m; ação de movimento ofusca um ser em alcance curto por 1 rodada"},{"tipo":"geral","nome":"Máscara de gás","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+10 em Fortitude contra efeitos que dependem de respiração"},{"tipo":"geral","nome":"Mochila militar","cat":1,"esp":-2,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Ocupa nenhum espaço e aumenta a carga em 2 (espaço −2 imita isso). Livro, p. 63-66.","tr":"Não ocupa espaço e dá +2 de capacidade de carga"},{"tipo":"geral","nome":"Óculos de visão térmica","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Remove a penalidade de testes por camuflagem"},{"tipo":"geral","nome":"Pé de cabra","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+5 em Força para arrombar portas; vale como bastão em combate"},{"tipo":"geral","nome":"Pistola de dardos","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Dardo sonífero, alcance curto, vem com 2 dardos; acerto: inconsciente até o fim da cena (Fortitude DT Agi reduz); caixa extra: 2 dardos, cat. 0, 1 espaço"},{"tipo":"geral","nome":"Pistola sinalizadora","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Arma de disparo leve, alcance curto, 2d6 de fogo, vem com 2 cargas; caixa extra: 2 cargas, cat. 0, 1 espaço"},{"tipo":"geral","nome":"Soqueira","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+1 no dano desarmado e torna-o letal; aceita modificações e maldições de armas corpo a corpo"},{"tipo":"geral","nome":"Spray de pimenta","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Ação padrão em ser adjacente: cego 1d4 rodadas (Fortitude DT Agi evita); 2 usos"},{"tipo":"geral","nome":"Taser","cat":1,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"Ação padrão em ser adjacente: 1d6 de eletricidade e atordoado 1 rodada (Fortitude DT Agi evita); bateria de 2 usos"},{"tipo":"geral","nome":"Traje hazmat","cat":1,"esp":2,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Equipamento geral. Livro, p. 63-66.","tr":"+5 contra efeitos ambientais e resistência a químico 10"},{"tipo":"geral","nome":"Amarras de (elemento)","cat":2,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Armadilha 3x3m (ação completa, 2 PE, Reflexos DT Int) ou laçar (ação padrão, 1 PE, Vontade DT Agi, 1 PE por rodada)"},{"tipo":"geral","nome":"Câmera de aura paranormal","cat":2,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Foto: ação padrão e 1 PE; revela auras paranormais"},{"tipo":"geral","nome":"Componentes ritualísticos de (elemento)","cat":0,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Necessários para rituais do elemento; não existem de Medo"},{"tipo":"geral","nome":"Emissor de pulsos paranormais","cat":2,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Ativar: ação completa e 1 PE; atrai criaturas do elemento e afasta o oposto (Vontade DT Pre)"},{"tipo":"geral","nome":"Escuta de ruídos paranormais","cat":2,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Ativar: ação completa e 2 PE; grava até 24 h; +5 em Ocultismo para identificar criatura"},{"tipo":"geral","nome":"Medidor de estabilidade da membrana","cat":2,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Agente treinado em Ocultismo avalia a Membrana de uma área"},{"tipo":"geral","nome":"Scanner de manifestação paranormal de (elemento)","cat":2,"esp":1,"dano":"","crit":"","per":"Luta","alc":"","td":"","def":0,"desc":"Item paranormal. Livro, p. 67.","tr":"Ação padrão; 1 PE por rodada; indica manifestações do elemento em alcance longo"}],"rit":[{"nome":"Compreensão Paranormal","circ":1,"elem":"Conhecimento","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser ou objeto","dur":"cena","res":"Vontade anula (veja texto)","disc":2,"verd":5},{"nome":"Enfeitiçar","circ":1,"elem":"Conhecimento","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 pessoa","dur":"cena","res":"Vontade anula","disc":2,"verd":5},{"nome":"Perturbação","circ":1,"elem":"Conhecimento","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 pessoa","dur":"1 rodada","res":"Vontade anula","disc":2,"verd":5},{"nome":"Ouvir os Sussurros","circ":1,"elem":"Conhecimento","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"completa","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"instantânea","disc":2,"verd":5},{"nome":"Tecer Ilusão","circ":1,"elem":"Conhecimento","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Efeito","alvo":"ilusão que se estende a até 4 cubos de 1,5m","dur":"cena","res":"Vontade desacredita","disc":2,"verd":5},{"nome":"Terceiro Olho","circ":1,"elem":"Conhecimento","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","disc":2,"verd":5},{"nome":"Amaldiçoar Tecnologia","circ":1,"elem":"Energia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 acessório ou arma de fogo","dur":"cena","disc":2,"verd":5},{"nome":"Coincidência Forçada","circ":1,"elem":"Energia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"cena","disc":2,"verd":5},{"nome":"Eletrocussão","circ":1,"elem":"Energia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser ou objeto","dur":"instantânea","res":"Fortitude parcial","disc":2,"verd":5},{"nome":"Embaralhar","circ":1,"elem":"Energia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","disc":2,"verd":5},{"nome":"Luz","circ":1,"elem":"Energia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 objeto","dur":"cena","res":"Vontade anula (veja texto)","disc":2,"verd":5},{"nome":"Polarização Caótica","circ":1,"elem":"Energia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"você","dur":"sustentada","res":"Vontade anula","disc":2,"verd":5},{"nome":"Cicatrização","circ":1,"elem":"Morte","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","disc":2,"verd":9},{"nome":"Consumir Manancial","circ":1,"elem":"Morte","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"instantânea","disc":2,"verd":5},{"nome":"Decadência","circ":1,"elem":"Morte","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","res":"Fortitude reduz à metade","disc":2,"verd":5},{"nome":"Definhar","circ":1,"elem":"Morte","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"cena","res":"Fortitude parcial","disc":2,"verd":5},{"nome":"Espirais da Perdição","circ":1,"elem":"Morte","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"cena","disc":2,"verd":8},{"nome":"Nuvem de Cinzas","circ":1,"elem":"Morte","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Efeito","alvo":"nuvem com 6m de raio e 6m de altura","dur":"cena","disc":2,"verd":5},{"nome":"Arma Atroz","circ":1,"elem":"Sangue","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 arma corpo a corpo","dur":"sustentada","disc":2,"verd":5},{"nome":"Armadura de Sangue","circ":1,"elem":"Sangue","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","disc":5,"verd":9},{"nome":"Corpo Adaptado","circ":1,"elem":"Sangue","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa ou animal","dur":"cena","disc":2,"verd":5},{"nome":"Distorcer Aparência","circ":1,"elem":"Sangue","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","res":"Vontade desacredita","disc":2,"verd":5},{"nome":"Fortalecimento Sensorial","circ":1,"elem":"Sangue","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","disc":2,"verd":5},{"nome":"Ódio Incontrolável","circ":1,"elem":"Sangue","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa","dur":"cena","disc":2,"verd":5},{"nome":"Cinerária","circ":1,"elem":"Medo","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Área","alvo":"nuvem de 6m de raio","dur":"cena","disc":2,"verd":5},{"nome":"Aprimorar Mente","circ":2,"elem":"Conhecimento","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"cena","disc":3,"verd":7},{"nome":"Detecção de Ameaças","circ":2,"elem":"Conhecimento","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Área","alvo":"esfera de 18m de raio","dur":"cena","disc":3,"verd":5},{"nome":"Esconder dos Olhos","circ":2,"elem":"Conhecimento","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"livre","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"1 rodada","disc":3,"verd":7},{"nome":"Invadir Mente","circ":2,"elem":"Conhecimento","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio ou toque","alvl":"Alvo","alvo":"1 ser ou 2 pessoas voluntárias","dur":"instantânea ou 1 dia","res":"Vontade parcial ou nenhuma","disc":3,"verd":7},{"nome":"Localização","circ":2,"elem":"Conhecimento","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Área","alvo":"círculo com 90m de raio","dur":"cena","disc":3,"verd":7},{"nome":"Chamas do Caos","circ":2,"elem":"Energia","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"veja texto","dur":"cena","disc":3,"verd":7},{"nome":"Contenção Fantasmagórica","circ":2,"elem":"Energia","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Alvo","alvo":"1 ser","dur":"cena","res":"Reflexos anula","disc":3,"verd":5},{"nome":"Dissonância Acústica","circ":2,"elem":"Energia","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Área","alvo":"esfera com 6m de raio","dur":"sustentada","disc":1,"verd":3},{"nome":"Sopro do Caos","circ":2,"elem":"Energia","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Área","alvo":"varia","dur":"sustentada","res":"veja texto","disc":3,"verd":9},{"nome":"Tela de Ruído","circ":2,"elem":"Energia","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","disc":3,"verd":7},{"nome":"Desacelerar Impacto","circ":2,"elem":"Morte","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"reação","alc":"curto","alvl":"Alvo","alvo":"1 ser ou objetos somando até 10 espaços","dur":"até chegar ao solo ou cena, o que vier primeiro","verd":3},{"nome":"Eco Espiral","circ":2,"elem":"Morte","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"2 rodadas","res":"Fortitude reduz à metade","disc":3,"verd":7},{"nome":"Paradoxo","circ":2,"elem":"Morte","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Área","alvo":"esfera com 6m de raio","dur":"instantânea","res":"Fortitude reduz à metade","disc":3,"verd":7},{"nome":"Miasma Entrópico","circ":2,"elem":"Morte","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Área","alvo":"nuvem com 6m de raio","dur":"instantânea","res":"Fortitude parcial (veja texto)","disc":3,"verd":7},{"nome":"Velocidade Mortal","circ":2,"elem":"Morte","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"sustentada","disc":3,"verd":7},{"nome":"Aprimorar Físico","circ":2,"elem":"Sangue","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"cena","disc":3,"verd":7},{"nome":"Descarnar","circ":2,"elem":"Sangue","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","res":"Fortitude parcial","disc":3,"verd":7},{"nome":"Flagelo de Sangue","circ":2,"elem":"Sangue","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa","dur":"cena","res":"Fortitude parcial","disc":3,"verd":7},{"nome":"Hemofagia","circ":2,"elem":"Sangue","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","res":"Fortitude reduz à metade","disc":3,"verd":7},{"nome":"Transfusão Vital","circ":2,"elem":"Sangue","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","disc":3,"verd":7},{"nome":"Proteção contra Rituais","circ":2,"elem":"Medo","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"cena","disc":3,"verd":6},{"nome":"Rejeitar Névoa","circ":2,"elem":"Medo","custo":3,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Área","alvo":"nuvem de 6m de raio","dur":"cena","disc":2,"verd":5},{"nome":"Alterar Memória","circ":3,"elem":"Conhecimento","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa","dur":"instantânea","res":"Vontade anula","verd":4},{"nome":"Contato Paranormal","circ":3,"elem":"Conhecimento","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"completa","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"1 dia","disc":4,"verd":9},{"nome":"Mergulho Mental","circ":3,"elem":"Conhecimento","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa","dur":"sustentada","res":"Vontade parcial (veja texto)","verd":4},{"nome":"Vidência","circ":3,"elem":"Conhecimento","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"completa","alc":"ilimitado","alvl":"Alvo","alvo":"1 ser","dur":"5 rodadas","res":"Vontade anula"},{"nome":"Convocação Instantânea","circ":3,"elem":"Energia","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"ilimitado","alvl":"Alvo","alvo":"1 objeto de até 2 espaços","dur":"instantânea","res":"Vontade anula","disc":4,"verd":9},{"nome":"Salto Fantasma","circ":3,"elem":"Energia","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Alvo","alvo":"você","dur":"instantânea","disc":2,"verd":4},{"nome":"Transfigurar Água","circ":3,"elem":"Energia","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"longo","alvl":"Área","alvo":"esfera com 30m de raio","dur":"cena","res":"veja texto","verd":5},{"nome":"Transfigurar Terra","circ":3,"elem":"Energia","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"longo","alvl":"Área","alvo":"9 cubos com 1,5m de lado","dur":"instantânea","res":"veja texto","disc":3,"verd":7},{"nome":"Âncora Temporal","circ":3,"elem":"Morte","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"cena","res":"Vontade parcial","verd":4},{"nome":"Poeira da Podridão","circ":3,"elem":"Morte","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Área","alvo":"nuvem com 6m de raio","dur":"sustentada","res":"Fortitude (veja texto)","verd":4},{"nome":"Tentáculos de Lodo","circ":3,"elem":"Morte","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Área","alvo":"círculo com 6m de raio","dur":"cena","verd":5},{"nome":"Zerar Entropia","circ":3,"elem":"Morte","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 pessoa","dur":"cena","res":"Vontade parcial","disc":4,"verd":11},{"nome":"Ferver Sangue","circ":3,"elem":"Sangue","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"sustentada","res":"Fortitude parcial","verd":4},{"nome":"Forma Monstruosa","circ":3,"elem":"Sangue","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena","disc":3,"verd":9},{"nome":"Purgatório","circ":3,"elem":"Sangue","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"área de 6m de raio","dur":"sustentada","res":"Fortitude parcial"},{"nome":"Vomitar Pestes","circ":3,"elem":"Sangue","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Efeito","alvo":"1 enxame Grande (quadrado de 3m)","dur":"sustentada","res":"Reflexos reduz à metade","disc":2,"verd":5},{"nome":"Dissipar Ritual","circ":3,"elem":"Medo","custo":6,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Alvo ou Área","alvo":"1 ser ou objeto, ou esfera com 3m de raio","dur":"instantânea"},{"nome":"Controle Mental","circ":4,"elem":"Conhecimento","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"médio","alvl":"Alvo","alvo":"1 pessoa ou animal","dur":"sustentada","res":"Vontade parcial","disc":5,"verd":10},{"nome":"Inexistir","circ":4,"elem":"Conhecimento","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","res":"Vontade parcial","disc":5,"verd":10},{"nome":"Possessão","circ":4,"elem":"Conhecimento","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"longo","alvl":"Alvo","alvo":"1 pessoa viva ou morta","dur":"1 dia","res":"Vontade anula"},{"nome":"Alterar Destino","circ":4,"elem":"Energia","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"reação","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"instantânea","verd":5},{"nome":"Deflagração de Energia","circ":4,"elem":"Energia","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"completa","alc":"pessoal","alvl":"Área","alvo":"explosão de 15m de raio","res":"Fortitude parcial","verd":5},{"nome":"Teletransporte","circ":4,"elem":"Energia","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"até 5 seres voluntários","dur":"instantânea","verd":5},{"nome":"Convocar o Algoz","circ":4,"elem":"Morte","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"1,5m","alvl":"Alvo","alvo":"1 pessoa","dur":"sustentada","res":"Vontade parcial, Fortitude parcial"},{"nome":"Distorção Temporal","circ":4,"elem":"Morte","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"veja texto","dur":"veja texto"},{"nome":"Fim Inevitável","circ":4,"elem":"Morte","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"completa","alc":"extremo","alvl":"Efeito","alvo":"buraco negro com 1,5m de diâmetro","dur":"4 rodadas","res":"Fortitude parcial","disc":5,"verd":10},{"nome":"Capturar o Coração","circ":4,"elem":"Sangue","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 pessoa","dur":"cena","res":"Vontade parcial"},{"nome":"Invólucro de Carne","circ":4,"elem":"Sangue","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Efeito","alvo":"1 clone seu","dur":"cena"},{"nome":"Vínculo de Sangue","circ":4,"elem":"Sangue","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"curto","alvl":"Alvo","alvo":"1 ser","dur":"cena","res":"Fortitude anula"},{"nome":"Canalizar o Medo","circ":4,"elem":"Medo","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa","dur":"permanente até ser descarregada"},{"nome":"Conhecendo o Medo","circ":4,"elem":"Medo","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 pessoa","dur":"instantânea","res":"Vontade parcial"},{"nome":"Lâmina do Medo","circ":4,"elem":"Medo","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 ser","dur":"instantânea","res":"Fortitude parcial"},{"nome":"Medo Tangível","circ":4,"elem":"Medo","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Alvo","alvo":"você","dur":"cena"},{"nome":"Presença do Medo","circ":4,"elem":"Medo","custo":10,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"pessoal","alvl":"Área","alvo":"emanação de 9m de raio","dur":"sustentada"},{"nome":"Amaldiçoar Arma","circ":1,"elem":"Varia","custo":1,"desc":"Parâmetros conforme o livro (p. 124-143). Texto do efeito: consulte o livro.","exec":"padrão","alc":"toque","alvl":"Alvo","alvo":"1 arma corpo a corpo ou pacote de munição","dur":"cena","disc":2,"verd":5}],"hab":[{"nome":"Ataque Especial","desc":"Habilidade de classe do combatente. Descrição no livro, p. 24."},{"nome":"Armamento Pesado","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"For 2"},{"nome":"Artista Marcial","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Ataque de Oportunidade","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Combater com Duas Armas","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"Agi 3, treinado em Luta ou Pontaria"},{"nome":"Combate Defensivo","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"Int 2"},{"nome":"Golpe Demolidor","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"For 2, treinado em Luta"},{"nome":"Golpe Pesado","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Incansável","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Presteza Atlética","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Proteção Pesada","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"NEX 30%"},{"nome":"Reflexos Defensivos","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"Agi 2"},{"nome":"Saque Rápido","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"treinado em Iniciativa"},{"nome":"Segurar o Gatilho","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"NEX 60%"},{"nome":"Sentido Tático","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"Int 2, treinado em Percepção e Tática"},{"nome":"Tanque de Guerra","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"Proteção Pesada"},{"nome":"Tiro Certeiro","desc":"Poder de combatente. Descrição no livro, p. 25-26.","pre":"treinado em Pontaria"},{"nome":"Tiro de Cobertura","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Transcender","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Treinamento em Perícia","desc":"Poder de combatente. Descrição no livro, p. 25-26."},{"nome":"Eclético","desc":"Habilidade de classe do especialista. Descrição no livro, p. 28."},{"nome":"Engenhosidade","desc":"Habilidade de classe do especialista."},{"nome":"Perito","desc":"Habilidade de classe do especialista. Descrição no livro, p. 28."},{"nome":"Artista Marcial","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Balística Avançada","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Conhecimento Aplicado","desc":"Poder de especialista. Descrição no livro, p. 29-30.","pre":"Int 2"},{"nome":"Hacker","desc":"Poder de especialista. Descrição no livro, p. 29-30.","pre":"treinado em Tecnologia"},{"nome":"Mãos Rápidas","desc":"Poder de especialista. Descrição no livro, p. 29-30.","pre":"Agi 3, treinado em Crime"},{"nome":"Mochila de Utilidades","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Movimento Tático","desc":"Poder de especialista. Descrição no livro, p. 29-30.","pre":"treinado em Atletismo"},{"nome":"Na Trilha Certa","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Nerd","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Ninja Urbano","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Pensamento Ágil","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Perito em Explosivos","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Primeira Impressão","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Transcender","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Treinamento em Perícia","desc":"Poder de especialista. Descrição no livro, p. 29-30."},{"nome":"Escolhido pelo Outro Lado","desc":"Habilidade de classe do ocultista. Descrição no livro, p. 32."},{"nome":"Camuflar Ocultismo","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Criar Selo","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Envolto em Mistério","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Especialista em Elemento","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Ferramentas Paranormais","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Fluxo de Poder","desc":"Poder de ocultista. Descrição no livro, p. 33-34.","pre":"NEX 60%"},{"nome":"Guiado pelo Paranormal","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Identificação Paranormal","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Improvisar Componentes","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Intuição Paranormal","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Mestre em Elemento","desc":"Poder de ocultista. Descrição no livro, p. 33-34.","pre":"Especialista em Elemento no elemento escolhido, NEX 45%"},{"nome":"Ritual Potente","desc":"Poder de ocultista. Descrição no livro, p. 33-34.","pre":"Int 2"},{"nome":"Ritual Predileto","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Tatuagem Ritualística","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Transcender","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"Treinamento em Perícia","desc":"Poder de ocultista. Descrição no livro, p. 33-34."},{"nome":"A Favorita","desc":"Trilha Aniquilador (Combatente), NEX 10%. Descrição no livro, p. 26-27.","nex":10},{"nome":"Técnica Secreta","desc":"Trilha Aniquilador (Combatente), NEX 40%. Descrição no livro, p. 26-27.","nex":40},{"nome":"Técnica Sublime","desc":"Trilha Aniquilador (Combatente), NEX 65%. Descrição no livro, p. 26-27.","nex":65},{"nome":"Máquina de Matar","desc":"Trilha Aniquilador (Combatente), NEX 99%. Descrição no livro, p. 26-27.","nex":99},{"nome":"Inspirar Confiança","desc":"Trilha Comandante de Campo (Combatente), NEX 10%. Descrição no livro, p. 26-27.","nex":10},{"nome":"Estrategista","desc":"Trilha Comandante de Campo (Combatente), NEX 40%. Descrição no livro, p. 26-27.","nex":40},{"nome":"Brecha na Guarda","desc":"Trilha Comandante de Campo (Combatente), NEX 65%. Descrição no livro, p. 26-27.","nex":65},{"nome":"Oficial Comandante","desc":"Trilha Comandante de Campo (Combatente), NEX 99%. Descrição no livro, p. 26-27.","nex":99},{"nome":"Técnica Letal","desc":"Trilha Guerreiro (Combatente), NEX 10%. Descrição no livro, p. 26-27.","nex":10},{"nome":"Revidar","desc":"Trilha Guerreiro (Combatente), NEX 40%. Descrição no livro, p. 26-27.","nex":40},{"nome":"Força Opressora","desc":"Trilha Guerreiro (Combatente), NEX 65%. Descrição no livro, p. 26-27.","nex":65},{"nome":"Potência Máxima","desc":"Trilha Guerreiro (Combatente), NEX 99%. Descrição no livro, p. 26-27.","nex":99},{"nome":"Iniciativa Aprimorada","desc":"Trilha Operações Especiais (Combatente), NEX 10%. Descrição no livro, p. 26-27.","nex":10},{"nome":"Ataque Extra","desc":"Trilha Operações Especiais (Combatente), NEX 40%. Descrição no livro, p. 26-27.","nex":40},{"nome":"Surto de Adrenalina","desc":"Trilha Operações Especiais (Combatente), NEX 65%. Descrição no livro, p. 26-27.","nex":65},{"nome":"Sempre Alerta","desc":"Trilha Operações Especiais (Combatente), NEX 99%. Descrição no livro, p. 26-27.","nex":99},{"nome":"Casca Grossa","desc":"Trilha Tropa de Choque (Combatente), NEX 10%. Descrição no livro, p. 26-27.","nex":10},{"nome":"Cai Dentro","desc":"Trilha Tropa de Choque (Combatente), NEX 40%. Descrição no livro, p. 26-27.","nex":40},{"nome":"Duro de Matar","desc":"Trilha Tropa de Choque (Combatente), NEX 65%. Descrição no livro, p. 26-27.","nex":65},{"nome":"Inquebrável","desc":"Trilha Tropa de Choque (Combatente), NEX 99%. Descrição no livro, p. 26-27.","nex":99},{"nome":"Mira de Elite","desc":"Trilha Atirador de Elite (Especialista), NEX 10%. Descrição no livro, p. 30-31.","nex":10},{"nome":"Disparo Letal","desc":"Trilha Atirador de Elite (Especialista), NEX 40%. Descrição no livro, p. 30-31.","nex":40},{"nome":"Disparo Impactante","desc":"Trilha Atirador de Elite (Especialista), NEX 65%. Descrição no livro, p. 30-31.","nex":65},{"nome":"Atirar para Matar","desc":"Trilha Atirador de Elite (Especialista), NEX 99%. Descrição no livro, p. 30-31.","nex":99},{"nome":"Ataque Furtivo","desc":"Trilha Infiltrador (Especialista), NEX 10%. Descrição no livro, p. 30-31.","nex":10},{"nome":"Gatuno","desc":"Trilha Infiltrador (Especialista), NEX 40%. Descrição no livro, p. 30-31.","nex":40},{"nome":"Assassinar","desc":"Trilha Infiltrador (Especialista), NEX 65%. Descrição no livro, p. 30-31.","nex":65},{"nome":"Sombra Fugaz","desc":"Trilha Infiltrador (Especialista), NEX 99%. Descrição no livro, p. 30-31.","nex":99},{"nome":"Paramédico","desc":"Trilha Médico de Campo (Especialista), NEX 10%. Descrição no livro, p. 30-31.","nex":10},{"nome":"Equipe de Trauma","desc":"Trilha Médico de Campo (Especialista), NEX 40%. Descrição no livro, p. 30-31.","nex":40},{"nome":"Resgate","desc":"Trilha Médico de Campo (Especialista), NEX 65%. Descrição no livro, p. 30-31.","nex":65},{"nome":"Reanimação","desc":"Trilha Médico de Campo (Especialista), NEX 99%. Descrição no livro, p. 30-31.","nex":99},{"nome":"Eloquência","desc":"Trilha Negociador (Especialista), NEX 10%. Descrição no livro, p. 30-31.","nex":10},{"nome":"Discurso Motivador","desc":"Trilha Negociador (Especialista), NEX 40%. Descrição no livro, p. 30-31.","nex":40},{"nome":"Eu Conheço um Cara","desc":"Trilha Negociador (Especialista), NEX 65%. Descrição no livro, p. 30-31.","nex":65},{"nome":"Truque de Mestre","desc":"Trilha Negociador (Especialista), NEX 99%. Descrição no livro, p. 30-31.","nex":99},{"nome":"Inventário Otimizado","desc":"Trilha Técnico (Especialista), NEX 10%. Descrição no livro, p. 30-31.","nex":10},{"nome":"Remendão","desc":"Trilha Técnico (Especialista), NEX 40%. Descrição no livro, p. 30-31.","nex":40},{"nome":"Improvisar","desc":"Trilha Técnico (Especialista), NEX 65%. Descrição no livro, p. 30-31.","nex":65},{"nome":"Preparado para Tudo","desc":"Trilha Técnico (Especialista), NEX 99%. Descrição no livro, p. 30-31.","nex":99},{"nome":"Ampliar Ritual","desc":"Trilha Conduíte (Ocultista), NEX 10%. Descrição no livro, p. 34-35.","nex":10},{"nome":"Acelerar Ritual","desc":"Trilha Conduíte (Ocultista), NEX 40%. Descrição no livro, p. 34-35.","nex":40},{"nome":"Anular Ritual","desc":"Trilha Conduíte (Ocultista), NEX 65%. Descrição no livro, p. 34-35.","nex":65},{"nome":"Canalizar o Medo","desc":"Trilha Conduíte (Ocultista), NEX 99%. Descrição no livro, p. 34-35.","nex":99},{"nome":"Poder do Flagelo","desc":"Trilha Flagelador (Ocultista), NEX 10%. Descrição no livro, p. 34-35.","nex":10},{"nome":"Abraçar a Dor","desc":"Trilha Flagelador (Ocultista), NEX 40%. Descrição no livro, p. 34-35.","nex":40},{"nome":"Absorver Agonia","desc":"Trilha Flagelador (Ocultista), NEX 65%. Descrição no livro, p. 34-35.","nex":65},{"nome":"Medo Tangível","desc":"Trilha Flagelador (Ocultista), NEX 99%. Descrição no livro, p. 34-35.","nex":99},{"nome":"Saber Ampliado","desc":"Trilha Graduado (Ocultista), NEX 10%. Descrição no livro, p. 34-35.","nex":10},{"nome":"Grimório Ritualístico","desc":"Trilha Graduado (Ocultista), NEX 40%. Descrição no livro, p. 34-35.","nex":40},{"nome":"Rituais Eficientes","desc":"Trilha Graduado (Ocultista), NEX 65%. Descrição no livro, p. 34-35.","nex":65},{"nome":"Conhecendo o Medo","desc":"Trilha Graduado (Ocultista), NEX 99%. Descrição no livro, p. 34-35.","nex":99},{"nome":"Mente Sã","desc":"Trilha Intuitivo (Ocultista), NEX 10%. Descrição no livro, p. 34-35.","nex":10},{"nome":"Presença Poderosa","desc":"Trilha Intuitivo (Ocultista), NEX 40%. Descrição no livro, p. 34-35.","nex":40},{"nome":"Inabalável","desc":"Trilha Intuitivo (Ocultista), NEX 65%. Descrição no livro, p. 34-35.","nex":65},{"nome":"Presença do Medo","desc":"Trilha Intuitivo (Ocultista), NEX 99%. Descrição no livro, p. 34-35.","nex":99},{"nome":"Lâmina Maldita","desc":"Trilha Lâmina Paranormal (Ocultista), NEX 10%. Descrição no livro, p. 34-35.","nex":10},{"nome":"Gladiador Paranormal","desc":"Trilha Lâmina Paranormal (Ocultista), NEX 40%. Descrição no livro, p. 34-35.","nex":40},{"nome":"Conjuração Marcial","desc":"Trilha Lâmina Paranormal (Ocultista), NEX 65%. Descrição no livro, p. 34-35.","nex":65},{"nome":"Lâmina do Medo","desc":"Trilha Lâmina Paranormal (Ocultista), NEX 99%. Descrição no livro, p. 34-35.","nex":99}]};
+// Poderes concedidos pelas origens: disponíveis também no catálogo de Habilidades.
+BOOK.hab.push(...ORIGIN_DATA.map(o=>({nome:o.power,desc:`Poder de origem (${o.n}) — ${o.effect}`,origem:o.n})).filter(o=>!BOOK.hab.some(h=>h.nome===o.nome)));
+const CAT=()=>S.cat||(S.cat={items:[],rit:[],hab:[]});
+const ALL=k=>BOOK[k].concat(CAT()[k]);
+let catK=null;
+const KIND={inv:"items",rit:"rit",hab:"hab"},RN={"0":0,i:1,ii:2,iii:3,iv:4};
+const FMT={items:"Nome | tipo (arma, municao, protecao, geral ou amald) | categoria (0 a IV) | espaços | dano | crítico | perícia (Luta ou Pontaria) | alcance | defesa | descrição",rit:"Nome | círculo | elemento | custo em PE | descrição",hab:"Nome | descrição"};
+const catSum=(k,e)=>k==="items"?`${(TIPOS.find(x=>x[0]===e.tipo)||["","Item"])[1]} · cat. ${ROM[e.cat]||0} · ${e.esp} esp.${e.dano&&e.tipo==="arma"?" · "+e.dano:""}`:k==="rit"?`${e.circ}º círculo · ${e.elem} · ${e.custo} PE`:(e.desc||"").slice(0,70);
+function addFromCat(c,k,j){const e=ALL(k)[j];if(!e)return;const o=JSON.parse(JSON.stringify(e));if(k==="items"){o.id=uid();o.eq=false;open.add(o.id)}c[k].push(o)}
+function saveToCat(c,k,j){const o=JSON.parse(JSON.stringify(c[k][j]));delete o.id;delete o.eq;CAT()[k].push(o);msg("Salvo no catálogo: "+(o.nome||"sem nome"))}
+function bulk(k){const t=$("#bulk").value.split("\n").map(s=>s.trim()).filter(Boolean),L=CAT()[k];let n=0;
+ for(const ln of t){const f=ln.split("|").map(s=>s.trim());if(!f[0])continue;
+  if(k==="hab")L.push({nome:f[0],desc:f[1]||""});
+  else if(k==="rit")L.push({nome:f[0],circ:parseInt(f[1])||1,elem:ELEM.find(e=>e.toLowerCase()===(f[2]||"").toLowerCase())||"Sangue",custo:parseInt(f[3])||0,desc:f[4]||""});
+  else{const ty=TIPOS.find(x=>x[0]===(f[1]||"").toLowerCase()||x[1].toLowerCase()===(f[1]||"").toLowerCase()),ct=String(f[2]||"0").toLowerCase();L.push({tipo:ty?ty[0]:"geral",nome:f[0],cat:RN[ct]??(parseInt(ct)||0),esp:parseFloat(f[3])||0,dano:f[4]||"",crit:f[5]||"",per:/pontaria/i.test(f[6]||"")?"Pontaria":"Luta",alc:f[7]||"",td:"",def:parseInt(f[8])||0,desc:f[9]||""})}
+  n++}
+ msg(n+" entradas adicionadas ao catálogo.")}
+function catUI(t){return `<p><button style="border-color:var(--acc)" data-m="open" data-k="${t}">Catálogo (${ALL(KIND[t]).length})</button></p>`}
+let mMode="livro",mSub={},mOpen=new Set();
+const SUBS={items:[["arma","Armas"],["municao","Munições"],["protecao","Proteções"],["geral","Geral"],["amald","Itens Amaldiçoados"]],rit:[[1,"1º Círculo"],[2,"2º Círculo"],[3,"3º Círculo"],[4,"4º Círculo"]],hab:[["Combatente","Combatente"],["Especialista","Especialista"],["Ocultista","Ocultista"],["Origens","Origens"],["Paranormais","Poderes Paranormais"]]};
+const TITLE={items:"Itens",rit:"Rituais",hab:"Habilidades"},MEUS={items:"Meus Itens",rit:"Meus Rituais",hab:"Minhas Habilidades"};
+const grpOf=(k,e)=>k==="items"?e.tipo:k==="rit"?+e.circ:hClass(e);
+const hClass=e=>/poder de origem/i.test(e.desc||"")?"Origens":/combatente/i.test(e.desc||"")?"Combatente":/especialista/i.test(e.desc||"")?"Especialista":/ocultista/i.test(e.desc||"")?"Ocultista":"";
+const hPill=e=>{const m=(e.desc||"").match(/^Trilha ([^(]+)\(/);return m?m[1].trim():"poderes"};
+const mSub2={};
+function pills(cl){const tr=[];BOOK.hab.forEach(e=>{if(hClass(e)==cl){const p=hPill(e);if(p!=="poderes"&&!tr.includes(p))tr.push(p)}});
+ if(!BOOK.hab.some(e=>hClass(e)==cl))return"";const cu=mSub2[cl]||"poderes";
+ return `<div class="pl">${[["poderes","Poderes de "+cl],...tr.map(t=>[t,t])].map(([v,t])=>`<button class="${v==cu?"on":""}" data-m="sub2" data-v="${esc(v)}">${esc(t)}</button>`).join("")}</div>`}
+const keyOf=(k,e)=>k+":"+e.nome+(e.circ?":"+e.circ+e.elem:"");
+function stat(k,e){const q=(l,v)=>(v||v===0)&&v!=="—"?`<span class="k">${l}:</span> ${esc(v)} `:"";
+ if(k==="items"){if(e.tipo==="arma")return q("Categoria",ROM[e.cat])+q("Dano",e.dano)+q("Dano (2 mãos)",e.dano2)+q("Crítico",e.crit)+q("Alcance",e.alc)+q("Tipo",e.td)+q("Espaços",e.esp)+q("Munição",e.muni)+q("Propriedades",e.tr);
+  if(e.tipo==="protecao")return q("Categoria",ROM[e.cat])+q("Defesa","+"+(+e.def||0))+q("Espaços",e.esp);
+  return q("Categoria",ROM[e.cat])+q("Espaços",e.esp)+q("Propriedades",e.tr)}
+ if(k==="rit"){let r=q("Círculo",e.circ+"º")+q("Elemento",e.elem)+q("Custo",e.custo+" PE");
+  if(e.exec)r+=`<div>${q("Execução",e.exec)+q("Alcance",e.alc)+q(e.alvl||"Alvo",e.alvo)+q("Duração",e.dur)+q("Resistência",e.res)}</div>`;
+  if(e.disc||e.verd)r+=`<div>${e.disc?q("Discente","+"+e.disc+" PE"):""}${e.verd?q("Verdadeiro","+"+e.verd+" PE"):""}</div>`;return r}
+ return q("NEX",e.nex?e.nex+"%":"")+q("Pré-requisito",e.pre)}
+const DICE='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 7.5l4 7h-8z"/><path d="M12 2.5v5M20.2 7.25L16 9.5M3.8 7.25L8 9.5M12 21.5v-4.5"/></svg>';
+const ELC={Conhecimento:"#b8860b",Energia:"#7a1fd1",Morte:"#000",Sangue:"#b4201e",Medo:"#6b6b78",Varia:"#fff"};
+const noteOf=(k,e)=>{const N=S.nota||{},v=N[keyOf(k,e)];if(v)return v;if(e.elem==="Varia")for(const x of ELEM){const o=N[k+":"+e.nome+":"+e.circ+x];if(o)return o}return""};
+const fmt=t=>(t||"").split("\n").filter(Boolean).map(p=>{const m=p.match(/^((?:Discente|Verdadeiro)\s*\([^)]*\):|[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^.:]{2,28}:)\s*([\s\S]*)$/);return m?`<p><span class="k">${esc(m[1])}</span> ${esc(m[2])}</p>`:`<p>${esc(p)}</p>`}).join("");
+function ent(k,e,i,mode){const key=keyOf(k,e),n=noteOf(k,e),o=mOpen.has(key),rit=k==="rit",
+ sb=k==="items"&&e.grp?e.grp+" - "+e.sub:k==="hab"?(e.desc||"").split(". Descri")[0]:rit?`${e.elem} · ${e.circ}º círculo · ${e.custo} PE`:"";
+ const par=rit&&e.exec?`<div class="pr2">${[["Execução",e.exec],["Alcance",e.alc],[e.alvl||"Alvo",e.alvo],["Duração",e.dur],["Resistência",e.res]].filter(x=>x[1]).map(([l,v])=>`<div><span class="k">${l}:</span> ${esc(v)}</div>`).join("")}</div>`:"";
+ const enh=rit&&!/(^|\n)Discente/.test(n)&&(e.disc||e.verd)?`<p>${e.disc?`<span class="k">Discente (+${e.disc} PE)</span> `:""}${e.verd?`<span class="k">Verdadeiro (+${e.verd} PE)</span>`:""}</p>`:"";
+ const im=(S.img||{})[key]||(e.elem==="Varia"?(S.img||{})[key+"#1"]:""),foto=`<div class="fto">${im?`<div class="fs"><img src="${im}" alt="Imagem de ${esc(e.nome)}"><button class="rm" data-m="fdel" data-key="${esc(key)}" aria-label="Remover imagem">×</button></div>`:`<div class="fs"><button data-m="fadd" data-key="${esc(key)}">+ imagem</button><button data-m="fpaste" data-key="${esc(key)}">Colar</button></div>`}</div>`;
+ const body=n?fmt(n):'<p class="dim">Sem descrição ainda. Cole o texto do seu livro em “Colar descrições do livro” ou escreva em “Editar descrição”.</p>';
+ return `<div class="ent" data-ek="${esc(key)}" data-q="${esc((e.nome+" "+sb).toLowerCase())}"><div class="eh"><button class="ev" data-m="tg" data-key="${esc(key)}" aria-label="Detalhes">${o?"⌃":"⌄"}</button><div class="eb"><b>${esc(e.nome)}</b> <i class="sub">${esc(sb)}</i>${rit?"":`<div class="st">${stat(k,e)}</div>`}</div>${mode==="meus"?`<button class="rm" data-m="del" data-i="${i}" aria-label="Remover do catálogo">×</button>`:""}<button class="plus" data-m="add" data-src="${mode}" data-i="${i}" aria-label="Adicionar">+</button></div><div class="ed" ${o?"":"hidden"}>${foto}${rit?`<span class="bdg" style="background:${ELC[e.elem]||"#555"};color:${e.elem==="Varia"?"#000":"#fff"}">${esc(e.elem)} ${e.circ}</span>${par}`:""}<div class="dtx">${body}</div>${enh}<details><summary>Editar descrição</summary><textarea data-nota="${esc(key)}" style="min-height:80px" aria-label="Descrição">${esc(n)}</textarea></details>${e.desc&&!rit?`<p class="dim" style="font-size:12px">${esc(e.desc)}</p>`:""}</div></div>`}
+const bulkHtml=k=>`<details><summary>Adicionar várias de uma vez</summary><p class="dim" style="font-size:12px">Uma linha por entrada, campos separados por |<br>${FMT[k]}</p><textarea id="bulk" style="min-height:90px" aria-label="Lista para importar"></textarea><p><button data-m="bulk" data-k="${k}">Importar lista</button></p></details>`;
+const IMG=()=>S.img||(S.img={});let fotoKey="";
+function imgPlan(p){let t=0,n=0,tr=false;for(let i=0;i<p.length;i+=4){if(p[i+3]<250)tr=true;if(p[i+3]>20){t+=p[i]*.3+p[i+1]*.59+p[i+2]*.11;n++}}const avg=n?t/n:0;return{tr,inv:tr?avg<110:avg>140}}
+function readImg(file,cb){const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const m=220,sc=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc)),cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.drawImage(im,0,0,w,h);let tp="image/jpeg";
+ try{const d=x.getImageData(0,0,w,h),p=d.data,pl=imgPlan(p);if(pl.tr)tp="image/png";if(pl.inv){for(let i=0;i<p.length;i+=4){p[i]=255-p[i];p[i+1]=255-p[i+1];p[i+2]=255-p[i+2]}x.putImageData(d,0,0)}}catch(e){tp="image/png"}
+ URL.revokeObjectURL(u);cb(cv.toDataURL(tp,.75))};im.onerror=()=>{URL.revokeObjectURL(u);cb(null)};im.src=u}
+const mm=t=>{const el=$("#mmsg");if(el)el.textContent=t};
+async function pasteImg(key){try{const its=await navigator.clipboard.read();for(const it of its){const ty=it.types.find(t=>t.startsWith("image/"));if(ty){const bl=await it.getType(ty);readImg(bl,d=>{if(d){IMG()[key]=d;save()}drawModal()});return}}mm("Não há imagem copiada. Copie a imagem e tente de novo.")}catch(e){mm("O navegador não deixou ler a área de transferência. Abra a entrada e use Ctrl+V.")}}
+let dscMsg="";
+const dscHtml=()=>`<details ${dscMsg?"open":""}><summary>Colar descrições do livro</summary><p class="dim" style="font-size:12px">Cole aqui o texto do seu próprio livro, com cada entrada começando pelo nome no início da linha (“Nome. texto…” ou o nome sozinho numa linha). O site separa por nome e guarda como descrição de cada entrada, só neste navegador.</p><textarea id="dsc" style="min-height:90px" aria-label="Descrições do livro"></textarea><p><button data-m="dsc">Distribuir pelas entradas</button></p><p class="dim" style="font-size:12px">Imagens: escolha vários arquivos de uma vez, nomeados como a entrada (por exemplo, “Alterar Destino.png”). Fundos claros são invertidos para combinar com o tema escuro.</p><p><button data-m="fbulk">Importar imagens pelo nome do arquivo</button></p>${dscMsg?`<p class="warn">${esc(dscMsg)}</p>`:""}</details>`;
+function distribute(k){const nz=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const lines=$("#dsc").value.replace(/\u00ad/g,"").split("\n"),all=ALL(k),names=[...new Set(all.map(e=>e.nome))].map(n=>[n,n]).concat(Object.entries({"Motoserra":"Motosserra"}).filter(([a,c])=>all.some(e=>e.nome===c))).sort((a,b)=>b[0].length-a[0].length),hits=[];
+ lines.forEach((ln,i)=>{const t=ln.trim();for(const [n,cn] of names){if(nz(t.slice(0,n.length))===nz(n)&&(t.length===n.length||/^[.:]\s/.test(t.slice(n.length))||t.slice(n.length)===".")){hits.push([i,cn,t.slice(n.length).replace(/^[.:]\s*/,"")]);break}}});
+ const N=S.nota||(S.nota={});let c=0;
+ const HDR=/^(Execução|Alcance|Alvos?(?: ou Área)?|Área|Efeito|Duração|Resistência):/,ELB=/^\s*((CONHECIMENTO|ENERGIA|MORTE|SANGUE|MEDO)\s*[1-4]\s*)+$/,PB=/^(Discente|Verdadeiro)\s*\(|^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^.:]{2,28}:\s|^I\s/;
+ hits.forEach(([i,n,first],j)=>{const end=j+1<hits.length?hits[j+1][0]:lines.length,raw=[first,...lines.slice(i+1,end)].map(x=>x.trim()),out=[];let hdr=false,prev="";
+  raw.forEach(x=>{if(!x||/^\d+$/.test(x))return;
+   if(k==="rit"){if(ELB.test(x))return;if(HDR.test(x)){hdr=true;return}if(hdr&&(/^[a-zà-ÿ(]/.test(x)||(x.length<=20&&!/\.$/.test(x))))return;hdr=false}
+   if(prev&&/[.!?)]$/.test(prev)&&x.split(" ").length<=4&&/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^.,:;0-9]*$/.test(x))return;
+   if(out.length&&PB.test(x))out.push(x);else if(out.length)out[out.length-1]+=" "+x;else out.push(x);prev=x});
+  const txt=out.join("\n").replace(/[ \t]+/g," ");
+  if(txt){all.filter(e=>e.nome===n).forEach(e=>{N[keyOf(k,e)]=txt});c++}});
+ save();dscMsg=c?c+" descrições guardadas. Abra a seta de cada entrada para ver.":"Não achei nenhum nome do catálogo no início das linhas."}
+function drawModal(){const m=$("#mdl");if(!catK){m.innerHTML="";return}
+ const k=KIND[catK],mode=mMode,sub=mSub[k]??SUBS[k][0][0];
+ let L=(mode==="livro"?BOOK[k]:CAT()[k]).map((e,i)=>[e,i]);
+ if(mode==="livro"&&k==="rit"){
+  if((mSub.ritElem||"Todos")!=="Todos")L=L.filter(([e])=>e.elem===(mSub.ritElem||"Todos"));
+  if(String(mSub.ritCircle||"Todos")!=="Todos")L=L.filter(([e])=>String(e.circ)===String(mSub.ritCircle));
+ }else if(mode==="livro")L=L.filter(([e])=>grpOf(k,e)==sub);
+ if(mode==="livro"&&k==="hab"){const pl=mSub2[sub]||"poderes";L=L.filter(([e])=>hPill(e)==pl)}
+ L.sort((x,y)=>(x[0].nex&&y[0].nex&&x[0].nex!==y[0].nex)?x[0].nex-y[0].nex:x[0].nome.localeCompare(y[0].nome,"pt"));
+ m.innerHTML=`<div class="ov" data-m="bg"><div class="md" role="dialog" aria-label="Adicionar ${TITLE[k]}"><div class="mh"><b>Adicionar ${TITLE[k]}</b><button data-m="close" aria-label="Fechar">×</button></div><div class="mt"><button class="${mode==="livro"?"on":""}" data-m="mode" data-v="livro">${TITLE[k]}</button><button class="${mode==="meus"?"on":""}" data-m="mode" data-v="meus">${MEUS[k]}</button></div>${mode==="livro"&&k==="rit"?`<div class="ritual-filter-block"><div class="ritual-filter-label">ELEMENTO</div><div class="ms ritual-elements">${["Todos","Conhecimento","Energia","Morte","Sangue","Medo","Varia"].map(v=>`<button class="${(mSub.ritElem||"Todos")===v?"on":""}" data-m="ritElement" data-v="${v}">${v}</button>`).join("")}</div></div><div class="ritual-filter-block"><div class="ritual-filter-label">CÍRCULO</div><div class="pl ritual-circles">${[["Todos","Todos"],[1,"1º Círculo"],[2,"2º Círculo"],[3,"3º Círculo"],[4,"4º Círculo"]].map(([v,t])=>`<button class="${String(mSub.ritCircle||"Todos")===String(v)?"on":""}" data-m="ritCircle" data-v="${v}">${t}</button>`).join("")}</div></div>`:mode==="livro"?`<div class="ms">${SUBS[k].map(([v,t])=>`<button class="${v==sub?"on":""}" data-m="sub" data-v="${v}">${t}</button>`).join("")}</div>`:""}${mode==="livro"&&k==="hab"?pills(sub):""}<div id="mmsg" class="warn" style="font-size:12px" role="status"></div><input id="catq" placeholder="Buscar" aria-label="Buscar"><div id="catl">${L.map(([e,i])=>ent(k,e,i,mode)).join("")||`<p class="dim">${k==="hab"&&mode==="livro"&&(sub==="Origens"||sub==="Paranormais")?"Ainda não incluí esta parte no catálogo. Você pode cadastrar as suas em “Minhas Habilidades”.":"Nada aqui ainda."}</p>`}</div>${mode==="meus"?bulkHtml(k):""}${dscHtml()}</div></div>`}
+document.addEventListener("click",e=>{const en=e.target.closest(".ent");if(en&&en.dataset.ek)fotoKey=en.dataset.ek;const b=e.target.closest("[data-m]");if(!b)return;const a=b.dataset.m;
+ if(a==="bg"){if(e.target!==b)return;catK=null;return drawModal()}
+ if(a==="open"){catK=b.dataset.k;mMode="livro";dscMsg="";return drawModal()}
+ if(a==="rclose"){$("#rollcard").hidden=true;return}
+ if(a==="fpaste"){fotoKey=b.dataset.key;pasteImg(b.dataset.key);return}
+ if(a==="fadd"){fotoKey=b.dataset.key;$("#fimg").click();return}
+ if(a==="fdel"){delete IMG()[b.dataset.key];delete IMG()[b.dataset.key+"#1"];save();return drawModal()}
+ if(a==="fbulk"){$("#fimgs").click();return}
+ if(a==="dsc"){distribute(KIND[catK]);return drawModal()}
+ if(a==="close"){catK=null;return drawModal()}
+ if(a==="mode"){mMode=b.dataset.v;return drawModal()}
+ if(a==="sub"){mSub[KIND[catK]]=b.dataset.v;return drawModal()}
+ if(a==="ritElement"){mSub.ritElem=b.dataset.v;return drawModal()}
+ if(a==="ritCircle"){mSub.ritCircle=b.dataset.v;return drawModal()}
+ if(a==="sub2"){mSub2[mSub.hab??"Combatente"]=b.dataset.v;return drawModal()}
+ if(a==="tg"){const d=b.closest(".ent").querySelector(".ed"),key=b.dataset.key;d.hidden=!d.hidden;d.hidden?mOpen.delete(key):mOpen.add(key);b.textContent=d.hidden?"⌄":"⌃";return}
+ if(a==="add"){const k=KIND[catK],x=(b.dataset.src==="livro"?BOOK[k]:CAT()[k])[+b.dataset.i];if(!x)return;const o=JSON.parse(JSON.stringify(x)),n=noteOf(k,x);
+  if(n)o.desc=n;if(k==="items"){o.id=uid();o.eq=false}C()[k].push(o);save();render();b.textContent="✓";setTimeout(()=>{b.textContent="+"},900);return}
+ if(a==="del"){CAT()[KIND[catK]].splice(+b.dataset.i,1);save();return drawModal()}
+ if(a==="bulk"){bulk(b.dataset.k);save();return drawModal()}});
+document.addEventListener("input",e=>{if(e.target.id==="wzsearch"){wzFilter=e.target.value;const pos=e.target.selectionStart;renderWizard();const q=$("#wzsearch");q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#wizard").hidden){$("#wizard").hidden=true;document.body.style.overflow="";wzChar=null;return}if(e.key==="Escape"&&catK){catK=null;drawModal()}});
+const P=(c,n)=>c.per[n]||(c.per[n]={t:0,o:0});
+function calc(c){const k=CL[c.classe]||CL.combatente,a=c.attr,x=c.ex,L=c.nex>=99?20:Math.max(1,Math.floor(c.nex/5));
+ const eq=c.items.filter(i=>i.eq&&i.tipo==="protecao"),pt=[...PAT].reverse().find(p=>c.pp>=p[0]);
+ const equip=eq.reduce((s,i)=>s+(+i.def||0),0),def=10+a.AGI+equip+x.def-(c.items.reduce((q,i)=>q+(+i.esp||0),0)>((a.FOR>0?5*a.FOR:2)+x.carga)?5:0);
+ const m={pv:k.pv[0]+a.VIG+(L-1)*(k.pv[1]+a.VIG)+x.pv,pe:k.pe[0]+a.PRE+(L-1)*(k.pe[1]+a.PRE)+x.pe,san:k.san[0]+(L-1)*k.san[1]+x.san};
+ const bon=n=>{const p=P(c,n);return(+p.t||0)+(+p.o||0)};
+ const cnt=[1,2,3,4].map(n=>c.items.filter(i=>+i.cat===n).length);
+ return{L,m,def,equip,eqn:eq.map(i=>i.nome).join(", "),esq:def+bon("Reflexos"),bon,maxT:c.nex>=70?15:c.nex>=35?10:5,pt,
+  carga:c.items.reduce((s,i)=>s+(+i.esp||0),0),cmax:(a.FOR>0?5*a.FOR:2)+x.carga,cnt}}
+function cur(c,m){if(!c.cur)c.cur={...m};for(const t of["pv","pe","san"])c.cur[t]=Math.max(0,Math.min(+c.cur[t]||0,m[t]));return c.cur}
+function say(h){logs.unshift(h);logs=logs.slice(0,8);$("#res").innerHTML=h}
+function parseCrit(t){t=String(t||"").toLowerCase().replace(/[×*]/g,"x").replace(/\s/g,"");const m=t.match(/(?:^|\/)(1\d|20)(?=\/|x|$)/),x=t.match(/x(\d+)/);return{m:m?+m[1]:20,x:x?+x[1]:2}}
+const critStr=c=>c.x===2?(c.m<20?String(c.m):"x2"):(c.m<20?`${c.m}/x${c.x}`:`x${c.x}`);
+const critFld=(i,idx)=>{const c=parseCrit(i.crit);return `<label><small>Margem de ameaça</small><select data-crit="m" data-i="${idx}">${[20,19,18,17,16,15].map(v=>`<option value="${v}" ${v==c.m?"selected":""}>${v==20?"20":v+"–20"}</option>`).join("")}</select></label><label><small>Multiplicador</small><select data-crit="x" data-i="${idx}">${[2,3,4,5].map(v=>`<option value="${v}" ${v==c.x?"selected":""}>x${v}</option>`).join("")}</select></label>`};
+function rollD20(n,bonus){n=Math.max(n,0);const k=n>0?n:2,d=[];for(let i=0;i<k;i++)d.push(1+Math.floor(Math.random()*20));const p=n>0?Math.max(...d):Math.min(...d);return{nat:p,tot:p+bonus,det:`[${d.join(", ")}] ${n>0?"maior":"menor"}${bonus?" +"+bonus:""}`}}
+function rollExpr(t,mult,mode){mult=mult||1;mode=mode||"dados";const cr=mult>1,parts=String(t).replace(/\s/g,"").toLowerCase().match(/[+-]?[^+-]+/g);if(!parts)return null;let tot=0,det=[];
+ for(const p of parts){const s=p[0]==="-"?-1:1,q=p.replace(/^[+-]/,""),m=q.match(/^(\d*)d(\d+)$/);
+  if(m){const n0=+(m[1]||1),f=+m[2];if(n0>50||f<2||f>1000)return null;const n=cr&&mode==="dados"?n0*mult:n0,r=[];for(let i=0;i<n;i++)r.push(1+Math.floor(Math.random()*f));let sub=r.reduce((a,b)=>a+b,0);if(cr&&mode==="res")sub*=mult;tot+=s*sub;det.push((s<0?"−":"")+"["+r.join(",")+"]"+(cr&&mode==="res"?"×"+mult:""))}
+  else if(/^\d+$/.test(q)){tot+=s*+q;det.push((s<0?"−":"+")+q)}else return null}
+ if(cr&&mode==="total")tot*=mult;
+ return{tot,det:det.join(" ")+(cr&&mode==="total"?" (total ×"+mult+")":"")}}
+const critSel=()=>{const v=(S.cfg&&S.cfg.crit)||"res";return `<label style="display:block;margin-bottom:10px"><small>No crítico, o multiplicador vale sobre</small><select data-cfg="crit">${opt([["res","o resultado dos dados (bônus fixos não multiplicam)"],["total","o total (dados e bônus)"],["dados","o número de dados (como está escrito no livro v1.3)"]],v)}</select></label>`};
+function showRoll(title,vals,det,badge){const el=$("#rollcard");if(!el)return;el.className=badge?"crit":"";el.innerHTML=`<button class="x" data-m="rclose" aria-label="Fechar">×</button><div class="rt">${esc(title)}</div>${badge?`<div class="cb">${esc(badge)}</div>`:""}<div class="rv"><i class="hx"></i>${vals.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div><div class="rd">${esc(det)}</div>`;el.hidden=false;clearTimeout(showRoll.t);showRoll.t=setTimeout(()=>{el.hidden=true},12000)}
+function d20(label,n,bonus){const r=rollD20(n,bonus);say(`<b>${r.tot}</b> ${esc(label)} <span class="dim">${r.det}</span>`);showRoll(label,[[r.tot,"TESTE"]],r.det)}
+function expr(t,label){const r=rollExpr(t);if(!r)return msg("Expressão inválida. Exemplo: 2d6+3");msg("");say(`<b>${r.tot}</b> ${esc(label||t)} <span class="dim">${r.det}</span>`);showRoll(label||t,[[r.tot,"TOTAL"]],r.det)}
+function rollAtk(w,c,R){const p=PER.find(x=>x[0]===w.per),nm=w.nome||"Ataque",cr=parseCrit(w.crit),at=rollD20(c.attr[p[1]],R.bon(w.per)),isC=at.nat>=cr.m,d=rollExpr(w.dano||"1d6",isC?cr.x:1,(S.cfg&&S.cfg.crit)||"res"),mg=cr.m<20?cr.m+"–20":"20";
+ if(!d){msg("Dano inválido nesta arma. Use algo como 2d6+3.");say(`<b>${at.tot}</b> ataque — ${esc(nm)} <span class="dim">${at.det}</span>`);return showRoll(nm,[[at.tot,"ATAQUE"]],at.det)}
+ const extras=(Array.isArray(w.danosExtras)?w.danosExtras:[]).filter(x=>String(x.dano||"").trim()).map(x=>({tipo:String(x.tipo||"Dano extra"),roll:rollExpr(x.dano,1,"dados")}));
+ const invalid=extras.find(x=>!x.roll);
+ if(invalid){msg("Há uma expressão de dano extra inválida. Confira os danos extras no editor da arma.");say(`<b>${at.tot}</b> ataque — ${esc(nm)} <span class="dim">${at.det}</span>`);return showRoll(nm,[[at.tot,"ATAQUE"]],at.det)}
+ const extraTotal=extras.reduce((sum,x)=>sum+x.roll.tot,0),total=d.tot+extraTotal;
+ const extraDet=extras.map(x=>`${x.tipo}: ${x.roll.det} = ${x.roll.tot}`).join(" | ");
+ const detail=[at.det,d.det,...extras.map(x=>`${x.tipo}: ${x.roll.det}`)].join(" | ");
+ msg("");const info=`crítico: margem ${mg}, x${cr.x}`;
+ say(`<b>${at.tot}</b> ataque · <b>${total}</b> ${isC?"dano crítico":"dano total"} — ${esc(nm)} <span class="dim">${esc(detail)}${isC?" (CRÍTICO)":""}${extraDet?" | "+esc(extraDet):""}</span>`);
+ showRoll(nm,[[at.tot,"ATAQUE"],[total,isC?"DANO CRÍTICO + EXTRA":"DANO TOTAL"]],detail+" | dano base: "+d.tot+(extraDet?" | "+extraDet:"")+" | "+info,isC?("CRÍTICO! Margem "+mg+" · x"+cr.x+" (vale se o ataque acertar)"):"");}
+
+const opt=(arr,v)=>arr.map(([k,t])=>`<option value="${k}" ${k==v?"selected":""}>${t}</option>`).join("");
+const fld=(l,i,f,t,v,ty,rr,o)=>`<label><small>${t}</small>${ty==="sel"?`<select data-l="${l}" data-i="${i}" data-c="${f}" ${rr?'data-r="1"':""}>${opt(o,v)}</select>`:ty==="ta"?`<textarea data-l="${l}" data-i="${i}" data-c="${f}" style="min-height:70px">${esc(v)}</textarea>`:`<input ${ty==="num"?'type="number"':""} data-l="${l}" data-i="${i}" data-c="${f}" ${rr?'data-r="1"':""} value="${esc(v)}">`}</label>`;
+const CATS=[[0,"0"],[1,"I"],[2,"II"],[3,"III"],[4,"IV"]],ROM=["0","I","II","III","IV"];
+function vit(k,t,cc,m){const v=cc[k];return`<div class="vit ${k}"><span class="lb">${t}</span><div class="vb"><div class="fill" style="width:${m[k]?100*v/m[k]:0}%"></div>${[["−5","«",-5],["−1","‹",-1]].map(x=>`<button data-a="v" data-k="${k}" data-d="${x[2]}" aria-label="${x[0]}">${x[1]}</button>`).join("")}<div class="mid"><input type="number" data-v="${k}" value="${v}" aria-label="${t} atual">/ ${m[k]}</div>${[["+1","›",1],["+5","»",5]].map(x=>`<button data-a="v" data-k="${k}" data-d="${x[2]}" aria-label="${x[0]}">${x[1]}</button>`).join("")}</div></div>`}
+function item(c,i,idx){
+ const o=open.has(i.id),sm=i.tipo==="arma"?`<span class="k">Dano:</span> ${esc(i.dano)} <span class="k">Crítico:</span> ${esc(i.crit)}`:i.tipo==="protecao"?`<span class="k">Defesa:</span> +${+i.def||0}`:`<span class="k">Categoria:</span> ${ROM[i.cat]} <span class="k">Espaços:</span> ${+i.esp||0}`;
+ const eq=i.tipo==="arma"||i.tipo==="protecao";
+ if(i.tipo==="arma"){
+  return `<div class="card"><div class="h"><button class="ch" data-a="op" data-id="${i.id}" aria-label="Abrir">${o?"⌃":"⌄"}</button><div class="tx" data-a="op" data-id="${i.id}"><b>${esc(i.nome)||"Sem nome"}</b><span class="sm">${sm}</span></div><input type="checkbox" data-l="items" data-i="${idx}" data-c="eq" data-r="1" ${i.eq?"checked":""} aria-label="Equipado" title="Equipado"></div>
+  ${o?`<div class="bd weapon-summary"><div class="fg">
+   <div><span class="lb">Categoria</span><b>${ROM[i.cat]||"—"}</b></div>
+   <div><span class="lb">Espaços</span><b>${+i.esp||0}</b></div>
+   <div><span class="lb">Perícia</span><b>${esc(i.per||"—")}</b></div>
+   <div><span class="lb">Alcance</span><b>${esc(i.alc||"—")}</b></div>
+   <div><span class="lb">Tipo de dano</span><b>${esc(i.td||"—")}</b></div>
+   ${i.tr?`<div><span class="lb">Propriedades</span><b>${esc(i.tr)}</b></div>`:""}
+   ${i.dano2?`<div><span class="lb">Dano (2 mãos)</span><b>${esc(i.dano2)}</b></div>`:""}
+  </div>${i.desc?`<p class="weapon-read-desc">${esc(i.desc)}</p>`:""}<p class="weapon-card-actions"><button class="pbtn" data-a="weaponedit" data-i="${idx}">Editar</button> <button data-a="tosave" data-l="items" data-i="${idx}">Salvar no catálogo</button> <button class="rm" data-a="rm" data-l="items" data-i="${idx}">Remover</button></p></div>`:""}</div>`;
+ }
+ return `<div class="card"><div class="h"><button class="ch" data-a="op" data-id="${i.id}" aria-label="Abrir">${o?"⌃":"⌄"}</button><div class="tx" data-a="op" data-id="${i.id}"><b>${esc(i.nome)||"Sem nome"}</b><span class="sm">${sm}</span></div>${eq?`<input type="checkbox" data-l="items" data-i="${idx}" data-c="eq" data-r="1" ${i.eq?"checked":""} aria-label="Equipado" title="Equipado">`:""}</div>
+ ${o?`<div class="bd"><div class="fg">${fld("items",idx,"nome","Nome",i.nome)}${fld("items",idx,"cat","Categoria",i.cat,"sel",1,CATS)}${fld("items",idx,"esp","Espaços",i.esp,"num",1)}${i.tipo==="protecao"?fld("items",idx,"def","Defesa",i.def,"num",1):""}${i.tipo==="municao"?fld("items",idx,"tr","Propriedades",i.tr):""}</div>${fld("items",idx,"desc","Descrição",i.desc,"ta")}<p><button class="pbtn" data-a="itemedit" data-i="${idx}">Editar</button> <button data-a="tosave" data-l="items" data-i="${idx}">Salvar no catálogo</button> <button class="rm" data-a="rm" data-l="items" data-i="${idx}">Remover</button></p></div>`:""}</div>`;
+}
+function listTab(c,l,cols,btn){return(c[l].map((r,i)=>`<div class="card"><div class="bd" style="border:0"><div class="fg">${cols.map(([f,t,ty,o])=>fld(l,i,f,t,r[f],ty,0,o)).join("")}</div><p>${(btn?(Array.isArray(btn[0])?btn:[btn]):[]).map(b=>`<button style="border-color:var(--acc)" data-a="${b[0]}" data-i="${i}">${b[1]}</button> `).join("")}<button data-a="tosave" data-l="${l}" data-i="${i}">Salvar no catálogo</button> <button class="rm" data-a="rm" data-l="${l}" data-i="${i}">Remover</button></p></div></div>`).join("")||`<p class="dim">Nada aqui ainda.</p>`)+`<p><button data-a="add" data-l="${l}" style="border-color:var(--acc)">Adicionar</button></p>`}
+function renderRitTab(c){
+ const rows=(c.rit||[]).map((r,i)=>({r,i})).filter(({r})=>r);
+ return `<section class="hab-panel rit-panel">
+  <div class="hab-toolbar"><input id="ritFilter" type="search" placeholder="Filtrar rituais" aria-label="Filtrar rituais"><button class="pbtn" data-a="cat" data-k="rit">Adicionar</button></div>
+  <div class="hab-newrow"><button class="hab-newbtn" data-a="ritnew">Novo Ritual</button></div>
+  <div class="hab-list">${rows.map(({r,i})=>`<article class="hab-card rit-card" data-rit-card data-rit-name="${esc(r.nome||"").toLocaleLowerCase("pt-BR")}">
+   <div class="hab-head"><button class="hab-chevron" data-a="rittoggle" data-i="${i}" aria-label="Expandir ritual">⌄</button><button class="hab-title" data-a="rittoggle" data-i="${i}">${esc(r.nome||"Ritual sem nome")} <span class="rit-meta">${esc(r.elem||"Varia")} · ${esc(String(r.circ||1))}º círculo · ${esc(String(r.custo??0))} PE</span></button></div>
+   <div class="hab-body" data-rit-body="${i}" hidden>
+    <div class="rit-detail-grid">${[["Execução",r.exec],["Alcance",r.alc],["Alvo / Área",r.alvo],["Duração",r.dur],["Resistência",r.res]].filter(x=>x[1]).map(([k,v])=>`<div><b>${k}:</b> ${esc(String(v))}</div>`).join("")}</div>
+    <div class="hab-description">${esc(r.desc||"Sem descrição cadastrada.")}</div>
+    <div class="rit-actions"><button class="pbtn" data-a="cast" data-i="${i}">Conjurar</button>${(+r.disc||0)>0?`<button class="pbtn" data-a="castd" data-i="${i}">Discente (+${esc(String(r.disc))} PE)</button>`:""}${(+r.verd||0)>0?`<button class="pbtn" data-a="castv" data-i="${i}">Verdadeiro (+${esc(String(r.verd))} PE)</button>`:""}</div>
+    <div class="hab-actions"><button class="rm" data-a="rm" data-l="rit" data-i="${i}">Remover</button><button class="hab-edit" data-a="ritedit" data-i="${i}">Editar</button></div>
+   </div>
+  </article>`).join("")||`<p class="dim hab-empty">Nenhum ritual adicionado. Use “Adicionar” para abrir o catálogo ou “Novo Ritual” para cadastrar um.</p>`}</div>
+ </section>`;
+}
+function renderHabTab(c){
+ const rows=(c.hab||[]).map((h,i)=>({h,i})).filter(({h})=>h);
+ return `<section class="hab-panel">
+  <div class="hab-toolbar"><input id="habFilter" type="search" placeholder="Filtrar habilidades" aria-label="Filtrar habilidades"><button class="pbtn" data-a="cat" data-k="hab">Adicionar</button></div>
+  <div class="hab-newrow"><button class="hab-newbtn" data-a="habnew">Nova Habilidade</button></div>
+  <div class="hab-list">${rows.map(({h,i})=>`<article class="hab-card" data-hab-card data-hab-name="${esc(h.nome||"").toLowerCase()}">
+   <div class="hab-head"><button class="hab-chevron" data-a="habtoggle" data-i="${i}" aria-label="Expandir habilidade">⌄</button><button class="hab-title" data-a="habtoggle" data-i="${i}">${esc(h.nome||"Habilidade sem nome")}</button></div>
+   <div class="hab-body" data-hab-body="${i}" hidden>
+    <div class="hab-description">${esc(h.desc||"Sem descrição cadastrada.")}</div>
+    <div class="hab-actions"><button class="rm" data-a="rm" data-l="hab" data-i="${i}">Remover</button><button class="hab-edit" data-a="habedit" data-i="${i}">Editar</button></div>
+   </div>
+  </article>`).join("")||`<p class="dim hab-empty">Nenhuma habilidade adicionada. Use “Adicionar” para abrir o catálogo ou “Nova Habilidade” para criar uma.</p>`}</div>
+ </section>`;
+}
+const WEAPON_IMPROVEMENTS=[
+["Alongada","Modificação","Fornece +2 nos testes de ataque."],
+["Calibre Grosso","Modificação","Aumenta o dano em mais um dado do mesmo tipo. Exige munição compatível."],
+["Certeira","Modificação","Fornece +2 nos testes de ataque."],
+["Compensador","Modificação","Para armas automáticas; anula a penalidade de ataque por rajadas."],
+["Cruel","Modificação","Fornece +2 nas rolagens de dano."],
+["Discreta","Modificação","Concede +5 em testes para ocultar a arma e reduz seus espaços em 1."],
+["Dum Dum","Modificação","Aplicável a munições curtas e longas; aumenta o multiplicador de crítico em 1."],
+["Explosiva","Modificação","Aplicável a munições curtas e longas; acrescenta +2d6 ao dano."],
+["Ferrolho Automático","Modificação","Modifica a arma para funcionar como automática."],
+["Mira Laser","Modificação","Aumenta a margem de ameaça em 2."],
+["Mira Telescópica","Modificação","Aumenta o alcance em uma categoria e amplia o uso de Ataque Furtivo."],
+["Perigosa","Modificação","Aumenta a margem de ameaça em 2."],
+["Silenciador","Modificação","Reduz a penalidade de Furtividade para se esconder após disparar."],
+["Tática","Modificação","Permite sacar a arma como ação livre."],
+["Visão de Calor","Modificação","Permite ignorar camuflagem ao disparar."],
+];
+const WEAPON_CURSES=[
+["Antielemento","Conhecimento","Contra criaturas de um elemento escolhido, pode gastar 2 PE para causar +4d8 de dano se acertar."],
+["Ritualística","Conhecimento","Armazena um ritual compatível na arma e permite descarregá-lo ao acertar um ataque."],
+["Senciente","Conhecimento","A arma flutua ao seu lado e pode atacar uma vez por rodada; exige manutenção em PE."],
+["Empuxo","Energia","Armas corpo a corpo podem ser arremessadas com alcance ampliado e dano adicional, retornando ao usuário."],
+["Energética","Energia","Por 2 PE, converte o dano do ataque em Energia, concede +5 no teste de ataque e ignora resistência a dano."],
+["Vibrante","Energia","Concede Ataque Extra; se já o possui, reduz em 1 PE o custo para usá-lo."],
+["Consumidora","Morte","Por 2 PE, um ataque que acerte pode deixar o alvo imóvel por uma rodada."],
+["Erosiva","Morte","Acrescenta dano de Morte e pode causar dano adicional contínuo por duas rodadas."],
+["Repulsora","Morte","Concede +2 de Defesa; ao bloquear, pode gastar 2 PE para receber +5 adicionais na Defesa."],
+["Lancinante","Sangue","Acrescenta 1d8 de dano de Sangue, multiplicado em acertos críticos."],
+["Predadora","Sangue","Ignora camuflagem e cobertura leves; armas à distância ampliam alcance e a margem de ameaça é duplicada."],
+["Sanguinária","Sangue","Ataques causam sangramento cumulativo; acertos críticos também concedem PV temporários ao usuário."],
+];
+
+const PROTECTION_CURSES=[
+["Abascanta","Conhecimento","Concede +5 em testes de resistência contra rituais; uma vez por cena, permite tentar refletir um ritual de volta ao conjurador pagando PE."],
+["Profética","Conhecimento","Concede resistência 10 a Conhecimento; ao fazer um teste de resistência, permite gastar 2 PE para repetir a rolagem."],
+["Sombria","Conhecimento","Concede +5 em Furtividade e ignora penalidade de carga nessa perícia; pode assumir aparência de roupa comum temporariamente."],
+["Cinética","Energia","Concede +2 na Defesa e resistência a dano 2 para proteção leve/escudo ou 5 para proteção pesada."],
+["Lépida","Energia","Concede +10 em Atletismo e +3 m de deslocamento; por 2 PE, melhora a mobilidade e ignora terreno difícil até o fim do turno."],
+["Voltaica","Energia","Concede resistência 10 a Energia; pode emitir arcos que causam dano de Energia a seres adjacentes no fim dos turnos."],
+["Letárgica","Morte","Concede +2 na Defesa e chance de ignorar o dano extra de críticos e ataques furtivos."],
+["Repulsiva","Morte","Concede resistência 10 a Morte; pode cobrir o corpo com lodo e causar dano de Morte a quem atacar corpo a corpo."],
+["Regenerativa","Sangue","Concede resistência 10 a Sangue; pode gastar ação de movimento e 1 PE para recuperar 1d12 PV."],
+["Sádica","Sangue","Recebe bônus em ataques e dano no início do turno conforme o dano sofrido desde o fim do turno anterior."],
+];
+const ACCESSORY_CURSES=[
+["Carisma","Conhecimento","Concede +1 em Presença; esse aumento não fornece PE adicionais."],
+["Conjuração","Conhecimento","Contém um ritual de 1º círculo que o usuário pode conjurar enquanto empunha ou veste o acessório; se já o conhecer, o custo diminui em 1 PE."],
+["Escudo Mental","Conhecimento","Concede resistência mental 10."],
+["Reflexão","Conhecimento","Uma vez por rodada, permite gastar PE igual ao custo de um ritual que o tenha como alvo para tentar refleti-lo ao conjurador."],
+["Sagacidade","Conhecimento","Concede +1 em Intelecto, sem fornecer perícias ou graus de treinamento."],
+["Defesa","Energia","Uma barreira invisível concede +5 na Defesa."],
+["Destreza","Energia","Aprimora coordenação e velocidade, concedendo +1 em Agilidade."],
+["Potência","Energia","Aumenta em +1 a DT contra suas habilidades, poderes e rituais."],
+["Esforço Adicional","Morte","Concede +5 PE após um dia de uso."],
+["Disposição","Sangue","Concede +1 em Vigor."],
+["Pujança","Sangue","Concede +1 em Força."],
+["Vitalidade","Sangue","Concede +15 PV após um dia de uso."],
+["Proteção Elemental","Varia","Concede resistência 10 contra um elemento escolhido e conta como item daquele elemento."],
+];
+let curseCatalogKind="armas";
+
+function selectedEffectsHtml(item){
+ const mods=(item.melhorias||"").split("|").filter(Boolean);
+ const curses=(item.maldicoes||"").split("|").filter(Boolean);
+ const allMods=WEAPON_IMPROVEMENTS;
+ const curseList=item.tipo==="protecao"?PROTECTION_CURSES:item.tipo==="acessorio"?ACCESSORY_CURSES:WEAPON_CURSES;
+ const cards=(names,list,kind)=>names.length?names.map(name=>{
+  const key=effectKey(kind==="Modificação"?"mods":"curses",item.tipo==="protecao"?"protecao":item.tipo==="acessorio"?"acessorio":"armas",name);
+  const custom=(S.effectDescriptions||{})[key]||"";
+  return `<div class="we-effect"><b>${esc(name)}</b><small>${esc(kind)}</small><p>${esc(custom||"Você ainda não adicionou uma descrição.")}</p></div>`;
+ }).join(""):`<p class="we-no-effect">Nenhuma</p>`;
+ return `<div class="we-effects-group"><b>Modificações</b>${cards(mods,allMods,"Modificação")}</div><div class="we-effects-group"><b>Maldições</b>${cards(curses,curseList,"Maldição")}</div>`;
+}
+function itemEditor(idx){
+ const c=C(),it=c.items[idx];if(!it||it.tipo==="arma")return;
+ weaponEditIndex=idx;weaponDraft={...it};
+ curseCatalogKind=it.tipo==="protecao"?"protecao":"acessorio";
+ const isProt=it.tipo==="protecao";
+ const root=document.getElementById("weaponEditor");
+ root.innerHTML=`<div class="weapon-overlay" data-we="bg"><section class="weapon-modal" role="dialog" aria-modal="true" aria-label="Editar ${isProt?"proteção":"acessório"}">
+ <header class="weapon-modal-head"><b>Editar ${isProt?"proteção":"acessório"}</b><button data-we="close" aria-label="Fechar">×</button></header>
+ <div class="weapon-modal-scroll">
+ <label class="weapon-field weapon-name">Nome*<input data-wefield="nome" value="${esc(it.nome||"")}"></label>
+ <div class="weapon-grid">
+ <label class="weapon-field">Categoria<select data-wefield="cat">${[0,1,2,3,4].map(n=>`<option value="${n}" ${+it.cat===n?"selected":""}>${["0","I","II","III","IV"][n]}</option>`).join("")}</select></label>
+ <label class="weapon-field">Espaços*<input data-wefield="esp" type="number" min="0" value="${+it.esp||0}"></label>
+ ${isProt?`<label class="weapon-field">Defesa<input data-wefield="def" type="number" value="${+it.def||0}"></label>`:""}
+ </div>
+ <div class="weapon-section-head"><b>Melhorias / Maldições</b><button class="pbtn" data-we="addimprovement">Adicionar modificação</button></div>
+ <div class="weapon-improvements"><div class="weapon-selected-list">${selectedEffectsHtml(it)}</div></div>
+ <label class="weapon-field weapon-description">Descrição<textarea data-wefield="desc">${esc(it.desc||"")}</textarea></label>
+ <div class="weapon-section-head"><b>Imagem</b></div>
+ <label class="weapon-image-pick"><input type="file" accept="image/*" data-we="image" hidden>${it.foto?`<img src="${it.foto}" alt="Imagem do item">`:'<span>▧</span>'}</label>
+ </div>
+ <footer class="weapon-modal-foot"><button data-we="cancel">Cancelar</button><button class="pbtn" data-we="save">Salvar</button></footer>
+ </section></div>`;
+}
+function effectKey(mode,kind,name){return `${mode==="mods"?"mod":"curse"}:${mode==="mods"?"armas":kind}:${name}`}
+function renderWeaponUpgradeModal(){
+ const root=document.getElementById("weaponUpgradeModal");
+ if(!upgradeMode){root.innerHTML="";return}
+ const list=upgradeMode==="mods"?WEAPON_IMPROVEMENTS:(curseCatalogKind==="armas"?WEAPON_CURSES:curseCatalogKind==="protecao"?PROTECTION_CURSES:ACCESSORY_CURSES);
+ const selected=(upgradeMode==="mods"?(weaponDraft.melhorias||""):(weaponDraft.maldicoes||"")).split("|").filter(Boolean);
+ root.innerHTML=`<div class="wu-overlay" data-wu="bg"><section class="wu-modal" role="dialog" aria-modal="true" aria-label="Melhorias para itens">
+ <header class="wu-head"><b>Melhorias para itens</b><button data-wu="close" aria-label="Fechar">×</button></header>
+ <div class="wu-tabs"><button class="${upgradeMode==="mods"?"on":""}" data-wu="tab" data-v="mods">Modificações</button><button class="${upgradeMode==="curses"?"on":""}" data-wu="tab" data-v="curses">Maldições</button></div>
+ ${upgradeMode==="curses"?`<div class="wu-tabs wu-kind-tabs"><button class="${curseCatalogKind==="armas"?"on":""}" data-wu="kind" data-v="armas">Armas</button><button class="${curseCatalogKind==="protecao"?"on":""}" data-wu="kind" data-v="protecao">Proteções</button><button class="${curseCatalogKind==="acessorio"?"on":""}" data-wu="kind" data-v="acessorio">Acessórios</button></div>`:""}
+ <div class="wu-save-all-row"><button class="wu-save-all" data-wu="saveall">Salvar todas as descrições</button><span>Salva os textos preenchidos nesta lista.</span></div>
+ <div class="wu-list">${list.map(([name,group,desc])=>{const key=effectKey(upgradeMode,curseCatalogKind,name),custom=(S.effectDescriptions||{})[key]||"";return `<article class="wu-card"><div class="wu-accent"></div><div class="wu-card-content"><div class="wu-name">${esc(name)}${upgradeMode==="curses"?` <span>${esc(group)}</span>`:""}</div><div class="wu-card-actions"><button class="pbtn ${selected.includes(name)?"wu-remove":""}" data-wu="${selected.includes(name)?"remove":"choose"}" data-name="${esc(name)}">${selected.includes(name)?"Remover modificação":"Adicionar modificação"}</button></div><label class="wu-desc-label">Sua descrição<textarea class="wu-desc-input" data-wu-desc="${esc(key)}" placeholder="Escreva aqui a descrição desta ${upgradeMode==="mods"?"modificação":"maldição"}...">${esc(custom)}</textarea></label></div></article>`}).join("")}</div>
+ </section></div>`;
+}
+
+let upgradeMode=null;
+let weaponDraft=null,weaponEditIndex=-1;
+function weaponEditor(idx){
+ const c=C(),w=c.items[idx];if(!w||w.tipo!=="arma")return;
+ weaponDraft=weaponDraft&&weaponEditIndex===idx?weaponDraft:{...w};weaponEditIndex=idx;
+ const cr=parseCrit(weaponDraft.crit||w.crit);
+ const root=document.getElementById("weaponEditor");
+ root.innerHTML=`<div class="weapon-overlay" data-we="bg"><section class="weapon-modal" role="dialog" aria-modal="true" aria-label="Editar arma">
+ <header class="weapon-modal-head"><b>Editar</b><button data-we="close" aria-label="Fechar">×</button></header>
+ <div class="weapon-modal-scroll">
+ <label class="weapon-field weapon-name">Nome*<input data-wefield="nome" value="${esc(w.nome||"")}"></label>
+ <div class="weapon-grid">
+ <label class="weapon-field">Proficiência<select data-wefield="prof"><option ${w.prof==="Armas Simples"?"selected":""}>Armas Simples</option><option ${w.prof==="Armas Táticas"?"selected":""}>Armas Táticas</option><option ${w.prof==="Armas Pesadas"?"selected":""}>Armas Pesadas</option></select></label>
+ <label class="weapon-field">Tipo<select data-wefield="tipoArma"><option ${w.tipoArma==="Arma de Fogo"?"selected":""}>Arma de Fogo</option><option ${w.tipoArma==="Corpo a Corpo"?"selected":""}>Corpo a Corpo</option><option ${w.tipoArma==="Arremesso"?"selected":""}>Arremesso</option></select></label>
+ <label class="weapon-field">Empunhadura<select data-wefield="emp"><option ${w.emp==="Uma Mão"?"selected":""}>Uma Mão</option><option ${w.emp==="Duas Mãos"?"selected":""}>Duas Mãos</option></select></label>
+ <label class="weapon-field">Dano*<input data-wefield="dano" value="${esc(w.dano||"")}"></label>
+ <label class="weapon-field">Dano secundário<input data-wefield="dano2" value="${esc(w.dano2||"")}"></label>
+ <label class="weapon-field">Crítico*<input data-wefield="critM" type="number" min="1" max="20" value="${cr.m}"></label>
+ <label class="weapon-field">Multiplicador*<input data-wefield="critX" type="number" min="2" max="10" value="${cr.x}"></label>
+ <label class="weapon-field">Tipo de Dano<input data-wefield="td" value="${esc(w.td||"")}"></label>
+ <label class="weapon-field">Alcance<input data-wefield="alc" value="${esc(w.alc||"")}"></label>
+ <label class="weapon-field">Categoria<input data-wefield="cat" type="number" min="0" max="4" value="${+w.cat||0}"></label>
+ <label class="weapon-field">Espaços*<input data-wefield="esp" type="number" min="0" value="${+w.esp||0}"></label>
+ </div>
+ <div class="weapon-section-head"><b>Dano extra:</b><button class="pbtn" data-we="addextra">Adicionar</button></div>
+ <div class="weapon-extra-damage">${(weaponDraft.danosExtras||[]).map((d,j)=>`<div class="weapon-extra-card"><label class="weapon-field">Dano*<input data-we-extra="dano" data-index="${j}" value="${esc(d.dano||'')}"></label><label class="weapon-field">Tipo*<input data-we-extra="tipo" data-index="${j}" value="${esc(d.tipo||'')}"></label><button class="rm" data-we="removeextra" data-index="${j}">Remover</button></div>`).join('')}</div>
+ <div class="weapon-section-head"><b>Melhorias / Maldições</b><button class="pbtn" data-we="addimprovement">Adicionar modificação</button></div>
+ <div class="weapon-improvements"><div class="weapon-selected-list">${selectedEffectsHtml(w)}</div></div>
+ <label class="weapon-field weapon-description">Descrição<textarea data-wefield="desc">${esc(w.desc||"")}</textarea></label>
+ <div class="weapon-section-head"><b>Imagem</b></div>
+ <label class="weapon-image-pick"><input type="file" accept="image/*" data-we="image" hidden>${w.foto?`<img src="${w.foto}" alt="Imagem da arma">`:'<span>▧</span>'}</label>
+ </div>
+ <footer class="weapon-modal-foot"><button data-we="cancel">Cancelar</button><button class="pbtn" data-we="save">Editar</button></footer>
+ </section></div>`;
+}
+function render(){if(view!=="ficha"){if(HUB.includes(view))renderHub(view);return}const c=C(),R=calc(c),cc=cur(c,R.m),pt=R.pt,tx=(k,t)=>`<label><span class="lb">${t}</span><input data-f="${k}" value="${esc(c[k])}"></label>`;
+ $("#who").textContent=c.nome||"Sem nome";$("#sel").innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id===S.cur?"selected":""}>${esc(x.nome||"Sem nome")}</option>`).join("");
+ const pts=ATT.map(([k,,ang])=>[135+98*Math.cos(ang*Math.PI/180),130+98*Math.sin(ang*Math.PI/180)]);
+ const left=`<div><div class="hd"><div class="pic" id="pbox" style="${c.foto?`background-image:url(${c.foto})`:""}" role="button" tabindex="0" aria-label="Foto">${c.foto?"":"foto"}</div>${tx("nome","Personagem")}${tx("jogador","Jogador")}${tx("origem","Origem")}<label><span class="lb">Classe</span><select data-s="classe">${opt(Object.entries(CL).map(([k,v])=>[k,v.n]),c.classe)}</select></label></div>
+ <div class="pent"><svg viewBox="0 0 270 260" aria-hidden="true"><polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#e9e9ee" stroke-width="2"/></svg><div class="ctr">ATRIBUTOS</div>${ATT.map(([k,n],j)=>`<div class="at" style="left:${pts[j][0]}px;top:${pts[j][1]}px"><input type="number" min="0" max="9" data-at="${k}" value="${c.attr[k]}" aria-label="${n}"><small>${n}</small><button data-a="ra" data-k="${k}" title="Rolar">${k}</button></div>`).join("")}</div>
+ <div class="mini"><label><span class="lb">NEX (%)</span><input type="number" min="5" max="99" step="5" data-s="nex" value="${c.nex}"></label><label><span class="lb">PE / turno</span><input readonly value="${R.L}"></label><label><span class="lb">Desloc. (m) / ${Math.round(c.desl/1.5)} q</span><input type="number" data-s="desl" value="${c.desl}"></label></div>
+ ${vit("pv","Vida",cc,R.m)}${vit("san","Sanidade",cc,R.m)}${vit("pe","Esforço",cc,R.m)}
+ <div class="def"><div class="shield"><svg viewBox="0 0 50 56"><path d="M25 2 L47 9 V28 C47 42 37 51 25 54 C13 51 3 42 3 28 V9 Z" fill="none" stroke="#e9e9ee" stroke-width="2"/></svg><span>${R.def}</span></div><div class="f"><b>DEFESA</b><br><span class="dim" style="font-size:11px">= 10 + AGI + ${R.equip} + <input class="s" type="number" data-x="def" value="${c.ex.def}" aria-label="Outros defesa"> outros</span></div><div class="x"><span class="lb">Bloqueio</span><input type="number" data-x="bloq" value="${c.ex.bloq}"></div><div class="x"><span class="lb">Esquiva</span><b>${R.esq}</b></div></div>
+ <div class="ln"><span class="lb">Proteção</span><input readonly value="${esc(R.eqn)}"></div>
+ <div class="ln"><span class="lb">Resistências</span><input data-f="res" value="${esc(c.res)}"></div>
+ <div class="ln"><span class="lb">Proficiências</span><input data-f="prof" value="${esc(c.prof)}"></div>
+ <div class="ln"><span class="lb">Prestígio (PP)</span><input type="number" data-s="pp" value="${c.pp}" style="width:70px"><span class="dim">${pt[1]}</span></div></div>`;
+ const mid=`<div><table class="pt"><tr><th></th><th style="text-align:left">Perícia</th><th>Dados</th><th>Bônus</th><th>Treino</th><th>Outros</th></tr>${PER.map(([n,at,fl])=>{const p=P(c,n),b=R.bon(n);return`<tr><td><button class="d" data-a="rp" data-k="${n}" aria-label="Rolar ${n}">⬢</button></td><td class="n t${+p.t||0}"><b>${n}${fl.replace("+","")}${fl.includes("+")?"+":""}</b></td><td class="dim">( ${at} )</td><td class="t${+p.t||0}">( ${b} )</td><td><input type="number" step="5" min="0" max="${R.maxT}" data-p="${n}" data-w="t" value="${p.t||0}" aria-label="Treino ${n}"></td><td><input type="number" data-p="${n}" data-w="o" value="${p.o||0}" aria-label="Outros ${n}"></td></tr>`}).join("")}</table><p class="dim" style="font-size:10px"><i>+ Penalidade de carga. * Somente treinada.</i></p></div>`;
+ const lim=(k,v)=>`<input type="number" data-lim="${k}" value="${c.lim[k]??v}" aria-label="Limite ${k}">`;
+ let r=`<div class="camp"><span class="lb">Campanha:</span><input data-f="camp" value="${esc(c.camp)}"></div><div class="tabs">${TABS.map(([k,t])=>`<button class="${tab===k?"on":""}" data-a="tab" data-k="${k}">${t}</button>`).join("")}</div>`;
+ if(KIND[tab])r+=catUI(tab);
+ if(tab==="inv")r+=`<div class="lim"><span class="lb">Limite de itens</span>${pt[3].map((v,j)=>lim("l"+j,v)).join("")}</div><div class="lim"><span class="lb">No inventário</span>${R.cnt.map((n,j)=>`<input readonly class="${n>(c.lim["l"+j]??pt[3][j])?"warn":""}" value="${n}">`).join("")}</div><div class="lim"><span class="lb">Limite de crédito</span><input class="w" data-f="cred" value="${esc(c.cred||pt[2])}"> <span class="lb">Carga máx.</span><input readonly class="${R.carga>R.cmax?"warn":""}" value="${R.carga}"><input readonly value="${R.cmax}"></div>
+ <div class="novo"><span class="lb">Novo</span>${TIPOS.map(([k,t])=>`<button data-a="add" data-l="items" data-t="${k}">${t}</button>`).join("")}</div>${c.items.map((i,j)=>item(c,i,j)).join("")||'<p class="dim">Nenhum item. Use os botões acima.</p>'}`;
+ if(tab==="combate"){r+=critSel();const w=c.items.map((i,j)=>[i,j]).filter(([i])=>i.tipo==="arma"&&i.eq);r+=w.map(([i,j])=>`<div class="card"><div class="h"><div class="tx"><b>${esc(i.nome)||"Arma"}</b><span class="sm"><span class="k">Dano:</span> ${esc(i.dano)} <span class="k">Crítico:</span> ${esc(i.crit)} <span class="k">Alcance:</span> ${esc(i.alc)}</span></div><button class="dice" data-a="atk" data-i="${j}" title="Rolar ataque e dano (${i.per})" aria-label="Rolar ataque e dano de ${esc(i.nome)||"arma"}">${DICE}</button></div></div>`).join("")||'<p class="dim">Marque uma arma como equipada no Inventário para ela aparecer aqui.</p>'}
+ if(tab==="hab")r+=renderHabTab(c);
+ if(tab==="rit")r+=renderRitTab(c);
+ if(tab==="desc"){const bio=c.bio||(c.bio={aparencia:"",personalidade:"",historico:"",objetivo:""});r+=`<div class="wz-desc ficha-desc"><label>Anotações<textarea data-f="desc" placeholder="Anotações pessoais do agente...">${esc(c.desc||"")}</textarea></label><label>Aparência<textarea data-bio="aparencia" placeholder="Aparência do personagem...">${esc(bio.aparencia||"")}</textarea></label><label>Personalidade<textarea data-bio="personalidade" placeholder="Traços marcantes, opiniões, ideais...">${esc(bio.personalidade||"")}</textarea></label><label>Histórico<textarea data-bio="historico" placeholder="Infância, relação com a família, contato com o Paranormal...">${esc(bio.historico||"")}</textarea></label><label>Objetivo<textarea data-bio="objetivo" placeholder="Por que faz parte da Ordem?">${esc(bio.objetivo||"")}</textarea></label></div>`;}
+ $("#app").innerHTML=left+mid+`<div>${r}</div>`;
+ const pb=$("#pbox");pb.onclick=()=>$("#pic").click();pb.onkeydown=e=>{if(e.key==="Enter")$("#pic").click()}}
+document.addEventListener("input",e=>{const t=e.target,c=C();if(t.dataset.nota){(S.nota||(S.nota={}))[t.dataset.nota]=t.value;save();return}
+ if(t.id==="catq"){const q=t.value.toLowerCase();document.querySelectorAll("#catl [data-q]").forEach(r=>r.style.display=r.dataset.q.includes(q)?"":"none");return}
+ if(t.id==="habFilter"){const q=t.value.toLocaleLowerCase("pt-BR");document.querySelectorAll("[data-hab-card]").forEach(card=>card.hidden=!card.dataset.habName.includes(q));return}
+ if(t.id==="ritFilter"){const q=t.value.toLocaleLowerCase("pt-BR");document.querySelectorAll("[data-rit-card]").forEach(card=>card.hidden=!card.dataset.ritName.includes(q));return}
+ if(t.id==="expr"||t.id==="file"||t.id==="pic"||t.id==="bulk"||t.id==="dsc")return;
+ if(t.dataset.f){c[t.dataset.f]=t.value;if(t.dataset.f==="nome"){$("#sel").options[$("#sel").selectedIndex].text=t.value||"Sem nome";$("#who").textContent=t.value||"Sem nome"}}
+ else if(t.dataset.bio){c.bio||(c.bio={});c.bio[t.dataset.bio]=t.value}
+ else if(t.dataset.l){const v=t.type==="checkbox"?t.checked:t.type==="number"?(parseFloat(t.value)||0):t.value;c[t.dataset.l][+t.dataset.i][t.dataset.c]=v}save()});
+document.addEventListener("change",e=>{const t=e.target,c=C(),R=c?calc(c):null;
+ if(t.id==="sel"){S.cur=t.value;save();return render()}
+ if(t.dataset.crit){const it=c.items[+t.dataset.i];if(it){const cr=parseCrit(it.crit);cr[t.dataset.crit]=+t.value;it.crit=critStr(cr);save();render()}return}
+ if(t.dataset.cfg){(S.cfg||(S.cfg={}))[t.dataset.cfg]=t.value;save();return}
+ const n=(v,lo,hi)=>Math.max(lo,Math.min(hi,parseInt(v)||0));
+ if(t.dataset.s){const s=t.dataset.s;c[s]=s==="classe"?t.value:s==="nex"?n(t.value,5,99):n(t.value,0,99999);if(s==="nex"){const mx=calc(c).maxT;for(const k in c.per)c.per[k].t=Math.min(c.per[k].t,mx)}}
+ else if(t.dataset.at)c.attr[t.dataset.at]=n(t.value,0,9);
+ else if(t.dataset.x)c.ex[t.dataset.x]=n(t.value,-99,999);
+ else if(t.dataset.p){const p=P(c,t.dataset.p);p[t.dataset.w]=t.dataset.w==="t"?n(t.value,0,R.maxT):n(t.value,-99,99)}
+ else if(t.dataset.v){c.cur[t.dataset.v]=n(t.value,0,R.m[t.dataset.v])}
+ else if(t.dataset.lim)c.lim[t.dataset.lim]=n(t.value,0,99);
+ else if(!(t.dataset.r))return;
+ save();render()});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.weExtra&&weaponDraft){weaponDraft.danosExtras||(weaponDraft.danosExtras=[]);const j=+t.dataset.index;weaponDraft.danosExtras[j]||(weaponDraft.danosExtras[j]={dano:"",tipo:""});weaponDraft.danosExtras[j][t.dataset.weExtra]=t.value;return}if(t.dataset.wefield&&weaponDraft){const k=t.dataset.wefield;if(k==="critM"||k==="critX"){const cm=document.querySelector('[data-wefield="critM"]'),cx=document.querySelector('[data-wefield="critX"]');weaponDraft.crit=critStr({m:Math.max(1,Math.min(20,+cm.value||20)),x:Math.max(2,Math.min(10,+cx.value||2))})}else weaponDraft[k]=["cat","esp"].includes(k)?(+t.value||0):t.value}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.we==="image"&&weaponDraft){const f=t.files&&t.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{weaponDraft.foto=reader.result;if(weaponDraft.tipo==="arma")weaponEditor(weaponEditIndex);else itemEditor(weaponEditIndex)};reader.readAsDataURL(f)}});
+document.addEventListener("click",e=>{
+ const we=e.target.closest("[data-we]");
+ if(we){const a=we.dataset.we;
+  if(a==="bg"&&e.target!==we)return;
+  if(a==="close"||a==="cancel"||a==="bg"){document.getElementById("weaponEditor").innerHTML="";document.getElementById("weaponUpgradeModal").innerHTML="";upgradeMode=null;weaponDraft=null;weaponEditIndex=-1;return}
+  if(a==="addextra"){weaponDraft.danosExtras||(weaponDraft.danosExtras=[]);weaponDraft.danosExtras.push({dano:"",tipo:"Balístico"});weaponEditor(weaponEditIndex);return}
+  if(a==="removeextra"){weaponDraft.danosExtras||(weaponDraft.danosExtras=[]);weaponDraft.danosExtras.splice(+we.dataset.index,1);weaponEditor(weaponEditIndex);return}
+  if(a==="addimprovement"){upgradeMode="mods";renderWeaponUpgradeModal();return}
+  if(a==="save"&&weaponDraft){const c=C();if(weaponDraft.tipo==="arma"){const cm=document.querySelector('[data-wefield="critM"]'),cx=document.querySelector('[data-wefield="critX"]');weaponDraft.crit=critStr({m:Math.max(1,Math.min(20,+cm.value||20)),x:Math.max(2,Math.min(10,+cx.value||2))});if(!weaponDraft.nome.trim()||!weaponDraft.dano.trim()){alert("Preencha Nome e Dano.");return}}else if(!weaponDraft.nome.trim()){alert("Preencha o nome do item.");return}c.items[weaponEditIndex]={...c.items[weaponEditIndex],...weaponDraft};save();document.getElementById("weaponEditor").innerHTML="";document.getElementById("weaponUpgradeModal").innerHTML="";upgradeMode=null;weaponDraft=null;weaponEditIndex=-1;render();return}
+ }
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-wu]");if(!b)return;
+ const a=b.dataset.wu;
+ if(a==="bg"&&e.target!==b)return;
+ if(a==="close"||a==="bg"){upgradeMode=null;renderWeaponUpgradeModal();return}
+ if(a==="tab"){upgradeMode=b.dataset.v;renderWeaponUpgradeModal();return}
+ if(a==="kind"){curseCatalogKind=b.dataset.v;renderWeaponUpgradeModal();return}
+ if(a==="saveall"){S.effectDescriptions||(S.effectDescriptions={});document.querySelectorAll("#weaponUpgradeModal [data-wu-desc]").forEach(area=>{S.effectDescriptions[area.dataset.wuDesc]=area.value});save();b.textContent="Todas as descrições salvas ✓";return}
+ if((a==="choose"||a==="remove")&&weaponDraft){
+  // Preserva descrições digitadas antes de atualizar a lista.
+  S.effectDescriptions||(S.effectDescriptions={});
+  document.querySelectorAll("#weaponUpgradeModal [data-wu-desc]").forEach(area=>{S.effectDescriptions[area.dataset.wuDesc]=area.value});
+  const name=b.dataset.name,field=upgradeMode==="mods"?"melhorias":"maldicoes";
+  const values=(weaponDraft[field]||"").split("|").filter(Boolean);
+  if(a==="choose"&&!values.includes(name)){
+   if(upgradeMode==="mods"){
+    const currentCategory=Math.max(0,Math.min(4,Number(weaponDraft.cat)||0));
+    if(currentCategory>=4){alert("Este item já está na categoria IV e não pode receber outra modificação.");return}
+    weaponDraft.cat=currentCategory+1;
+    const categoryField=document.querySelector("[data-wefield=cat]");
+    if(categoryField)categoryField.value=String(weaponDraft.cat);
+   }
+   values.push(name);
+  }else if(a==="remove"&&values.includes(name)){
+   values.splice(values.indexOf(name),1);
+   if(upgradeMode==="mods"){
+    weaponDraft.cat=Math.max(0,(Number(weaponDraft.cat)||0)-1);
+    const categoryField=document.querySelector("[data-wefield=cat]");
+    if(categoryField)categoryField.value=String(weaponDraft.cat);
+   }
+  }
+  weaponDraft[field]=values.join("|");
+  const scroll=document.querySelector(".wu-list")?.scrollTop||0;
+  renderWeaponUpgradeModal();
+  const list=document.querySelector(".wu-list");if(list)list.scrollTop=scroll;
+  const box=document.querySelector(".weapon-selected-list");
+  if(box)box.innerHTML=selectedEffectsHtml(weaponDraft);
+  return;
+ }
+});
+document.addEventListener("click",e=>{const dd=e.target.closest("button[data-d]");if(dd&&!dd.dataset.a)return expr("1d"+dd.dataset.d,"d"+dd.dataset.d);
+ const b=e.target.closest("[data-a]");if(!b)return;const A=b.dataset.a,k=b.dataset.k,c=C(),R=c?calc(c):null,i=+b.dataset.i;
+ if(A==="weaponedit"){weaponEditor(i);return}
+ if(A==="itemedit"){itemEditor(i);return}
+ if(A==="cat"){catK=k;mMode="livro";dscMsg="";drawModal();return}
+ else if(A==="habnew"){c.hab.push({nome:"",desc:""});save();render();const inputs=document.querySelectorAll("[data-hab-card]");const last=inputs[inputs.length-1];if(last){const title=last.querySelector(".hab-title");title.click()}return}
+ else if(A==="ritnew"){c.rit.push({nome:"",circ:1,elem:"Varia",custo:1,exec:"",alc:"",alvo:"",dur:"",res:"",disc:0,verd:0,desc:""});save();render();const cards=document.querySelectorAll("[data-rit-card]");const last=cards[cards.length-1];if(last){const title=last.querySelector(".hab-title");title.click()}return}
+ else if(A==="rittoggle"){const body=document.querySelector(`[data-rit-body="${i}"]`);if(body){body.hidden=!body.hidden;const card=b.closest(".rit-card");card.querySelectorAll(".hab-chevron").forEach(x=>x.textContent=body.hidden?"⌄":"⌃")}return}
+ else if(A==="ritedit"){const r=c.rit[i];if(r){const fields=[["nome","Nome"],["circ","Círculo"],["elem","Elemento"],["custo","Custo PE"],["exec","Execução"],["alc","Alcance"],["alvo","Alvo / Área"],["dur","Duração"],["res","Resistência"],["disc","Discente (+PE)"],["verd","Verdadeiro (+PE)"],["desc","Descrição"]];for(const [key,label] of fields){const val=prompt(label+":",r[key]??"");if(val===null)return;r[key]=["circ","custo","disc","verd"].includes(key)?(Number(val)||0):val}save();render()}return}
+ else if(A==="habtoggle"){const body=document.querySelector(`[data-hab-body="${i}"]`);if(body){body.hidden=!body.hidden;b.textContent=body.hidden?"⌄":"⌃";const card=b.closest(".hab-card");card.querySelectorAll(".hab-chevron").forEach(x=>x.textContent=body.hidden?"⌄":"⌃")}return}
+ else if(A==="habedit"){const h=c.hab[i];if(h){const name=prompt("Nome da habilidade:",h.nome||"");if(name===null)return;const desc=prompt("Descrição da habilidade:",h.desc||"");if(desc===null)return;h.nome=name;h.desc=desc;save();render()}return}
+ else if(A==="cadd"){addFromCat(c,k,i)}
+ else if(A==="cdel"){if(i>=BOOK[k].length)CAT()[k].splice(i-BOOK[k].length,1)}
+ else if(A==="bulk"){bulk(k)}
+ else if(A==="tosave"){saveToCat(c,b.dataset.l,i)}
+ else if(A==="new"){const n=blank();S.chars.push(n);S.cur=n.id}
+ else if(A==="dup"){const n=JSON.parse(JSON.stringify(c));n.id=uid();n.nome+=" (cópia)";S.chars.push(n);S.cur=n.id}
+ else if(A==="del"){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";setTimeout(()=>{b.textContent="Excluir";delete b.dataset.ok},3000);return}
+  S.chars=S.chars.filter(x=>x.id!==c.id);if(!S.chars.length)S.chars.push(blank());S.cur=S.chars[0].id}
+ else if(A==="exp"){exportJson();return}
+ else if(A==="imp"){$("#file").click();return}
+ else if(A==="tab")tab=k
+ else if(A==="op"){const id=b.dataset.id;open.has(id)?open.delete(id):open.add(id)}
+ else if(A==="v"){const cc=cur(c,R.m);cc[k]=Math.max(0,Math.min(R.m[k],cc[k]+ +b.dataset.d))}
+ else if(A==="ra"){d20(k,c.attr[k],0);return}
+ else if(A==="rp"){const p=PER.find(x=>x[0]===k);d20(k,c.attr[p[1]],R.bon(k));return}
+ else if(A==="rx"){expr($("#expr").value);return}
+ else if(A==="add"){const l=b.dataset.l;if(l==="items"){const t=b.dataset.t,o={id:uid(),tipo:t,nome:TIPOS.find(x=>x[0]===t)[1],cat:t==="protecao"||t==="geral"||t==="municao"?1:0,esp:1,eq:false,dano:"1d6",crit:"20/x2",per:"Luta",alc:"Curto",td:"",def:0,desc:""};c.items.push(o);open.add(o.id)}
+  else c[l].push(l==="rit"?{nome:"",circ:1,elem:"Sangue",custo:1,desc:""}:{nome:"",desc:""})}
+ else if(A==="rm"){c[b.dataset.l].splice(i,1)}
+ else if(A==="atk"){rollAtk(c.items[i],c,R);return}
+ else if(A==="dmg"){const w=c.items[i];expr(w.dano||"1d6","Dano: "+(w.nome||"arma"));return}
+ else if(A==="cast"||A==="castd"||A==="castv"){const r=c.rit[i],cc=cur(c,R.m),cost=(+r.custo||0)+(A==="castd"?+r.disc||0:A==="castv"?+r.verd||0:0);if(cost>cc.pe){msg("PE insuficiente para "+(r.nome||"o ritual")+".");return}msg("");cc.pe-=cost;say(`<b>${esc(r.nome||"Ritual")}</b> conjurado <span class="dim">−${cost} PE, restam ${cc.pe}</span>`)}
+ save();render()});
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.chars&&d.chars.length){S=d;S.cur=S.cur||S.chars[0].id;save();render();msg("")}else msg("Arquivo sem fichas.")}catch(x){msg("Arquivo inválido. Use um JSON exportado por esta página.")}};r.readAsText(f);e.target.value=""};
+$("#pic").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const cv=document.createElement("canvas");cv.width=100;cv.height=120;const x=cv.getContext("2d"),s=Math.max(100/im.width,120/im.height);x.drawImage(im,(100-im.width*s)/2,(120-im.height*s)/2,im.width*s,im.height*s);C().foto=cv.toDataURL("image/jpeg",.7);save();render();URL.revokeObjectURL(u)};im.src=u;e.target.value=""};
+$("#fimg").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f||!fotoKey)return;readImg(f,d=>{if(d){IMG()[fotoKey]=d;save()}drawModal()})};
+$("#fimgs").onchange=e=>{const fs=[...e.target.files],k=KIND[catK];e.target.value="";if(!fs.length||!k)return;let ok=0,left=fs.length;
+ const nz2=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[_\-]+/g," ").replace(/\s+/g," ").trim();
+ const fin=()=>{save();dscMsg=ok+" de "+fs.length+" imagens associadas pelo nome do arquivo.";drawModal()};
+ fs.forEach(f=>{const nm=nz2(f.name.replace(/\.[^.]+$/,""));let sl=0,es=ALL(k).filter(x=>nz2(x.nome)===nm);
+  if(!es.length){const mm=nm.match(/^(.*\S)\s+([1-4])$/);if(mm){const c=ALL(k).filter(x=>x.elem==="Varia"&&nz2(x.nome)===mm[1]);if(c.length){es=c;sl=+mm[2]}}}
+  if(!es.length){if(--left===0)fin();return}
+  readImg(f,d=>{if(d){es.forEach(x=>{IMG()[keyOf(k,x)]=d});ok++}if(--left===0)fin()})})};
+document.addEventListener("paste",e=>{if(!catK||!fotoKey)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();readImg(f,d=>{if(d){IMG()[fotoKey]=d;save()}drawModal()})});
+load();renderLogin();show("agentes");
+$("#cloud").onclick=()=>{if(!DB)initCloud();else reconcile()};
+$("#cloudsave").onclick=async()=>{if(!DB){await initCloud();return}await reconcile();save();await push()};
+initCloud();
+</script>
+</body>
+</html>
+
