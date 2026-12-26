@@ -357,6 +357,12 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 .mobile-nav-grid .mi{font-size:24px;line-height:1}
 .mobile-nav-grid button.current{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 @media(max-width:760px){.mobile-nav-trigger{display:flex}.top{padding-bottom:10px}.stage{padding-bottom:96px}.tabs{position:sticky;top:0;background:var(--bg);z-index:10;padding-top:4px}}
+/* Modo combate: oculta atributos e perícias e usa toda a largura disponível. */
+#app.combat-mode{grid-template-columns:minmax(0,1fr)!important;max-width:1000px;width:100%;}
+#app.combat-mode>.combat-view{width:100%;min-width:0;grid-column:1/-1;}
+#app.combat-mode .tabs{position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0;}
+#app.combat-mode .card{width:100%;}
+@media(max-width:760px){#app.combat-mode{padding:6px 10px 110px;gap:0;}#app.combat-mode .combat-view{min-height:calc(100dvh - 170px);}}
 
 </style>
 <style id="catalog-layout-fix">
@@ -1045,7 +1051,9 @@ function render(){if(view!=="ficha"){if(HUB.includes(view))renderHub(view);retur
  if(tab==="hab")r+=renderHabTab(c);
  if(tab==="rit")r+=renderRitTab(c);
  if(tab==="desc"){const bio=c.bio||(c.bio={aparencia:"",personalidade:"",historico:"",objetivo:""});r+=`<div class="wz-desc ficha-desc"><label>Anotações<textarea data-f="desc" placeholder="Anotações pessoais do agente...">${esc(c.desc||"")}</textarea></label><label>Aparência<textarea data-bio="aparencia" placeholder="Aparência do personagem...">${esc(bio.aparencia||"")}</textarea></label><label>Personalidade<textarea data-bio="personalidade" placeholder="Traços marcantes, opiniões, ideais...">${esc(bio.personalidade||"")}</textarea></label><label>Histórico<textarea data-bio="historico" placeholder="Infância, relação com a família, contato com o Paranormal...">${esc(bio.historico||"")}</textarea></label><label>Objetivo<textarea data-bio="objetivo" placeholder="Por que faz parte da Ordem?">${esc(bio.objetivo||"")}</textarea></label></div>`;}
- $("#app").innerHTML=left+mid+`<div>${r}</div>`;
+ const combatMode=tab==="combate";
+ $("#app").classList.toggle("combat-mode",combatMode);
+ $("#app").innerHTML=combatMode?`<div class="combat-view">${r}</div>`:left+mid+`<div>${r}</div>`;
  const pb=$("#pbox");pb.onclick=()=>$("#pic").click();pb.onkeydown=e=>{if(e.key==="Enter")$("#pic").click()}}
 document.addEventListener("input",e=>{const t=e.target,c=C();if(t.dataset.nota){(S.nota||(S.nota={}))[t.dataset.nota]=t.value;save();return}
  if(t.id==="catq"){const q=t.value.toLowerCase();document.querySelectorAll("#catl [data-q]").forEach(r=>r.style.display=r.dataset.q.includes(q)?"":"none");return}
