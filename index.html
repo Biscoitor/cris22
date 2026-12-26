@@ -554,20 +554,22 @@ document.addEventListener("click",async e=>{
  else if(g==="cloudsave")cloudSave()});
 //VIEWS-END
 //CLOUD-START
-let DB=null,UID=null,synced=false,pushT=0,last={},lastImgs=[],busy=false;
+let DB=null,UID=null,synced=false,pushT=0,last={},lastImgs=[],busy=false,pushAgain=false;
 let cloudTxt="";const cs=t=>{cloudTxt=t;document.querySelectorAll(".cloudst").forEach(el=>{el.textContent=t})};
 const hsh=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))>>>0;return h.toString(36)+x.length.toString(36)};
 const dref=id=>DB.collection("users").doc(UID).collection("parts").doc(id);
 function splitState(){const core={};for(const k in S)if(k!=="img")core[k]=S[k];const js=JSON.stringify(core),parts=[];for(let i=0;i<js.length;i+=100000)parts.push(js.slice(i,i+100000));return{parts,img:S.img||{}}}
-function save(){try{S._ts=Date.now();localStorage.setItem(KEY+(UID?"-user-"+UID:""),JSON.stringify(S));if(!UID)localStorage.setItem(KEY,JSON.stringify(S));$("#ok").textContent="✓ salvo"}catch(e){$("#ok").textContent="não salvou"}clearTimeout(pushT);if(DB&&synced)pushT=setTimeout(()=>push(),1800)}
-async function push(){if(!DB||!synced||busy)return;busy=true;cs("☁ enviando…");
+function scheduleCloudSave(){clearTimeout(pushT);if(DB&&UID&&synced){cs("☁ alterações pendentes…");pushT=setTimeout(()=>push(),1200)}}
+function save(){try{S._ts=Date.now();localStorage.setItem(KEY+(UID?"-user-"+UID:""),JSON.stringify(S));if(!UID)localStorage.setItem(KEY,JSON.stringify(S));$("#ok").textContent="✓ salvo"}catch(e){$("#ok").textContent="não salvou"}scheduleCloudSave()}
+async function push(){if(!DB||!UID||!synced)return;if(busy){pushAgain=true;return}busy=true;pushAgain=false;cs("☁ enviando…");
  try{const sp=splitState(),ops=[],ids=[];
   sp.parts.forEach((p,i)=>{const h=hsh(p);if(last["s"+i]!==h)ops.push(["s"+i,{t:p},h])});
   for(const k of Object.keys(sp.img)){const id=hsh(k),d=sp.img[k];ids.push(id);const h=hsh(d);if(last["i_"+id]!==h)ops.push(["i_"+id,{k,d},h])}
   for(const [id,data,h] of ops){await dref(id).set(data);last[id]=h}
   for(const x of lastImgs.filter(x=>!ids.includes(x))){await dref("i_"+x).delete();delete last["i_"+x]}
   await dref("meta").set({ts:S._ts||Date.now(),n:sp.parts.length,imgs:ids});lastImgs=ids;cs("☁ sincronizado")}
- catch(e){console.error("Firebase save:",e);cs("☁ erro ao enviar (toque para tentar de novo)")}busy=false}
+ catch(e){console.error("Firebase save:",e);cs("☁ erro ao enviar (toque para tentar de novo)");pushAgain=false}
+ finally{busy=false;if(pushAgain){pushAgain=false;clearTimeout(pushT);pushT=setTimeout(()=>push(),350)}}}
 async function pull(meta){cs("☁ baixando…");let js="";
  for(let i=0;i<meta.n;i++){const d=await dref("s"+i).get();if(!d.exists)throw new Error("parte "+i);js+=d.data().t}
  const core=JSON.parse(js),img={};
