@@ -708,6 +708,29 @@ function grantedSkills(c){
  }
  return [...out];
 }
+const CLASS_PROF={
+ combatente:["Armas simples","Armas táticas","Proteções leves"],
+ especialista:["Armas simples","Proteções leves"],
+ ocultista:["Armas simples"]
+};
+function grantedProf(c){
+ const out=new Set(CLASS_PROF[c.classe]||[]);
+ // Habilidades personalizadas podem conceder proficiências quando isso estiver escrito explicitamente na descrição.
+ for(const h of (c.hab||[])){
+  const d=String(h.desc||"");
+  const m=d.match(/(?:recebe|ganha|concede|fornece)\s+(?:a )?proficiências?\s+(?:em|com)\s+([^.;\n]+)/i);
+  if(m)m[1].split(/,|\se\s/).map(x=>x.trim()).filter(Boolean).forEach(x=>out.add(x));
+ }
+ return [...out];
+}
+function syncAutoProf(c){
+ if(!c)return;
+ if(!Array.isArray(c.autoProf)){c.autoProf=[];c.profManual=String(c.prof||"").trim()}
+ const prev=c.autoProf.join("; "),next=grantedProf(c);
+ c.autoProf=next;
+ const manual=String(c.profManual||"").trim();
+ c.prof=[...next,...(manual?[manual]:[])].join("; ");
+}
 function syncAutoSkills(c){
  if(!c)return;
  const prev=Array.isArray(c.autoPerSkills)?c.autoPerSkills:[];
@@ -953,7 +976,7 @@ function weaponEditor(idx){
  <footer class="weapon-modal-foot"><button data-we="cancel">Cancelar</button><button class="pbtn" data-we="save">Editar</button></footer>
  </section></div>`;
 }
-function render(){if(view!=="ficha"){if(HUB.includes(view))renderHub(view);return}const c=C();syncAutoSkills(c);const R=calc(c),cc=cur(c,R.m),pt=R.pt,tx=(k,t)=>`<label><span class="lb">${t}</span><input data-f="${k}" value="${esc(c[k])}"></label>`;
+function render(){if(view!=="ficha"){if(HUB.includes(view))renderHub(view);return}const c=C();syncAutoSkills(c);syncAutoProf(c);const R=calc(c),cc=cur(c,R.m),pt=R.pt,tx=(k,t)=>`<label><span class="lb">${t}</span><input data-f="${k}" value="${esc(c[k])}"></label>`;
  $("#who").textContent=c.nome||"Sem nome";$("#sel").innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id===S.cur?"selected":""}>${esc(x.nome||"Sem nome")}</option>`).join("");
  const pts=ATT.map(([k,,ang])=>[135+98*Math.cos(ang*Math.PI/180),130+98*Math.sin(ang*Math.PI/180)]);
  const left=`<div><div class="hd"><div class="pic" id="pbox" style="${c.foto?`background-image:url(${c.foto})`:""}" role="button" tabindex="0" aria-label="Foto">${c.foto?"":"foto"}</div>${tx("nome","Personagem")}${tx("jogador","Jogador")}${tx("origem","Origem")}<label><span class="lb">Classe</span><select data-s="classe">${opt(Object.entries(CL).map(([k,v])=>[k,v.n]),c.classe)}</select></label></div>
@@ -982,7 +1005,7 @@ document.addEventListener("input",e=>{const t=e.target,c=C();if(t.dataset.nota){
  if(t.id==="habFilter"){const q=t.value.toLocaleLowerCase("pt-BR");document.querySelectorAll("[data-hab-card]").forEach(card=>card.hidden=!card.dataset.habName.includes(q));return}
  if(t.id==="ritFilter"){const q=t.value.toLocaleLowerCase("pt-BR");document.querySelectorAll("[data-rit-card]").forEach(card=>card.hidden=!card.dataset.ritName.includes(q));return}
  if(t.id==="expr"||t.id==="file"||t.id==="pic"||t.id==="bulk"||t.id==="dsc")return;
- if(t.dataset.f){c[t.dataset.f]=t.value;if(t.dataset.f==="nome"){$("#sel").options[$("#sel").selectedIndex].text=t.value||"Sem nome";$("#who").textContent=t.value||"Sem nome"}}
+ if(t.dataset.f){if(t.dataset.f==="prof"){const auto=(c.autoProf||[]).join("; ");c.profManual=t.value.split(auto).join("").replace(/^\s*;\s*|\s*;\s*$/g,"").trim();c.prof=t.value}else c[t.dataset.f]=t.value;if(t.dataset.f==="nome"){$("#sel").options[$("#sel").selectedIndex].text=t.value||"Sem nome";$("#who").textContent=t.value||"Sem nome"}}
  else if(t.dataset.bio){c.bio||(c.bio={});c.bio[t.dataset.bio]=t.value}
  else if(t.dataset.l){const v=t.type==="checkbox"?t.checked:t.type==="number"?(parseFloat(t.value)||0):t.value;c[t.dataset.l][+t.dataset.i][t.dataset.c]=v}save()});
 document.addEventListener("change",e=>{const t=e.target,c=C(),R=c?calc(c):null;
