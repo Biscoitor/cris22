@@ -417,10 +417,13 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <div id="agentes" hidden></div>
 <div class="stage" id="app" hidden></div>
 <p id="msg" role="status" class="warn" style="max-width:1000px;margin:0 auto;padding:0 10px"></p>
-<p class="dim" style="max-width:1000px;margin:6px auto;padding:0 10px;font-size:12px">Projeto pessoal de fã, sem ligação oficial. Confira as fórmulas no seu livro e ajuste em “Outros” quando divergir. Dados ficam só neste navegador: use Exportar para backup.</p>
+<p class="dim" style="max-width:1000px;margin:6px auto;padding:0 10px;font-size:12px">Projeto pessoal de fã, sem ligação oficial. Confira as fórmulas no seu livro e ajuste em “Outros” quando divergir. Entre com Google para salvar suas fichas na nuvem e acessá-las em outros aparelhos.</p>
 <div id="mdl"></div>
 <div id="rollcard" hidden role="status" aria-live="polite"></div>
 <div id="tray" hidden><div class="in"><div class="d"><button data-d="4">d4</button><button data-d="6">d6</button><button data-d="8">d8</button><button data-d="10">d10</button><button data-d="12">d12</button><button data-d="20">d20</button><button data-d="100">d100</button><input id="expr" placeholder="2d6+3" aria-label="Expressão de dados"><button data-a="rx" style="border-color:var(--acc)">Rolar</button></div><div id="res" aria-live="polite"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const ATT=[["AGI","Agilidade",-90],["INT","Intelecto",-18],["VIG","Vigor",54],["PRE","Presença",126],["FOR","Força",198]];
 const PER=[["Acrobacia","AGI","+"],["Adestramento","PRE","*"],["Artes","PRE","*"],["Atletismo","FOR",""],["Atualidades","INT",""],["Ciências","INT","*"],["Crime","AGI","*+"],["Diplomacia","PRE",""],["Enganação","PRE",""],["Fortitude","VIG",""],["Furtividade","AGI","+"],["Iniciativa","AGI",""],["Intimidação","PRE",""],["Intuição","PRE",""],["Investigação","INT",""],["Luta","FOR",""],["Medicina","INT",""],["Ocultismo","INT","*"],["Percepção","PRE",""],["Pilotagem","AGI","*"],["Pontaria","AGI",""],["Profissão","INT","*"],["Reflexos","AGI",""],["Religião","PRE","*"],["Sobrevivência","INT",""],["Tática","INT","*"],["Tecnologia","INT","*"],["Vontade","PRE",""]];
@@ -446,9 +449,13 @@ const readLogin=()=>{try{return localStorage.getItem(LOGKEY)}catch(e){return nul
 function show(v){view=v;$("#login").hidden=v!=="login";$("#agentes").hidden=!HUB.includes(v);$("#nav").hidden=!HUB.includes(v);$("#app").hidden=v!=="ficha";document.querySelector(".top").hidden=v!=="ficha";$("#tray").hidden=v!=="ficha";const rc=$("#rollcard");if(rc&&v!=="ficha")rc.hidden=true;if(v!=="ficha"&&typeof catK!=="undefined"&&catK){catK=null;drawModal()}
  if(HUB.includes(v))renderHub(v);if(v==="ficha")render();window.scrollTo(0,0)}
 function renderLogin(){$("#login").innerHTML=`<div class="lg"><div class="lgc"><div class="mark" aria-hidden="true"></div><h1>Fichas Paranormais</h1><p class="dim">Crie e guarde as fichas dos seus agentes. Elas ficam salvas na sua conta e aparecem em todos os seus aparelhos.</p><button class="gbtn" data-g="entrar">Entrar com a sua conta</button><button class="lnk" data-g="local">Continuar sem conta (só neste aparelho)</button><p class="warn" id="lgmsg" role="status"></p></div></div>`}
-async function entrar(local){const m=$("#lgmsg");if(!local){m.textContent="Entrando…";let ok=false;try{if(typeof claude!=="undefined"&&claude.use){const u=await claude.use("user");if(u){await u.id();ok=true}}}catch(e){}
-  if(!ok){m.textContent="Não consegui acessar a sua conta aqui. Abra o link já logado no Claude, ou continue sem conta (as fichas ficam só neste aparelho).";return}}
- try{localStorage.setItem(LOGKEY,local?"local":"conta")}catch(e){}show("agentes")}
+async function entrar(local){
+ const m=$("#lgmsg");
+ if(local){try{localStorage.setItem(LOGKEY,"local")}catch(e){}UID=null;DB=null;synced=false;cs("☁ só neste aparelho");show("agentes");return}
+ if(!firebaseAuth){m.textContent="O login ainda está iniciando. Tente novamente em alguns segundos.";return}
+ try{m.textContent="Abrindo o Google…";const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await firebaseAuth.signInWithPopup(provider)}
+ catch(e){console.error(e);m.textContent=e.code==="auth/popup-closed-by-user"?"A janela de login foi fechada.":e.code==="auth/unauthorized-domain"?"Este domínio ainda não foi autorizado no Firebase Authentication.":"Não foi possível entrar com Google. Confira a configuração do Firebase e tente novamente."}
+}
 const fdate=t=>new Date(t||Date.now()).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"});
 const cardHtml=c=>`<div class="acard"><div class="aph" style="${c.foto?`background-image:url(${c.foto})`:""}">${c.foto?"":esc((c.nome||"?").trim().charAt(0).toUpperCase())}</div><div class="ain"><b>${esc(c.nome||"Sem nome")}</b><span>${esc((CL[c.classe]||CL.combatente).n)}${c.nex?" · NEX "+c.nex+"%":""}</span><span class="reg">Registrado em ${fdate(c.criado)}</span><button class="pbtn" data-g="abrir" data-id="${esc(c.id)}">Acessar Ficha</button></div><button class="gear" data-g="gear" aria-label="Opções de ${esc(c.nome||"agente")}">⚙</button><div class="gm" hidden><button data-g="dupc" data-id="${esc(c.id)}">Duplicar</button><button data-g="delc" data-id="${esc(c.id)}">Excluir</button></div></div>`;
 function renderAgentes(){const n=S.chars.length;$("#agentes").innerHTML=`<div class="agw"><div class="agbtn"><button class="pbtn" data-g="novo" ${n>=MAXAG?"disabled":""}>Novo Agente</button></div><h2 class="agh2">Agentes: ${n}/${MAXAG}</h2>${n?`<div class="agl">${S.chars.map(cardHtml).join("")}</div>`:'<p class="dim">Você ainda não tem agentes. Clique em “Novo Agente” para criar o primeiro.</p>'}</div>`}
@@ -523,7 +530,7 @@ function finishWizard(){
 function dupChar(id){const c=S.chars.find(x=>x.id===id);if(!c||S.chars.length>=MAXAG)return;const n=JSON.parse(JSON.stringify(c));n.id=uid();n.nome+=" (cópia)";n.criado=Date.now();S.chars.push(n);save();renderAgentes()}
 function delChar(id){S.chars=S.chars.filter(x=>x.id!==id);if(S.cur===id)S.cur=S.chars[0]?S.chars[0].id:null;save();renderAgentes()}
 async function cloudSave(){if(!DB){await initCloud();return}await reconcile();save();await push()}
-document.addEventListener("click",e=>{
+document.addEventListener("click",async e=>{
  const wb=e.target.closest("[data-wz]");
  if(wb){const a=wb.dataset.wz;
   if(a==="attr"){const k=wb.dataset.key,d=+wb.dataset.d,v=+wzChar.attr[k];if(v+d>=0&&v+d<=3)wzChar.attr[k]=v+d;renderWizard()}
@@ -543,16 +550,16 @@ document.addEventListener("click",e=>{
  else if(g==="gear"){const m=b.parentElement.querySelector(".gm"),was=!m.hidden;open.forEach(x=>{x.hidden=true});m.hidden=was}
  else if(g==="dupc")dupChar(id);
  else if(g==="delc"){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar exclusão";setTimeout(()=>{b.textContent="Excluir";delete b.dataset.ok},3000);return}delChar(id)}
- else if(g==="sair"){try{localStorage.removeItem(LOGKEY)}catch(x){}show("login")}
+ else if(g==="sair"){try{localStorage.removeItem(LOGKEY);if(firebaseAuth)await firebaseAuth.signOut()}catch(x){console.error(x)}UID=null;DB=null;synced=false;show("login")}
  else if(g==="cloudsave")cloudSave()});
 //VIEWS-END
 //CLOUD-START
 let DB=null,UID=null,synced=false,pushT=0,last={},lastImgs=[],busy=false;
 let cloudTxt="";const cs=t=>{cloudTxt=t;document.querySelectorAll(".cloudst").forEach(el=>{el.textContent=t})};
 const hsh=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))>>>0;return h.toString(36)+x.length.toString(36)};
-const dref=id=>DB.doc("data/users/"+UID+"/"+id);
+const dref=id=>DB.collection("users").doc(UID).collection("parts").doc(id);
 function splitState(){const core={};for(const k in S)if(k!=="img")core[k]=S[k];const js=JSON.stringify(core),parts=[];for(let i=0;i<js.length;i+=100000)parts.push(js.slice(i,i+100000));return{parts,img:S.img||{}}}
-function save(){try{S._ts=Date.now();localStorage.setItem(KEY,JSON.stringify(S));$("#ok").textContent="✓ salvo"}catch(e){$("#ok").textContent="não salvou"}clearTimeout(pushT);if(DB&&synced)pushT=setTimeout(()=>push(),2000)}
+function save(){try{S._ts=Date.now();localStorage.setItem(KEY+(UID?"-user-"+UID:""),JSON.stringify(S));if(!UID)localStorage.setItem(KEY,JSON.stringify(S));$("#ok").textContent="✓ salvo"}catch(e){$("#ok").textContent="não salvou"}clearTimeout(pushT);if(DB&&synced)pushT=setTimeout(()=>push(),1800)}
 async function push(){if(!DB||!synced||busy)return;busy=true;cs("☁ enviando…");
  try{const sp=splitState(),ops=[],ids=[];
   sp.parts.forEach((p,i)=>{const h=hsh(p);if(last["s"+i]!==h)ops.push(["s"+i,{t:p},h])});
@@ -560,27 +567,33 @@ async function push(){if(!DB||!synced||busy)return;busy=true;cs("☁ enviando…
   for(const [id,data,h] of ops){await dref(id).set(data);last[id]=h}
   for(const x of lastImgs.filter(x=>!ids.includes(x))){await dref("i_"+x).delete();delete last["i_"+x]}
   await dref("meta").set({ts:S._ts||Date.now(),n:sp.parts.length,imgs:ids});lastImgs=ids;cs("☁ sincronizado")}
- catch(e){cs("☁ erro ao enviar (toque para tentar de novo)")}busy=false}
+ catch(e){console.error("Firebase save:",e);cs("☁ erro ao enviar (toque para tentar de novo)")}busy=false}
 async function pull(meta){cs("☁ baixando…");let js="";
  for(let i=0;i<meta.n;i++){const d=await dref("s"+i).get();if(!d.exists)throw new Error("parte "+i);js+=d.data().t}
  const core=JSON.parse(js),img={};
  for(const id of(meta.imgs||[])){const d=await dref("i_"+id).get();if(d.exists){const v=d.data();img[v.k]=v.d}}
- try{localStorage.setItem(KEY+"-bak",localStorage.getItem(KEY)||"")}catch(e){}
- S=Object.assign(core,{img});S._ts=meta.ts;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ try{localStorage.setItem(KEY+(UID?"-user-"+UID:""),JSON.stringify(S))}catch(e){}
+ S=Object.assign(core,{img});S._ts=meta.ts;try{localStorage.setItem(KEY+(UID?"-user-"+UID:""),JSON.stringify(S))}catch(e){}
  last={};lastImgs=meta.imgs||[];const sp=splitState();sp.parts.forEach((p,i)=>{last["s"+i]=hsh(p)});for(const k of Object.keys(sp.img))last["i_"+hsh(k)]=hsh(sp.img[k]);
  if(!S.chars)S.chars=[];S.chars.forEach(c=>{if(!c.criado)c.criado=Date.now()});if(S.cur&&!S.chars.find(c=>c.id===S.cur))S.cur=S.chars[0]?S.chars[0].id:null;
- render();if(typeof drawModal==="function")drawModal()}
-async function reconcile(){cs("☁ conectando…");
- try{let snap=null;for(let t=0;t<3;t++){snap=await Promise.race([dref("meta").get(),new Promise((_,r)=>setTimeout(()=>r(new Error("tempo esgotado")),10000))]);if(!(snap.metadata&&snap.metadata.fromCache))break;await new Promise(r=>setTimeout(r,1500))}
-  const meta=snap.exists?snap.data():null,cached=snap.metadata&&snap.metadata.fromCache;
+ render();if(typeof drawModal==="function")drawModal();if(HUB.includes(view))renderHub(view)}
+async function reconcile(){if(!DB||!UID)return;cs("☁ conectando…");
+ try{const snap=await dref("meta").get(),meta=snap.exists?snap.data():null;
   if(meta&&meta.ts>(S._ts||0))await pull(meta);
-  else if(!meta&&cached){cs("☁ aguardando o servidor (toque para tentar de novo)");return}
-  else if(!meta||meta.ts<(S._ts||0)){if(!S._ts){S._ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}synced=true;await push();return}
+  else if(!meta||meta.ts<(S._ts||0)){if(!S._ts)S._ts=Date.now();synced=true;await push();return}
   synced=true;cs("☁ sincronizado")}
- catch(e){cs("☁ erro ao sincronizar (toque para tentar de novo)")}}
-async function initCloud(){if(typeof claude==="undefined"||!claude.use){cs("☁ só neste aparelho");return}
- try{const u=await claude.use("user"),db=await claude.use("db");if(!u||!db){cs("☁ só neste aparelho");return}DB=db;UID=await u.id()}catch(e){cs("☁ só neste aparelho");return}
- await reconcile()}
+ catch(e){console.error("Firebase sync:",e);cs("☁ erro ao sincronizar (toque para tentar de novo)")}}
+async function cloudSave(){if(!DB||!UID){cs("☁ entre com Google para salvar na nuvem");return}save();synced=true;await push()}
+const firebaseConfig={apiKey:"AIzaSyBfFLMwtRdBqOCtcwjK4h5BUDpB9ACNkYo",authDomain:"fichas-paranormais.firebaseapp.com",projectId:"fichas-paranormais",storageBucket:"fichas-paranormais.firebasestorage.app",messagingSenderId:"363368551799",appId:"1:363368551799:web:d727b69e93ad1dbca63d72",measurementId:"G-RPVMYZVDBB"};
+let firebaseAuth=null;
+try{firebase.initializeApp(firebaseConfig);firebaseAuth=firebase.auth();DB=firebase.firestore();}catch(e){console.error("Firebase initialization:",e);}
+if(firebaseAuth){firebaseAuth.onAuthStateChanged(async user=>{
+ if(!user){UID=null;synced=false;DB=firebase.firestore();cs("☁ desconectado");renderLogin();show("login");return}
+ UID=user.uid;const localKey=KEY+"-user-"+UID;try{const cached=localStorage.getItem(localKey);if(cached)S=JSON.parse(cached);else{const old=localStorage.getItem(KEY);if(old)S=JSON.parse(old)} }catch(e){}
+ if(!S.chars)S={chars:[],cur:null};if(S.chars.length&&!S.chars.find(c=>c.id===S.cur))S.cur=S.chars[0].id;S.chars.forEach(c=>{if(!c.criado)c.criado=Date.now()});synced=false;last={};lastImgs=[];try{localStorage.setItem(localKey,JSON.stringify(S))}catch(e){}
+ try{await reconcile();localStorage.setItem(LOGKEY,"google");show("agentes");cs("☁ sincronizado")}catch(e){console.error(e);cs("☁ falha na sincronização");show("agentes")}
+ });}
+//CLOUD-END
 async function exportJson(){const txt=JSON.stringify(S,null,1);let dl=null;try{if(typeof claude!=="undefined"&&claude.use)dl=await claude.use("downloads")}catch(e){}
  if(dl){try{await dl.save({filename:"fichas-paranormais.json",data:txt});msg("");return}catch(e){const c=e&&e.code;msg(c==="declined"?"Download cancelado.":c==="host_unavailable"?"Este aplicativo não salva arquivos. Abra o site no navegador ou use “Salvar na nuvem”.":"Não consegui baixar o arquivo. Use “Salvar na nuvem” ou tente de novo.");return}}
  try{const u=URL.createObjectURL(new Blob([txt],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="fichas-paranormais.json";document.body.appendChild(l);l.click();l.remove();msg("Se o arquivo não baixou, use “Salvar na nuvem” para guardar seus dados.")}catch(e){msg("Não consegui baixar o arquivo. Use “Salvar na nuvem”.")}}
@@ -1119,10 +1132,9 @@ $("#fimgs").onchange=e=>{const fs=[...e.target.files],k=KIND[catK];e.target.valu
   if(!es.length){if(--left===0)fin();return}
   readImg(f,d=>{if(d){es.forEach(x=>{IMG()[keyOf(k,x)]=d});ok++}if(--left===0)fin()})})};
 document.addEventListener("paste",e=>{if(!catK||!fotoKey)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();readImg(f,d=>{if(d){IMG()[fotoKey]=d;save()}drawModal()})});
-load();renderLogin();show("agentes");
-$("#cloud").onclick=()=>{if(!DB)initCloud();else reconcile()};
-$("#cloudsave").onclick=async()=>{if(!DB){await initCloud();return}await reconcile();save();await push()};
-initCloud();
+load();renderLogin();show("login");
+$("#cloud").onclick=()=>{if(!DB||!UID)cs("☁ entre com Google para sincronizar");else reconcile()};
+$("#cloudsave").onclick=()=>cloudSave();
 </script>
 </body>
 </html>
