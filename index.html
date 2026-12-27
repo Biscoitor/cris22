@@ -649,61 +649,14 @@ const PARANORMAL_POWERS=[
  ["Geral",["Aprender Ritual","Resistir a Elemento"]],
  ["Conhecimento",["Expansão de Conhecimento","Percepção Paranormal","Precognição","Sensitivo","Visão do Oculto"]],
  ["Energia",["Afortunado","Campo Protetor","Causalidade Fortuita","Golpe de Sorte","Manipular Entropia"]],
- ["Morte",["Encarar a Morte","Escapar da Morte","Potencial Aprimorado","Potencial Reaproveitado","Surto Temporal"]],
+ ["Morte",["Encarar a Morte","Escapar da Morte","Potencial Aprimorado","Potencial Reaproveitado"]],
  ["Sangue",["Anatomia Insana","Arma de Sangue","Sangue de Ferro","Sangue Fervente","Sangue Vivo"]]
 ];
-// Pré-requisitos conferidos no Livro de Regras v1.3, pp. 114–116.
-const PARANORMAL_PREREQ={
- "Expansão de Conhecimento":"Conhecimento 1",
- "Precognição":"Conhecimento 1",
- "Campo Protetor":"Energia 1",
- "Golpe de Sorte":"Energia 1",
- "Manipular Entropia":"Energia 1",
- "Escapar da Morte":"Morte 1",
- "Surto Temporal":"Morte 2",
- "Anatomia Insana":"Sangue 2",
- "Sangue Fervente":"Sangue 2",
- "Sangue Vivo":"Sangue 1"
-};
-BOOK.hab.push(...PARANORMAL_POWERS.flatMap(([elem,names])=>names.map(nome=>({nome,elem,desc:`Poder paranormal — ${elem}. Adicione sua descrição em “Editar descrição”.`,pre:PARANORMAL_PREREQ[nome]||"Nenhum"}))).filter(p=>!BOOK.hab.some(h=>h.nome===p.nome)));
-// Itens amaldiçoados especiais do livro (nomes e dados de inventário; descrições resumidas).
-const CURSED_SPECIAL_ITEMS = [
- ["Coração Pulsante","Sangue",2,"Um coração preservado por Sangue. Permite reduzir dano recebido ao custo de testes de Fortitude; pode ser destruído em caso de falha."],
- ["Coroa de Espinhos","Sangue",2,"Acessório que converte dano mental recebido em dano de Sangue, mas impede recuperar Sanidade por descanso enquanto vestido."],
- ["Frasco de Vitalidade","Sangue",2,"Armazena parte do sangue do usuário e permite recuperar PV ao bebê-lo, com risco de enjoo."],
- ["Pérola de Sangue","Sangue",2,"Ao absorvê-la, concede bônus temporário em testes ligados a Agilidade, Força e Vigor; seu uso pode trazer consequências físicas."],
- ["Punhos Enraivecidos","Sangue",2,"Soqueiras que fortalecem ataques desarmados e permitem ataques adicionais mediante gasto crescente de PE."],
- ["Seringa de Transfiguração","Sangue",2,"Armazena sangue de uma pessoa e permite alterar temporariamente a aparência de outra para a do doador."],
- ["Amarras Mortais","Morte",2,"Correntes que permitem agarrar alvos à distância com grande vantagem e puxá-los para perto."],
- ["Casaco de Lodo","Morte",2,"Vestimenta de lodo que oferece resistências específicas, mas também vulnerabilidades."],
- ["Coletora","Morte",2,"Punhal capaz de armazenar PE ao eliminar uma pessoa morrendo; portar o item prejudica o descanso."],
- ["Crânio Espiral","Morte",2,"Permite obter uma ação padrão adicional, mas seu uso pode provocar envelhecimento."],
- ["Frasco de Lodo","Morte",2,"Contém lodo de uso único que pode curar ferimentos ou causar dano, conforme a situação."],
- ["Vislumbre do Fim","Morte",2,"Óculos que revelam informações relacionadas ao destino ou às resistências e vulnerabilidades de um alvo."],
- ["Anéis do Elo Mental","Conhecimento",2,"Par de anéis que conecta mentalmente duas pessoas, compartilhando testes e consequências de dano mental."],
- ["Lanterna Reveladora","Conhecimento",2,"Lanterna que emite luz semelhante ao ritual Terceiro Olho e atrai a atenção de criaturas de Sangue."],
- ["Máscara das Pessoas nas Sombras","Conhecimento",2,"Máscara que protege contra Conhecimento e permite atravessar sombras para se deslocar."],
- ["Munição Jurada","Conhecimento",2,"Projétil vinculado a um alvo conhecido, especialmente eficaz contra ele, mas que causa obsessão no portador."],
- ["Pergaminho da Pertinácia","Conhecimento",2,"Sigilos concedem PE temporários; falhar no teste exigido pode destruir o pergaminho."],
- ["Arcabuz dos Moretti","Energia",2,"Arma de fogo antiga que causa dano de Energia e varia o dano conforme uma rolagem."],
- ["Bateria Reversa","Energia",2,"Absorve a carga de dispositivos e pode transferi-la para outro; falhas no teste podem causar explosão."],
- ["Peitoral da Segunda Chance","Energia",2,"Colete que tenta reanimar o usuário ao chegar a 0 PV, com risco crescente de uma descarga fatal."],
- ["Relógio de Arnaldo","Energia",2,"Permite repetir resultados 1 em dados, com custo crescente a cada ativação diária. Item único."],
- ["Talismã da Sorte","Energia",2,"Permite tentar evitar dano, mas o resultado pode inverter a sorte e destruir o talismã."],
- ["Teclado de Conexão Neural","Energia",2,"Conecta a mente do usuário a um computador, aprimorando tarefas digitais, mas causa dano mental durante o uso."],
- ["Tela do Pesadelo","Energia",2,"Tela que projeta uma ilusão aterrorizante capaz de causar dano mental e atordoamento."],
- ["Veículo Energizado","Energia",2,"Veículo sem necessidade de combustível que pode atravessar um obstáculo como energia pura mediante teste de Pilotagem."],
- ["Jaqueta de Veríssimo","Medo",4,"Vestimenta única que concede resistência a dano paranormal e permite receber dano destinado a um aliado adjacente."],
- ["Dedo Decepado","Varia",2,"Dedo paranormal que concede um poder do antigo dono, mas pode impedir a recuperação durante um interlúdio."],
- ["Selos Paranormais","Varia",2,"Conjunto de selos descartáveis; cada selo contém um ritual que pode ser ativado por quem o conhece ou identifica."]
-];
-for (const [nome,elem,cat,desc] of CURSED_SPECIAL_ITEMS) {
- if (!BOOK.items.some(x=>x.tipo==="amald" && x.nome===nome)) BOOK.items.push({tipo:"amald",nome,cat,esp:1,elem,desc,grp:"Itens Amaldiçoados Especiais",sub:elem,tr:"Elemento: "+elem});
-}
+BOOK.hab.push(...PARANORMAL_POWERS.flatMap(([elem,names])=>names.map(nome=>({nome,elem,desc:`Poder paranormal — ${elem}. Adicione sua descrição em “Editar descrição”.`,pre:"Consulte os pré-requisitos no livro."}))).filter(p=>!BOOK.hab.some(h=>h.nome===p.nome)));
 const CAT=()=>S.cat||(S.cat={items:[],rit:[],hab:[]});
 const ALL=k=>BOOK[k].concat(CAT()[k]);
 let catK=null;
-const KIND={inv:"items",rit:"rit",hab:"hab"},RN={"0":0,i:1,ii:2,iii:3,iv:4};
+const KIND={inv:"items",items:"items",rit:"rit",hab:"hab"},RN={"0":0,i:1,ii:2,iii:3,iv:4};
 const FMT={items:"Nome | tipo (arma, municao, protecao, geral ou amald) | categoria (0 a IV) | espaços | dano | crítico | perícia (Luta ou Pontaria) | alcance | defesa | descrição",rit:"Nome | círculo | elemento | custo em PE | descrição",hab:"Nome | descrição"};
 const catSum=(k,e)=>k==="items"?`${(TIPOS.find(x=>x[0]===e.tipo)||["","Item"])[1]} · cat. ${ROM[e.cat]||0} · ${e.esp} esp.${e.dano&&e.tipo==="arma"?" · "+e.dano:""}`:k==="rit"?`${e.circ}º círculo · ${e.elem} · ${e.custo} PE`:(e.desc||"").slice(0,70);
 function addFromCat(c,k,j){const e=ALL(k)[j];if(!e)return;const o=JSON.parse(JSON.stringify(e));if(k==="items"){o.id=uid();o.eq=false;open.add(o.id)}c[k].push(o)}
@@ -719,7 +672,7 @@ function catUI(t){return `<p><button style="border-color:var(--acc)" data-m="ope
 let mMode="livro",mSub={},mOpen=new Set();
 const SUBS={items:[["arma","Armas"],["municao","Munições"],["protecao","Proteções"],["geral","Geral"],["amald","Itens Amaldiçoados"]],rit:[[1,"1º Círculo"],[2,"2º Círculo"],[3,"3º Círculo"],[4,"4º Círculo"]],hab:[["Combatente","Combatente"],["Especialista","Especialista"],["Ocultista","Ocultista"],["Origens","Origens"],["Paranormais","Poderes Paranormais"]]};
 const TITLE={items:"Itens",rit:"Rituais",hab:"Habilidades"},MEUS={items:"Meus Itens",rit:"Meus Rituais",hab:"Minhas Habilidades"};
-const grpOf=(k,e)=>k==="items"?(e.tipo==="amald"?(e.elem||"Varia"):e.tipo):k==="rit"?+e.circ:hClass(e);
+const grpOf=(k,e)=>k==="items"?e.tipo:k==="rit"?+e.circ:hClass(e);
 const hClass=e=>/poder de origem/i.test(e.desc||"")?"Origens":e.elem?"Paranormais":/combatente/i.test(e.desc||"")?"Combatente":/especialista/i.test(e.desc||"")?"Especialista":/ocultista/i.test(e.desc||"")?"Ocultista":"";
 const hPill=e=>e.elem||(()=>{const m=(e.desc||"").match(/^Trilha ([^(]+)\(/);return m?m[1].trim():"poderes"})();
 const mSub2={};
@@ -776,10 +729,10 @@ function drawModal(){const m=$("#mdl");if(!catK){m.innerHTML="";return}
  if(mode==="livro"&&k==="rit"){
   if((mSub.ritElem||"Todos")!=="Todos")L=L.filter(([e])=>e.elem===(mSub.ritElem||"Todos"));
   if(String(mSub.ritCircle||"Todos")!=="Todos")L=L.filter(([e])=>String(e.circ)===String(mSub.ritCircle));
- }else if(mode==="livro"&&k==="items"&&sub==="amald"){L=L.filter(([e])=>e.tipo==="amald");const ae=mSub2.itemsAmald||"Todos";if(ae!=="Todos")L=L.filter(([e])=>(e.elem||"Varia")===ae);}else if(mode==="livro")L=L.filter(([e])=>grpOf(k,e)==sub);
+ }else if(mode==="livro")L=L.filter(([e])=>grpOf(k,e)==sub);
  if(mode==="livro"&&k==="hab"){const pl=mSub2[sub]||(sub==="Paranormais"?"Todos":"poderes");if(pl!=="Todos")L=L.filter(([e])=>hPill(e)==pl)}
  L.sort((x,y)=>(x[0].nex&&y[0].nex&&x[0].nex!==y[0].nex)?x[0].nex-y[0].nex:x[0].nome.localeCompare(y[0].nome,"pt"));
- m.innerHTML=`<div class="ov" data-m="bg"><div class="md" role="dialog" aria-label="Adicionar ${TITLE[k]}"><div class="mh"><b>Adicionar ${TITLE[k]}</b><button data-m="close" aria-label="Fechar">×</button></div><div class="mt"><button class="${mode==="livro"?"on":""}" data-m="mode" data-v="livro">${TITLE[k]}</button><button class="${mode==="meus"?"on":""}" data-m="mode" data-v="meus">${MEUS[k]}</button></div>${mode==="livro"&&k==="items"?`<div class="ms">${SUBS[k].map(([v,t])=>`<button class="${v==sub?"on":""}" data-m="sub" data-v="${v}">${t}</button>`).join("")}</div>${sub==="amald"?`<div class="ritual-filter-block"><div class="ritual-filter-label">ELEMENTO</div><div class="ms ritual-elements">${["Todos","Conhecimento","Energia","Morte","Sangue","Medo","Varia"].map(v=>`<button class="${(mSub2.itemsAmald||"Todos")===v?"on":""}" data-m="amaldElement" data-v="${v}">${v}</button>`).join("")}</div></div>`:""}`:mode==="livro"&&k==="rit"?`<div class="ritual-filter-block"><div class="ritual-filter-label">ELEMENTO</div><div class="ms ritual-elements">${["Todos","Conhecimento","Energia","Morte","Sangue","Medo","Varia"].map(v=>`<button class="${(mSub.ritElem||"Todos")===v?"on":""}" data-m="ritElement" data-v="${v}">${v}</button>`).join("")}</div></div><div class="ritual-filter-block"><div class="ritual-filter-label">CÍRCULO</div><div class="pl ritual-circles">${[["Todos","Todos"],[1,"1º Círculo"],[2,"2º Círculo"],[3,"3º Círculo"],[4,"4º Círculo"]].map(([v,t])=>`<button class="${String(mSub.ritCircle||"Todos")===String(v)?"on":""}" data-m="ritCircle" data-v="${v}">${t}</button>`).join("")}</div></div>`:mode==="livro"?`<div class="ms">${SUBS[k].map(([v,t])=>`<button class="${v==sub?"on":""}" data-m="sub" data-v="${v}">${t}</button>`).join("")}</div>`:""}${mode==="livro"&&k==="hab"?pills(sub):""}<div id="mmsg" class="warn" style="font-size:12px" role="status"></div><input id="catq" placeholder="Buscar" aria-label="Buscar"><div id="catl">${L.map(([e,i])=>ent(k,e,i,mode)).join("")||`<p class="dim">${k==="hab"&&mode==="livro"&&(sub==="Origens"||sub==="Paranormais")?"Ainda não incluí esta parte no catálogo. Você pode cadastrar as suas em “Minhas Habilidades”.":"Nada aqui ainda."}</p>`}</div>${mode==="meus"?bulkHtml(k):""}${dscHtml()}</div></div>`}
+ m.innerHTML=`<div class="ov" data-m="bg"><div class="md" role="dialog" aria-label="Adicionar ${TITLE[k]}"><div class="mh"><b>Adicionar ${TITLE[k]}</b><button data-m="close" aria-label="Fechar">×</button></div><div class="mt"><button class="${mode==="livro"?"on":""}" data-m="mode" data-v="livro">${TITLE[k]}</button><button class="${mode==="meus"?"on":""}" data-m="mode" data-v="meus">${MEUS[k]}</button></div>${mode==="livro"&&k==="rit"?`<div class="ritual-filter-block"><div class="ritual-filter-label">ELEMENTO</div><div class="ms ritual-elements">${["Todos","Conhecimento","Energia","Morte","Sangue","Medo","Varia"].map(v=>`<button class="${(mSub.ritElem||"Todos")===v?"on":""}" data-m="ritElement" data-v="${v}">${v}</button>`).join("")}</div></div><div class="ritual-filter-block"><div class="ritual-filter-label">CÍRCULO</div><div class="pl ritual-circles">${[["Todos","Todos"],[1,"1º Círculo"],[2,"2º Círculo"],[3,"3º Círculo"],[4,"4º Círculo"]].map(([v,t])=>`<button class="${String(mSub.ritCircle||"Todos")===String(v)?"on":""}" data-m="ritCircle" data-v="${v}">${t}</button>`).join("")}</div></div>`:mode==="livro"?`<div class="ms">${SUBS[k].map(([v,t])=>`<button class="${v==sub?"on":""}" data-m="sub" data-v="${v}">${t}</button>`).join("")}</div>`:""}${mode==="livro"&&k==="hab"?pills(sub):""}<div id="mmsg" class="warn" style="font-size:12px" role="status"></div><input id="catq" placeholder="Buscar" aria-label="Buscar"><div id="catl">${L.map(([e,i])=>ent(k,e,i,mode)).join("")||`<p class="dim">${k==="hab"&&mode==="livro"&&(sub==="Origens"||sub==="Paranormais")?"Ainda não incluí esta parte no catálogo. Você pode cadastrar as suas em “Minhas Habilidades”.":"Nada aqui ainda."}</p>`}</div>${mode==="meus"?bulkHtml(k):""}${dscHtml()}</div></div>`}
 document.addEventListener("click",e=>{const en=e.target.closest(".ent");if(en&&en.dataset.ek)fotoKey=en.dataset.ek;const b=e.target.closest("[data-m]");if(!b)return;const a=b.dataset.m;
  if(a==="bg"){if(e.target!==b)return;catK=null;return drawModal()}
  if(a==="open"){catK=b.dataset.k;mMode="livro";dscMsg="";return drawModal()}
@@ -792,7 +745,6 @@ document.addEventListener("click",e=>{const en=e.target.closest(".ent");if(en&&e
  if(a==="close"){catK=null;return drawModal()}
  if(a==="mode"){mMode=b.dataset.v;return drawModal()}
  if(a==="sub"){mSub[KIND[catK]]=b.dataset.v;return drawModal()}
- if(a==="amaldElement"){mSub2.itemsAmald=b.dataset.v;return drawModal()}
  if(a==="ritElement"){mSub.ritElem=b.dataset.v;return drawModal()}
  if(a==="ritCircle"){mSub.ritCircle=b.dataset.v;return drawModal()}
  if(a==="sub2"){mSub2[mSub.hab??"Combatente"]=b.dataset.v;return drawModal()}
@@ -856,7 +808,20 @@ function syncAutoSkills(c){
 function calc(c){const k=CL[c.classe]||CL.combatente,a=c.attr,x=c.ex,L=c.nex>=99?20:Math.max(1,Math.floor(c.nex/5));
  const eq=c.items.filter(i=>i.eq&&i.tipo==="protecao"),pt=[...PAT].reverse().find(p=>c.pp>=p[0]);
  const equip=eq.reduce((s,i)=>s+(+i.def||0),0),def=10+a.AGI+equip+x.def-(c.items.reduce((q,i)=>q+(+i.esp||0),0)>((a.FOR>0?5*a.FOR:2)+x.carga)?5:0);
- const m={pv:k.pv[0]+a.VIG+(L-1)*(k.pv[1]+a.VIG)+x.pv,pe:k.pe[0]+a.PRE+(L-1)*(k.pe[1]+a.PRE)+x.pe,san:k.san[0]+(L-1)*k.san[1]+x.san};
+ // Bônus automáticos de habilidades/origens conforme o Livro de Regras v1.3.
+ // São calculados a partir dos nomes registrados, sem alterar os valores-base.
+ const normName=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+ const habNames=(c.hab||[]).map(h=>normName(typeof h==="string"?h:h?.nome));
+ const hasHab=name=>habNames.includes(normName(name));
+ const nexSteps=Math.floor(Math.max(0,+c.nex||0)/5);
+ const originName=normName(c.origem);
+ // Poderes de origem também podem estar registrados em c.hab; aceitar ambos
+ // os registros evita perder o bônus em fichas antigas/importadas.
+ const hasOrigin=(origin,power)=>originName===normName(origin)||hasHab(power);
+ const bonusPV=(hasHab("Casca Grossa")?nexSteps:0)+(hasOrigin("Desgarrado","Calejado")?nexSteps:0)+(hasHab("Sangue de Ferro")?nexSteps*2:0);
+ const bonusPE=hasHab("Potencial Aprimorado")?nexSteps:0;
+ const bonusSAN=hasOrigin("Vítima","Cicatrizes Psicológicas")?nexSteps:0;
+ const m={pv:k.pv[0]+a.VIG+(L-1)*(k.pv[1]+a.VIG)+x.pv+bonusPV,pe:k.pe[0]+a.PRE+(L-1)*(k.pe[1]+a.PRE)+x.pe+bonusPE,san:k.san[0]+(L-1)*k.san[1]+x.san+bonusSAN};
  const bon=n=>{const p=P(c,n);return(+p.t||0)+(+p.o||0)};
  const cnt=[1,2,3,4].map(n=>c.items.filter(i=>+i.cat===n).length);
  return{L,m,def,equip,eqn:eq.map(i=>i.nome).join(", "),esq:def+bon("Reflexos"),bon,maxT:c.nex>=70?15:c.nex>=35?10:5,pt,
@@ -1105,7 +1070,7 @@ function render(){if(view!=="ficha"){if(HUB.includes(view))renderHub(view);retur
  const lim=(k,v)=>`<input type="number" data-lim="${k}" value="${c.lim[k]??v}" aria-label="Limite ${k}">`;
  let tabbar=`<div class="tabs screen-tabs">${TABS.map(([k,t])=>`<button class="${tab===k?"on":""}" data-a="tab" data-k="${k}">${t}</button>`).join("")}</div>`;let r="";
  if(KIND[tab] && tab!=="inv")r+=catUI(tab);
- const inventoryPanel=`<div class="camp"><span class="lb">Campanha:</span><input data-f="camp" value="${esc(c.camp)}"></div><div class="lim"><span class="lb">Limite de itens</span>${pt[3].map((v,j)=>lim("l"+j,v)).join("")}</div><div class="lim"><span class="lb">No inventário</span>${R.cnt.map((n,j)=>`<input readonly class="${n>(c.lim["l"+j]??pt[3][j])?"warn":""}" value="${n}">`).join("")}</div><div class="lim"><span class="lb">Limite de crédito</span><input class="w" data-f="cred" value="${esc(c.cred||pt[2])}"> <span class="lb">Carga máx.</span><input readonly class="${R.carga>R.cmax?"warn":""}" value="${R.carga}"><input readonly value="${R.cmax}"></div><div class="novo"><span class="lb">Novo</span>${TIPOS.map(([k,t])=>`<button data-a="add" data-l="items" data-t="${k}">${t}</button>`).join("")}<button style="border-color:var(--acc)" data-m="open" data-k="inv">Adicionar do catálogo</button></div>${c.items.map((i,j)=>item(c,i,j)).join("")||'<p class="dim">Nenhum item. Use os botões acima.</p>'}`;
+ const inventoryPanel=`<div class="camp"><span class="lb">Campanha:</span><input data-f="camp" value="${esc(c.camp)}"></div><div class="lim"><span class="lb">Limite de itens</span>${pt[3].map((v,j)=>lim("l"+j,v)).join("")}</div><div class="lim"><span class="lb">No inventário</span>${R.cnt.map((n,j)=>`<input readonly class="${n>(c.lim["l"+j]??pt[3][j])?"warn":""}" value="${n}">`).join("")}</div><div class="lim"><span class="lb">Limite de crédito</span><input class="w" data-f="cred" value="${esc(c.cred||pt[2])}"> <span class="lb">Carga máx.</span><input readonly class="${R.carga>R.cmax?"warn":""}" value="${R.carga}"><input readonly value="${R.cmax}"></div><div class="novo"><span class="lb">Novo</span>${TIPOS.map(([k,t])=>`<button data-a="add" data-l="items" data-t="${k}">${t}</button>`).join("")}<button class="pbtn" data-m="open" data-k="items">Adicionar do catálogo</button></div>${c.items.map((i,j)=>item(c,i,j)).join("")||'<p class="dim">Nenhum item. Use os botões acima.</p>'}`;
  if(tab==="inv")r+=inventoryPanel;
  if(tab==="combate"){r+=critSel();const w=c.items.map((i,j)=>[i,j]).filter(([i])=>i.tipo==="arma"&&i.eq);r+=w.map(([i,j])=>`<div class="card"><div class="h"><div class="tx"><b>${esc(i.nome)||"Arma"}</b><span class="sm"><span class="k">Dano:</span> ${esc(i.dano)} <span class="k">Crítico:</span> ${esc(i.crit)} <span class="k">Alcance:</span> ${esc(i.alc)}</span></div><button class="dice" data-a="atk" data-i="${j}" title="Rolar ataque e dano (${i.per})" aria-label="Rolar ataque e dano de ${esc(i.nome)||"arma"}">${DICE}</button></div></div>`).join("")||'<p class="dim">Marque uma arma como equipada no Inventário para ela aparecer aqui.</p>'}
  if(tab==="hab")r+=renderHabTab(c);
