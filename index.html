@@ -649,10 +649,22 @@ const PARANORMAL_POWERS=[
  ["Geral",["Aprender Ritual","Resistir a Elemento"]],
  ["Conhecimento",["Expansão de Conhecimento","Percepção Paranormal","Precognição","Sensitivo","Visão do Oculto"]],
  ["Energia",["Afortunado","Campo Protetor","Causalidade Fortuita","Golpe de Sorte","Manipular Entropia"]],
- ["Morte",["Encarar a Morte","Escapar da Morte","Potencial Aprimorado","Potencial Reaproveitado"]],
+ ["Morte",["Encarar a Morte","Escapar da Morte","Potencial Aprimorado","Potencial Reaproveitado","Surto Temporal"]],
  ["Sangue",["Anatomia Insana","Arma de Sangue","Sangue de Ferro","Sangue Fervente","Sangue Vivo"]]
 ];
-BOOK.hab.push(...PARANORMAL_POWERS.flatMap(([elem,names])=>names.map(nome=>({nome,elem,desc:`Poder paranormal — ${elem}. Adicione sua descrição em “Editar descrição”.`,pre:"Consulte os pré-requisitos no livro."}))).filter(p=>!BOOK.hab.some(h=>h.nome===p.nome)));
+const PARANORMAL_PREREQS={
+ "Expansão de Conhecimento":"Conhecimento 1",
+ "Precognição":"Conhecimento 1",
+ "Campo Protetor":"Energia 1",
+ "Golpe de Sorte":"Energia 1",
+ "Manipular Entropia":"Energia 1",
+ "Escapar da Morte":"Morte 1",
+ "Surto Temporal":"Morte 2",
+ "Anatomia Insana":"Sangue 2",
+ "Sangue Fervente":"Sangue 2",
+ "Sangue Vivo":"Sangue 1"
+};
+BOOK.hab.push(...PARANORMAL_POWERS.flatMap(([elem,names])=>names.map(nome=>({nome,elem,desc:`Poder paranormal — ${elem}. Adicione sua descrição em “Editar descrição”.`,pre:PARANORMAL_PREREQS[nome]||""}))).filter(p=>!BOOK.hab.some(h=>h.nome===p.nome)));
 const CAT=()=>S.cat||(S.cat={items:[],rit:[],hab:[]});
 const ALL=k=>BOOK[k].concat(CAT()[k]);
 let catK=null;
@@ -893,6 +905,31 @@ function renderRitTab(c){
   </article>`).join("")||`<p class="dim hab-empty">Nenhum ritual adicionado. Use “Adicionar” para abrir o catálogo ou “Novo Ritual” para cadastrar um.</p>`}</div>
  </section>`;
 }
+let ritDraft=null,ritEditIndex=-1;
+function ritEditor(idx){
+ const c=C(),r=c.rit[idx];if(!r)return;
+ ritEditIndex=idx;ritDraft={...r};
+ const root=document.getElementById("weaponEditor");
+ root.innerHTML=`<div class="weapon-overlay" data-re="bg"><section class="weapon-modal" role="dialog" aria-modal="true" aria-label="Editar ritual">
+ <header class="weapon-modal-head"><b>Editar ritual</b><button data-re="close" aria-label="Fechar">×</button></header>
+ <div class="weapon-modal-scroll">
+ <label class="weapon-field weapon-name">Nome*<input data-refield="nome" value="${esc(r.nome||"")}"></label>
+ <div class="weapon-grid">
+ <label class="weapon-field">Círculo<select data-refield="circ">${[1,2,3,4].map(n=>`<option value="${n}" ${+r.circ===n?"selected":""}>${n}º Círculo</option>`).join("")}</select></label>
+ <label class="weapon-field">Elemento<input data-refield="elem" value="${esc(r.elem||"")}"></label>
+ <label class="weapon-field">Custo PE<input data-refield="custo" type="number" min="0" value="${+r.custo||0}"></label>
+ <label class="weapon-field">Execução<input data-refield="exec" value="${esc(r.exec||"")}"></label>
+ <label class="weapon-field">Alcance<input data-refield="alc" value="${esc(r.alc||"")}"></label>
+ <label class="weapon-field">Alvo / Área<input data-refield="alvo" value="${esc(r.alvo||"")}"></label>
+ <label class="weapon-field">Duração<input data-refield="dur" value="${esc(r.dur||"")}"></label>
+ <label class="weapon-field">Resistência<input data-refield="res" value="${esc(r.res||"")}"></label>
+ <label class="weapon-field">Discente (+PE)<input data-refield="disc" type="number" min="0" value="${+r.disc||0}"></label>
+ <label class="weapon-field">Verdadeiro (+PE)<input data-refield="verd" type="number" min="0" value="${+r.verd||0}"></label>
+ </div>
+ <label class="weapon-field weapon-description">Descrição<textarea data-refield="desc">${esc(r.desc||"")}</textarea></label>
+ </div><footer class="weapon-modal-foot"><button data-re="cancel">Cancelar</button><button class="pbtn" data-re="save">Salvar</button></footer>
+ </section></div>`;
+}
 function renderHabTab(c){
  const rows=(c.hab||[]).map((h,i)=>({h,i})).filter(({h})=>h);
  return `<section class="hab-panel">
@@ -1118,6 +1155,8 @@ document.addEventListener("change",e=>{const t=e.target,c=C(),R=c?calc(c):null;
  else if(!(t.dataset.r))return;
  save();render()});
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.hefield&&habDraft){habDraft[t.dataset.hefield]=t.value;return}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-re]");if(!b)return;const a=b.dataset.re;if(a==="bg"&&e.target!==b)return;if(a==="close"||a==="cancel"||a==="bg"){document.getElementById("weaponEditor").innerHTML="";ritDraft=null;ritEditIndex=-1;return}if(a==="save"&&ritDraft){if(!ritDraft.nome.trim()){alert("Preencha o nome do ritual.");return}const c=C();c.rit[ritEditIndex]={...c.rit[ritEditIndex],...ritDraft};save();document.getElementById("weaponEditor").innerHTML="";ritDraft=null;ritEditIndex=-1;render();return}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.refield&&ritDraft){const k=t.dataset.refield;ritDraft[k]=["circ","custo","disc","verd"].includes(k)?(+t.value||0):t.value}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-he]");if(!b)return;const a=b.dataset.he;if(a==="bg"&&e.target!==b)return;if(a==="close"||a==="cancel"||a==="bg"){document.getElementById("weaponEditor").innerHTML="";habDraft=null;habEditIndex=-1;return}if(a==="save"&&habDraft){if(!habDraft.nome.trim()){alert("Preencha o nome da habilidade.");return}const c=C();c.hab[habEditIndex]={...c.hab[habEditIndex],...habDraft};save();document.getElementById("weaponEditor").innerHTML="";habDraft=null;habEditIndex=-1;render();return}});
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.weExtra&&weaponDraft){weaponDraft.danosExtras||(weaponDraft.danosExtras=[]);const j=+t.dataset.index;weaponDraft.danosExtras[j]||(weaponDraft.danosExtras[j]={dano:"",tipo:""});weaponDraft.danosExtras[j][t.dataset.weExtra]=t.value;return}if(t.dataset.wefield&&weaponDraft){const k=t.dataset.wefield;if(k==="critM"||k==="critX"){const cm=document.querySelector('[data-wefield="critM"]'),cx=document.querySelector('[data-wefield="critX"]');weaponDraft.crit=critStr({m:Math.max(1,Math.min(20,+cm.value||20)),x:Math.max(2,Math.min(10,+cx.value||2))})}else weaponDraft[k]=["cat","esp"].includes(k)?(+t.value||0):t.value}});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.we==="image"&&weaponDraft){const f=t.files&&t.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{weaponDraft.foto=reader.result;if(weaponDraft.tipo==="arma")weaponEditor(weaponEditIndex);else itemEditor(weaponEditIndex)};reader.readAsDataURL(f)}});
@@ -1180,7 +1219,7 @@ document.addEventListener("click",e=>{const dd=e.target.closest("button[data-d]"
  else if(A==="habnew"){c.hab.push({nome:"",desc:""});save();render();const inputs=document.querySelectorAll("[data-hab-card]");const last=inputs[inputs.length-1];if(last){const title=last.querySelector(".hab-title");title.click()}return}
  else if(A==="ritnew"){c.rit.push({nome:"",circ:1,elem:"Varia",custo:1,exec:"",alc:"",alvo:"",dur:"",res:"",disc:0,verd:0,desc:""});save();render();const cards=document.querySelectorAll("[data-rit-card]");const last=cards[cards.length-1];if(last){const title=last.querySelector(".hab-title");title.click()}return}
  else if(A==="rittoggle"){const body=document.querySelector(`[data-rit-body="${i}"]`);if(body){body.hidden=!body.hidden;const card=b.closest(".rit-card");card.querySelectorAll(".hab-chevron").forEach(x=>x.textContent=body.hidden?"⌄":"⌃")}return}
- else if(A==="ritedit"){const r=c.rit[i];if(r){const fields=[["nome","Nome"],["circ","Círculo"],["elem","Elemento"],["custo","Custo PE"],["exec","Execução"],["alc","Alcance"],["alvo","Alvo / Área"],["dur","Duração"],["res","Resistência"],["disc","Discente (+PE)"],["verd","Verdadeiro (+PE)"],["desc","Descrição"]];for(const [key,label] of fields){const val=prompt(label+":",r[key]??"");if(val===null)return;r[key]=["circ","custo","disc","verd"].includes(key)?(Number(val)||0):val}save();render()}return}
+ else if(A==="ritedit"){ritEditor(i);return}
  else if(A==="habtoggle"){const body=document.querySelector(`[data-hab-body="${i}"]`);if(body){body.hidden=!body.hidden;b.textContent=body.hidden?"⌄":"⌃";const card=b.closest(".hab-card");card.querySelectorAll(".hab-chevron").forEach(x=>x.textContent=body.hidden?"⌄":"⌃")}return}
  else if(A==="habedit"){habEditor(i);return}
  else if(A==="cadd"){addFromCat(c,k,i)}
