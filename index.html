@@ -1004,6 +1004,19 @@ function itemEditor(idx){
  <footer class="weapon-modal-foot"><button data-we="cancel">Cancelar</button><button class="pbtn" data-we="save">Salvar</button></footer>
  </section></div>`;
 }
+let habDraft=null,habEditIndex=-1;
+function habEditor(idx){
+ const c=C(),h=c.hab[idx];if(!h)return;
+ habEditIndex=idx;habDraft={...h};
+ const root=document.getElementById("weaponEditor");
+ root.innerHTML=`<div class="weapon-overlay" data-he="bg"><section class="weapon-modal" role="dialog" aria-modal="true" aria-label="Editar habilidade">
+ <header class="weapon-modal-head"><b>Editar habilidade</b><button data-he="close" aria-label="Fechar">×</button></header>
+ <div class="weapon-modal-scroll">
+ <label class="weapon-field weapon-name">Nome*<input data-hefield="nome" value="${esc(h.nome||"")}"></label>
+ <label class="weapon-field weapon-description">Descrição<textarea data-hefield="desc">${esc(h.desc||"")}</textarea></label>
+ </div><footer class="weapon-modal-foot"><button data-he="cancel">Cancelar</button><button class="pbtn" data-he="save">Salvar</button></footer>
+ </section></div>`;
+}
 function effectKey(mode,kind,name){return `${mode==="mods"?"mod":"curse"}:${mode==="mods"?"armas":kind}:${name}`}
 function renderWeaponUpgradeModal(){
  const root=document.getElementById("weaponUpgradeModal");
@@ -1104,6 +1117,8 @@ document.addEventListener("change",e=>{const t=e.target,c=C(),R=c?calc(c):null;
  else if(t.dataset.lim)c.lim[t.dataset.lim]=n(t.value,0,99);
  else if(!(t.dataset.r))return;
  save();render()});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.hefield&&habDraft){habDraft[t.dataset.hefield]=t.value;return}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-he]");if(!b)return;const a=b.dataset.he;if(a==="bg"&&e.target!==b)return;if(a==="close"||a==="cancel"||a==="bg"){document.getElementById("weaponEditor").innerHTML="";habDraft=null;habEditIndex=-1;return}if(a==="save"&&habDraft){if(!habDraft.nome.trim()){alert("Preencha o nome da habilidade.");return}const c=C();c.hab[habEditIndex]={...c.hab[habEditIndex],...habDraft};save();document.getElementById("weaponEditor").innerHTML="";habDraft=null;habEditIndex=-1;render();return}});
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.weExtra&&weaponDraft){weaponDraft.danosExtras||(weaponDraft.danosExtras=[]);const j=+t.dataset.index;weaponDraft.danosExtras[j]||(weaponDraft.danosExtras[j]={dano:"",tipo:""});weaponDraft.danosExtras[j][t.dataset.weExtra]=t.value;return}if(t.dataset.wefield&&weaponDraft){const k=t.dataset.wefield;if(k==="critM"||k==="critX"){const cm=document.querySelector('[data-wefield="critM"]'),cx=document.querySelector('[data-wefield="critX"]');weaponDraft.crit=critStr({m:Math.max(1,Math.min(20,+cm.value||20)),x:Math.max(2,Math.min(10,+cx.value||2))})}else weaponDraft[k]=["cat","esp"].includes(k)?(+t.value||0):t.value}});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.we==="image"&&weaponDraft){const f=t.files&&t.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{weaponDraft.foto=reader.result;if(weaponDraft.tipo==="arma")weaponEditor(weaponEditIndex);else itemEditor(weaponEditIndex)};reader.readAsDataURL(f)}});
 document.addEventListener("click",e=>{
@@ -1167,7 +1182,7 @@ document.addEventListener("click",e=>{const dd=e.target.closest("button[data-d]"
  else if(A==="rittoggle"){const body=document.querySelector(`[data-rit-body="${i}"]`);if(body){body.hidden=!body.hidden;const card=b.closest(".rit-card");card.querySelectorAll(".hab-chevron").forEach(x=>x.textContent=body.hidden?"⌄":"⌃")}return}
  else if(A==="ritedit"){const r=c.rit[i];if(r){const fields=[["nome","Nome"],["circ","Círculo"],["elem","Elemento"],["custo","Custo PE"],["exec","Execução"],["alc","Alcance"],["alvo","Alvo / Área"],["dur","Duração"],["res","Resistência"],["disc","Discente (+PE)"],["verd","Verdadeiro (+PE)"],["desc","Descrição"]];for(const [key,label] of fields){const val=prompt(label+":",r[key]??"");if(val===null)return;r[key]=["circ","custo","disc","verd"].includes(key)?(Number(val)||0):val}save();render()}return}
  else if(A==="habtoggle"){const body=document.querySelector(`[data-hab-body="${i}"]`);if(body){body.hidden=!body.hidden;b.textContent=body.hidden?"⌄":"⌃";const card=b.closest(".hab-card");card.querySelectorAll(".hab-chevron").forEach(x=>x.textContent=body.hidden?"⌄":"⌃")}return}
- else if(A==="habedit"){const h=c.hab[i];if(h){const name=prompt("Nome da habilidade:",h.nome||"");if(name===null)return;const desc=prompt("Descrição da habilidade:",h.desc||"");if(desc===null)return;h.nome=name;h.desc=desc;save();render()}return}
+ else if(A==="habedit"){habEditor(i);return}
  else if(A==="cadd"){addFromCat(c,k,i)}
  else if(A==="cdel"){if(i>=BOOK[k].length)CAT()[k].splice(i-BOOK[k].length,1)}
  else if(A==="bulk"){bulk(k)}
